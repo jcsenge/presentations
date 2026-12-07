@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f5f4">
+  <meta name="description" content="Interaktív iskolai előadás a szoftverfejlesztésről, a mesterséges intelligenciáról és az online biztonságról.">
+  <title>Ne csak kattints. Értsd is. · Iskola másként 2026</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23c0ffee'/%3E%3Ctext x='12' y='44' font-size='38' font-family='monospace' fill='%23192320'%3E%3E_%3C/text%3E%3C/svg%3E">
+  <style id="theme">
+    :root { color-scheme: light; --paper: #f4f5f4; --ink: #192320; --muted: #4b5853; --mint: #c0ffee; --line: #bdc8c2; --white: #fff; --pad: clamp(22px, 4.5vw, 88px); --gap: clamp(14px, 2.4vh, 32px); --body: clamp(21px, 2vw, 36px); --title: clamp(36px, 5.1vw, 88px); }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; overflow: hidden; }
+    body { background: var(--paper); color: var(--ink); font-family: 'Trebuchet MS', 'Segoe UI', sans-serif; }
+    button, select { font: inherit; color: inherit; }
+    button, select, a { -webkit-tap-highlight-color: transparent; }
+    button { cursor: pointer; }
+    button:disabled { cursor: default; opacity: .45; }
+    :focus-visible { outline: 3px solid #19674f; outline-offset: 5px; }
+    [hidden] { display: none !important; }
+    .slide { width: 100%; height: 100vh; height: 100dvh; overflow: hidden; display: flex; flex-direction: column; position: relative; padding: clamp(72px, 10vh, 112px) var(--pad) clamp(86px, 12vh, 124px); }
+    .slide-content { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: var(--gap); width: min(100%, 1440px); margin-inline: auto; }
+    h1, h2, h3, p, figure, blockquote { margin: 0; }
+    h1, h2 { font-size: var(--title); line-height: 1.06; letter-spacing: -.045em; text-wrap: balance; }
+    h1 { font-size: clamp(46px, 6.7vw, 116px); }
+    h3 { font-size: clamp(24px, 2.7vw, 44px); line-height: 1.15; }
+    p, li, blockquote { font-size: var(--body); line-height: 1.4; text-wrap: pretty; }
+    .lead { max-width: 38ch; }
+    .eyebrow, .label { font: 700 clamp(14px, 1.1vw, 19px)/1.35 'Courier New', monospace; letter-spacing: .055em; text-transform: uppercase; color: var(--muted); }
+    mark { color: var(--ink); background: var(--mint); padding: 0 .12em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+    .subtle { color: var(--muted); }
+    .split { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: clamp(24px, 5vw, 80px); }
+    .stack { display: flex; flex-direction: column; gap: var(--gap); min-width: 0; }
+    .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(12px, 2vw, 28px); }
+    .tile { border-top: 2px solid var(--ink); padding-top: clamp(14px, 2vh, 24px); display: flex; flex-direction: column; gap: clamp(8px, 1.5vh, 18px); }
+    .tile p { font-size: clamp(20px, 1.8vw, 30px); }
+    .card { background: var(--white); border: 1px solid var(--line); border-radius: 18px; padding: clamp(20px, 3vw, 44px); }
+    .mint-card { background: var(--mint); border: 2px solid var(--ink); box-shadow: 10px 10px 0 #dce5e0, 0 0 50px #c0ffee66; }
+    .large-quote { font-size: clamp(30px, 4vw, 64px); line-height: 1.25; letter-spacing: -.025em; }
+    .pill { display: inline-block; width: fit-content; padding: 8px 15px; border: 1px solid var(--ink); border-radius: 100px; font-size: clamp(16px, 1.4vw, 24px); background: var(--white); }
+    .action { border: 2px solid var(--ink); border-radius: 9px; background: var(--mint); padding: 12px 20px; font-weight: 700; font-size: clamp(18px, 1.5vw, 25px); }
+    .action.secondary { background: var(--white); }
+    .reveal-answer { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+    .answer { padding: 14px 20px; background: var(--mint); border-left: 4px solid var(--ink); }
+    .answer p { font-size: clamp(20px, 1.8vw, 30px); }
+    .brand { position: fixed; top: 22px; left: var(--pad); z-index: 10; font: 700 clamp(13px, 1vw, 17px)/1.3 'Courier New', monospace; letter-spacing: .02em; }
+    .brand span { background: var(--mint); padding: 4px 8px; margin-right: 9px; }
+    .top-actions { position: fixed; top: 14px; right: var(--pad); z-index: 10; display: flex; gap: 8px; }
+    .small-button { background: var(--white); border: 1px solid var(--line); border-radius: 8px; padding: 9px 13px; font-size: clamp(14px, 1vw, 17px); }
+    .controls { position: fixed; bottom: 20px; left: var(--pad); right: var(--pad); display: flex; justify-content: space-between; align-items: center; gap: 12px; z-index: 10; }
+    .controls-group { display: flex; align-items: center; gap: 12px; }
+    #counter { font: 700 clamp(16px, 1.2vw, 20px)/1 'Courier New', monospace; min-width: 7ch; text-align: center; }
+    .nav-button { width: 48px; height: 46px; border: 1px solid var(--ink); background: var(--white); border-radius: 9px; font-size: 25px; }
+    #chapter { font-size: clamp(14px, 1.15vw, 19px); color: var(--muted); }
+    #progress { position: fixed; bottom: 0; left: 0; height: 5px; background: #19674f; width: 0; transition: width 180ms ease; z-index: 11; }
+    .reveal { opacity: 0; transform: translateY(10px); transition: opacity 250ms ease, transform 250ms ease; }
+    .reveal.is-visible { opacity: 1; transform: none; }
+    .hero-terminal { transform: rotate(2deg); display: flex; flex-direction: column; gap: clamp(16px, 3vh, 36px); }
+    .terminal-line { font-size: clamp(29px, 3.2vw, 60px); line-height: 1.12; font-weight: 700; letter-spacing: -.04em; }
+    .terminal-foot { font-size: clamp(16px, 1.4vw, 24px); border-top: 1px solid #617e71; padding-top: 16px; }
+    .cursor { padding-left: 5px; }
+    .process { display: flex; align-items: center; justify-content: space-between; gap: clamp(12px, 2vw, 30px); padding-block: clamp(12px, 3vh, 36px); }
+    .process span { font-size: clamp(21px, 2.5vw, 40px); line-height: 1.3; font-weight: 700; }
+    .process b { font-size: clamp(26px, 4vw, 56px); color: #19674f; }
+    .symbol { font-size: clamp(36px, 5vw, 72px); line-height: 1; }
+    img { display: block; max-width: 100%; object-fit: cover; }
+    .dog-portrait { border-radius: 18px; overflow: hidden; background: var(--white); border: 1px solid var(--line); transform: rotate(2deg); }
+    .dog-portrait img { width: 100%; max-height: 45vh; object-position: center 72%; }
+    figcaption { padding: clamp(12px, 1.8vw, 24px); font-size: clamp(16px, 1.3vw, 22px); line-height: 1.35; }
+    .chat { display: flex; flex-direction: column; gap: var(--gap); }
+    .chat blockquote { font-size: clamp(23px, 2.6vw, 42px); line-height: 1.3; }
+    .moon-scene { position: relative; height: clamp(250px, 47vh, 540px); overflow: hidden; background: #e3e9e6; border: 2px solid var(--ink); border-radius: 20px; }
+    .moon-label { position: absolute; top: 20px; left: 20px; z-index: 2; font: 700 clamp(13px, 1vw, 18px)/1.4 'Courier New', monospace; }
+    .moon-scene img { position: absolute; width: 68%; height: 66%; top: 13%; left: 16%; border: clamp(8px, 1.5vw, 22px) solid white; border-radius: 50%; object-position: center 70%; z-index: 1; box-shadow: 0 0 45px var(--mint); }
+    .moon-ground { position: absolute; bottom: -18%; left: -10%; width: 120%; height: 47%; border-radius: 50%; background: #a3b0a9; }
+    .moon-scene figcaption { position: absolute; bottom: 0; left: 0; right: 0; background: var(--white); z-index: 2; }
+    .clue-photo { position: relative; border-radius: 18px; overflow: hidden; border: 2px solid var(--ink); }
+    .clue-photo img { width: 100%; max-height: 48vh; object-position: center 75%; }
+    .address-note { position: absolute; top: 16px; left: 16px; background: #fff; padding: 14px; transform: rotate(-4deg); color: var(--ink); font: 700 clamp(17px, 1.6vw, 28px)/1.4 'Courier New', monospace; box-shadow: 3px 3px 0 #0003; }
+    .address-note small { font-size: .7em; font-weight: 400; }
+    dialog { color: var(--ink); background: var(--paper); border: 2px solid var(--ink); border-radius: 16px; padding: clamp(22px, 4vw, 44px); width: min(680px, calc(100vw - 32px)); max-height: 85dvh; }
+    dialog::backdrop { background: #19232080; }
+    dialog h2 { font-size: clamp(28px, 4vw, 42px); }
+    dialog p, dialog label { font-size: clamp(18px, 2vw, 24px); }
+    dialog .stack { gap: 20px; }
+    dialog select { width: 100%; padding: 12px; border: 1px solid var(--ink); border-radius: 8px; background: white; }
+    dialog form { margin: 0; }
+    .dialog-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    @media (max-width: 800px) {
+      :root { --title: clamp(32px, 5.9vw, 49px); --body: clamp(20px, 2.8vw, 26px); }
+      .split { grid-template-columns: 1fr; gap: 20px; }
+      .hero-terminal { display: none; }
+      .dog-portrait, .moon-scene, .clue-photo { max-height: 29vh; max-width: 440px; width: 100%; }
+      .dog-portrait img, .clue-photo img { height: 24vh; }
+      .dog-portrait figcaption { display: none; }
+      .moon-scene { min-height: 210px; }
+      .tiles { gap: 16px; }
+      .tile h3 { font-size: 25px; }
+      .tile p { font-size: 20px; }
+      .chat { padding: 20px; }
+      .chat blockquote { font-size: 25px; }
+      .process span { font-size: 23px; }
+      .brand { top: 20px; }
+    }
+    @media (max-width: 540px) {
+      :root { --pad: 22px; --gap: 16px; --title: 34px; --body: 20px; }
+      .slide { padding-top: 92px; padding-bottom: 86px; }
+      h1 { font-size: clamp(50px, 13vw, 68px); }
+      .top-actions { top: 46px; left: var(--pad); right: auto; }
+      .small-button { padding: 6px 10px; font-size: 14px; }
+      .tiles { grid-template-columns: 1fr; gap: 14px; }
+      .tile { gap: 6px; padding-top: 10px; }
+      .tile h3 { font-size: 23px; }
+      .tile p { font-size: 19px; }
+      .symbol { display: none; }
+      .process { flex-direction: column; align-items: flex-start; gap: 8px; padding: 0; }
+      .process span { font-size: 22px; }
+      .process span br { display: none; }
+      .process b { display: none; }
+      .process span::before { content: '→ '; color: #19674f; }
+      .split { gap: 18px; }
+      .large-quote { font-size: 27px; }
+      .card { padding: 20px; }
+      #chapter { max-width: 15ch; font-size: 13px; }
+      .controls { bottom: 16px; gap: 8px; }
+      .controls-group { gap: 5px; }
+      .nav-button { width: 42px; height: 42px; }
+      .moon-scene { display: none; }
+      #dog-photo .moon-scene { display: block; height: 180px; min-height: 180px; }
+      #dog-photo .moon-scene figcaption { display: none; }
+      #photo-clues .clue-photo { max-height: 180px; }
+      #photo-clues .clue-photo img { height: 180px; }
+      .reveal-answer .answer p { font-size: 18px; }
+      .answer { padding: 10px 12px; }
+    }
+    @media (max-height: 700px) and (min-width: 801px) {
+      :root { --title: clamp(34px, 4.5vw, 62px); --body: clamp(21px, 2vw, 27px); --gap: 18px; }
+      .slide { padding-top: 72px; padding-bottom: 80px; }
+    }
+    @media (max-height: 600px) and (min-width: 541px) {
+      :root { --title: 34px; --body: 20px; --gap: 14px; --pad: 28px; }
+      .slide { padding-top: 58px; padding-bottom: 68px; }
+      h1 { font-size: 52px; }
+      .split { grid-template-columns: 1.2fr 1fr; gap: 22px; }
+      .tiles { grid-template-columns: repeat(3, 1fr); }
+      .tile h3 { font-size: 22px; }
+      .tile p { font-size: 18px; }
+      .card { padding: 18px; }
+      .chat blockquote { font-size: 21px; }
+      .answer p { font-size: 18px; }
+      .large-quote { font-size: 28px; }
+      .process { padding: 0; }
+      .process span { font-size: 22px; }
+      .hero-terminal, .symbol { display: none; }
+      #hello .split { grid-template-columns: 1fr; }
+      .dog-portrait, .moon-scene, .clue-photo { max-height: 55vh; min-height: 0; }
+      .dog-portrait img, .clue-photo img { height: 48vh; }
+      figcaption { font-size: 15px; padding: 10px; }
+    }
+    @media (max-height: 500px) {
+      .brand { top: 14px; }
+      .top-actions { top: 8px; }
+      .controls { bottom: 12px; }
+      .slide { padding-bottom: 68px; }
+      .eyebrow { font-size: 13px; }
+      .action { font-size: 17px; padding: 8px 12px; }
+      .terminal-foot { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+    @media print {
+      @page { size: 16in 9in; margin: 0; }
+      html, body { height: auto; overflow: visible; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .slide, .slide[hidden] { display: flex !important; width: 16in; height: 9in; padding: .6in .8in; break-after: page; break-inside: avoid; }
+      .slide.excluded { display: none !important; }
+      .slide:last-child { break-after: auto; }
+      .brand, .top-actions, .controls, #progress, dialog, .reveal-answer button { display: none !important; }
+      .answer[hidden] { display: block !important; }
+      .reveal { opacity: 1; transform: none; }
+      :root { --title: 54px; --body: 28px; --gap: 26px; }
+      h1 { font-size: 90px; }
+      .split { grid-template-columns: 1.15fr 1fr; }
+      .tiles { grid-template-columns: repeat(3, 1fr); }
+      .hero-terminal { display: flex; }
+      .dog-portrait, .moon-scene, .clue-photo { max-height: 5in; }
+      .dog-portrait img, .clue-photo img { max-height: 4.5in; }
+      .moon-scene { height: 4.5in; }
+    }
+  </style>
+</head>
+<body>
+  <header class="brand"><span>&gt;_</span> ISKOLA MÁSKÉNT / 2026</header>
+  <div class="top-actions"><button class="small-button" id="notes-button" type="button">Jegyzet · N</button><select class="small-button" id="demo-choice" aria-label="Gyakorlati bemutató"><option value="game">Demó: játék</option><option value="robot">Demó: alma a hűtőben</option></select></div>
+  <main id="deck" aria-label="Iskolai előadás">
+    <section class="slide" id="hello" data-chapter="Ismerkedés · 0–10 perc" data-notes="Köszöntsd a csoportot. Mondd el: ma nem felelés lesz, lehet tippelni és hibázni. A teljes bevezető legfeljebb 10 perc. Körülbelül 32 gyereknél kézfeltartással szavazzatok; ne kérdezz rá személyes online élményekre.">
+      <div class="slide-content split">
+        <div class="stack"><p class="eyebrow">Szoftver · AI · online biztonság</p><h1>Ne csak<br>kattints.<br><mark>Értsd is.</mark></h1><p class="lead">Ma ti is fejlesztők<br>és digitális nyomozók lesztek.</p></div>
+        <div class="hero-terminal mint-card card reveal"><span class="label">Mai küldetés</span><p class="terminal-line">Kérdezz.</p><p class="terminal-line">Próbáld ki.</p><p class="terminal-line">Ellenőrizd.<span class="cursor" aria-hidden="true">_</span></p><div class="terminal-foot">Nem kell mindent tudnod.</div></div>
+      </div>
+    </section>
+    <section class="slide" id="about" data-chapter="Ismerkedés · 0–3 perc" data-notes="Mutatkozz be a saját szavaiddal. Adj hozzá két valódi hobbit szóban; ezekről még nincs megadott információ. Meséld el a kutya nevét, ha szeretnéd. A kép az előző előadás szerkesztett kutyás illusztrációja, nem új AI-generálás.">
+      <div class="slide-content split"><div class="stack"><p class="eyebrow">Szia, Csenge vagyok.</p><h2>A munkám:<br><mark>ötletből</mark><br>működő dolog.</h2><p>Szoftvermérnök vagyok.<br>Mesterséges intelligenciával is dolgozom.</p><p class="subtle">És van egy négylábú segítőm.</p></div><figure class="dog-portrait"><img src="kutya.jpeg" alt="Alvó kutya egy szerkesztett illusztráción"><figcaption>Ő ma a példák főszereplője.</figcaption></figure></div>
+    </section>
+    <section class="slide" id="software" data-chapter="Ismerkedés · 3–6 perc" data-notes="Kézfeltartás: melyikben van szoftver? Játékkonzol, telefon, mosógép, autó. Magyarázd el: a szoftver utasításokból áll; a fejlesztéshez először meg kell értenünk a megoldandó problémát.">
+      <div class="slide-content"><p class="eyebrow">Gyors szavazás</p><h2>Hol lakik a <mark>szoftver?</mark></h2><div class="tiles"><div class="tile"><span class="symbol" aria-hidden="true">↗</span><h3>A játékodban</h3><p>Mi történjen, ha megnyomsz egy gombot?</p></div><div class="tile"><span class="symbol" aria-hidden="true">◎</span><h3>A mosógépben</h3><p>Mikor induljon el az öblítés?</p></div><div class="tile"><span class="symbol" aria-hidden="true">⌁</span><h3>Egy térképen</h3><p>Merre menj, hogy odaérj?</p></div></div></div>
+    </section>
+    <section class="slide" id="engineer" data-chapter="Ismerkedés · 3–6 perc" data-notes="A fejlesztő nem csak gépel. Kérdez, tervez, együtt dolgozik másokkal, tesztel és javít. Kérdezd: honnan tudjuk, hogy valami tényleg kész? Rövid válasz után menj tovább.">
+      <div class="slide-content"><p class="eyebrow">Nem csak kódolás</p><h2>Mit csinál egy<br><mark>szoftvermérnök?</mark></h2><div class="process"><span>Megérti<br>a problémát</span><b aria-hidden="true">→</b><span>Épít egy<br>megoldást</span><b aria-hidden="true">→</b><span>Kipróbálja.<br>Aztán javít.</span></div><p class="subtle">És mindezt általában egy csapattal.</p></div>
+    </section>
+    <section class="slide" id="my-job" data-chapter="Ismerkedés · 6–8 perc" data-notes="Ez a munkakör általános leírása. Mesélj mellé egy saját, nyilvánosan elmondható példát. Nem került a diákra belső céges projekt vagy ügyféladat. AI = mesterséges intelligencia; a részletes magyarázat később jön.">
+      <div class="slide-content"><p class="eyebrow">Az én munkám</p><h2>AI-val dolgozom.<br>De én is <mark>gondolkodom.</mark></h2><div class="tiles"><div class="tile"><h3>Kitaláljuk</h3><p>Miben segítsen a program?</p></div><div class="tile"><h3>Megépítjük</h3><p>Hogyan működjön együtt az AI és a szoftver?</p></div><div class="tile"><h3>Ellenőrizzük</h3><p>Jó a válasz? Mi történik, ha téved?</p></div></div></div>
+    </section>
+    <section class="slide" id="your-turn" data-chapter="Ismerkedés · 8–10 perc" data-notes="Legkésőbb a 10. percnél indítsd a gyakorlati részt. Kisebbeknek Scratch vagy papíron tervezett játék is elég. Nagyobbaktól kérdezd meg: milyen bosszantó dolgot oldanának meg egy programmal? Nem kell most fiókot létrehozni.">
+      <div class="slide-content"><p class="eyebrow">Lehetnél te is fejlesztő?</p><h2>Nem zseninek kell lenned.<br><mark>Kíváncsinak.</mark></h2><div class="tiles"><div class="tile"><h3>Kezdd kicsiben.</h3><p>Például egy Scratch-játékkal.</p></div><div class="tile"><h3>Merj hibázni.</h3><p>A hiba egy nyom, nem egy jegy.</p></div><div class="tile"><h3>Kérdezz másokat.</h3><p>A fejlesztés csapatmunka.</p></div></div></div>
+    </section>
+    <section class="slide" id="robot-task" data-demo="robot" data-chapter="Közös kísérlet · 10–25 perc" data-notes="Te vagy a szó szerint értő robot. Egy alma és egy doboz is elég kelléknek. A csoport utasít, te végrehajtod. Ne a gyereken nevessetek, hanem a robot furcsa viselkedésén. Alternatíva: szendvicskészítés játék alapanyagokból.">
+      <div class="slide-content"><p class="eyebrow">Ti vagytok a programozók. Én vagyok a robot.</p><h2>Tegyünk egy almát<br><mark>a hűtőbe.</mark></h2><div class="card mint-card"><p class="large-quote">„Csináld, amit mondok.”<br>Nem azt, amire gondolok.</p></div><p>Ki adja az első utasítást?</p></div>
+    </section>
+    <section class="slide" id="robot-test" data-demo="robot" data-chapter="Közös kísérlet · 10–25 perc" data-notes="Futtassátok le az utasításokat eltérő kezdőhelyzetekkel. Ha tele van a hűtő, kell egy új döntés. Siker: az alma bent, az ajtó csukva, semmi sem tört el. Vezesd rá őket a feltételekre és a tesztelésre.">
+      <div class="slide-content"><p class="eyebrow">Most jön a teszt</p><h2>És ha a hűtő<br>már <mark>nyitva van?</mark></h2><div class="tiles"><div class="tile"><h3>Csukva van.</h3><p>Melyik lépés kell először?</p></div><div class="tile"><h3>Nyitva van.</h3><p>Ugyanaz a megoldás jó?</p></div><div class="tile"><h3>Tele van.</h3><p>Mi legyen az új szabály?</p></div></div><p class="subtle">Ugyanazt a megoldást több helyzetben is teszteljük.</p></div>
+    </section>
+    <section class="slide" id="game-rules" data-demo="game" data-chapter="Közös kísérlet · 10–25 perc" data-notes="Válasszatok egy apró játékot. A játékot külön kell előkészíteni vagy élőben megépíteni; a diák nem tartalmaznak játszható demót. Ha szándékosan beültetett hibát mutatsz, ezt mondd el. Ne ígérd, hogy az AI biztosan nem tudja megjavítani. Internet nélkül az almás robotfeladat is működik.">
+      <div class="slide-content"><p class="eyebrow">Építsünk egy apró játékot</p><h2>Almavadászat.<br>Először a <mark>szabályok.</mark></h2><div class="tiles"><div class="tile"><h3>1 alma = 1 pont.</h3><p>Kattints az almára.</p></div><div class="tile"><h3>Egy kör: 20 mp.</h3><p>Ha lejár, vége a gyűjtésnek.</p></div><div class="tile"><h3>Újraindítás?</h3><p>Új kör. Ugyanolyan sebesség.</p></div></div><p class="subtle">Honnan fogjuk tudni, hogy tényleg jól működik?</p></div>
+    </section>
+    <section class="slide" id="debug" data-demo="game" data-chapter="Közös kísérlet · 10–25 perc" data-notes="Itt válts át a külön élő játékbemutatóra. Példahiba: újraindításkor a régi időzítő nem áll le, ezért gyorsul a visszaszámlálás. Ha AI-val dolgozol, ellenőrizzétek a javasolt javítást. Ne ígérd meg, hogy az AI biztosan elrontja.">
+      <div class="slide-content"><p class="eyebrow">Élő bemutató</p><h2>Újraindítjuk.<br>Miért lett <mark>gyorsabb?</mark></h2><div class="process"><span>Figyeld meg<br>a hibát.</span><b aria-hidden="true">→</b><span>Próbáld<br>újra előidézni.</span><b aria-hidden="true">→</b><span>Javítsd.<br>És teszteld újra.</span></div><p class="subtle">Az AI javasolhat megoldást. De működik is?</p></div>
+    </section>
+    <section class="slide" id="engineering-lesson" data-chapter="Közös kísérlet · 10–25 perc" data-notes="Zárd le a gyakorlati részt a 25. perc körül. A fejlesztő és az AI is tévedhet. A lényeg a követelmény megértése és az ellenőrzés, nem az AI legyőzése.">
+      <div class="slide-content"><p class="eyebrow">Ez az igazi fejlesztés</p><h2>Nem az a kérdés:<br>„Van már kód?”</h2><div class="card mint-card"><p class="large-quote">Hanem az: <strong>„Honnan tudjuk,<br>hogy jól működik?”</strong></p></div></div>
+    </section>
+    <section class="slide" id="social" data-chapter="Online élet · 25–33 perc" data-notes="Ne feltételezd, hogy mindenkinek van közösségi fiókja. Játékbeli chat is jó példa. Az egyes szolgáltatásoknak vannak életkori szabályai; nem cél fióknyitásra biztatni. Kérdés: miért jó együtt játszani vagy alkotni?">
+      <div class="slide-content"><p class="eyebrow">Facebook · TikTok · videók · játékbeli chat</p><h2>Mi az a<br><mark>közösségi média?</mark></h2><p class="lead">Olyan online tér, ahol tartalmakat osztunk meg, nézünk, és kapcsolatba lépünk másokkal.</p><div class="tiles"><div class="tile"><h3>Alkotunk.</h3></div><div class="tile"><h3>Kapcsolódunk.</h3></div><div class="tile"><h3>Tanulunk.</h3></div></div></div>
+    </section>
+    <section class="slide" id="feed" data-chapter="Online élet · 25–33 perc" data-notes="Magyarázd el: a rendszer jelekből következtet arra, mire figyelsz. Nem gondolatolvasás, és nem az igazságot rangsorolja. Kisebbeknek: ha sok kutyás videót nézel, még többet kaphatsz.">
+      <div class="slide-content"><p class="eyebrow">„Csak még egy videó…”</p><h2>A hírfolyam nem<br><mark>véletlen sorrend.</mark></h2><div class="tiles"><div class="tile"><h3>Megnézed.</h3><p>A rendszer észreveszi, mire figyelsz.</p></div><div class="tile"><h3>Ajánl még.</h3><p>Hasonló videókat tesz eléd.</p></div><div class="tile"><h3>Te döntesz.</h3><p>Tarthatsz szünetet. Kiléphetsz.</p></div></div><p class="subtle">Attól, hogy sokan látják, még nem biztos, hogy igaz.</p></div>
+    </section>
+    <section class="slide" id="years" data-chapter="Online élet · 25–33 perc" data-notes="Hangsúlyozd: valaki akár évekig is másnak mutathatja magát. Egy valódi barát is kérhet veszélyes dolgot, és az ismerős fiókját más is átveheti. Nem a bizalmat vagy a barátságot tiltjuk, hanem határokat tanulunk. Itt fér el egy saját, igaz történet, ha szeretnéd; a történet részleteit még te adod hozzá.">
+      <div class="slide-content split"><div class="stack"><p class="eyebrow">Mit válaszolnál?</p><h2>„De már<br><mark>3 éve</mark><br>együtt játszunk!”</h2><p>Az online barátság lehet valódi.<br>A jelszavad akkor is a tiéd.</p></div><div class="chat card"><span class="label">Kitalált beszélgetés</span><blockquote>„Add meg a jelszavad, megszerzem neked a ritka tárgyat. Bízhatsz bennem.”</blockquote><div class="reveal-answer"><button class="action" data-reveal="years-answer" aria-expanded="false" type="button">Mitől veszélyes?</button><div class="answer" id="years-answer" hidden><p>Az eltelt idő nem igazolja, ki van a fiók mögött. Jelszót és belépőkódot ne adj át.</p></div></div></div></div>
+    </section>
+    <section class="slide" id="money" data-chapter="Online élet · 25–33 perc" data-notes="Nagyobbaknak pénzkérés, kisebbeknek játékbeli ajándékkártya. A megjelenített név és a profilkép másolható. Ellenőrzéshez ismert elérhetőséget használjunk, ne az üzenetben kapott új számot.">
+      <div class="slide-content"><p class="eyebrow">Ugyanaz a név. Ugyanaz a profilkép.</p><h2>Biztos, hogy <mark>ő az?</mark></h2><blockquote class="card large-quote">„Szia, új számom van! Küldj gyorsan pénzt, később elmondom!”</blockquote><div class="reveal-answer"><button class="action" data-reveal="money-answer" aria-expanded="false" type="button">Előbb mit csinálnál?</button><div class="answer" id="money-answer" hidden><p>Állj meg. Szólj egy felnőttnek. Ellenőrizzétek a kérést egy már ismert elérhetőségen.</p></div></div></div>
+    </section>
+    <section class="slide" id="gifts" data-chapter="Segítséget kérni ér · 33–39 perc" data-notes="Ez nyomásgyakorlás. Ajándékért nem tartozol személyes képpel, titokkal vagy találkozóval. Ne kérj személyes vallomásokat a csoport előtt. Ha valaki érintettnek tűnik, vonj be egy tanárt négyszemközt.">
+      <div class="slide-content"><p class="eyebrow">Piros zászló: nyomás és titkolózás</p><h2>„Vettem neked ajándékot.<br>Most te <mark>tartozol.</mark>”</h2><div class="card"><p class="large-quote">„Küldj egy képet.<br>De ezt ne mondd el senkinek.”</p></div><p><strong>Nem tartozol képpel, titokkal vagy találkozóval.</strong><br>Állj meg, és szólj egy megbízható felnőttnek.</p></div>
+    </section>
+    <section class="slide" id="urgent" data-chapter="Segítséget kérni ér · 33–39 perc" data-notes="Magyarázd el egyszerűen: privát vagy intim kép = olyan testrészről készült kép is, amit az alsónemű takar. Ismerőstől is veszélyes lehet ilyen kérés. Titkos találkozóra ne menj el. Közvetlen fizikai veszély esetén azonnali felnőtt vagy sürgősségi segítség kell.">
+      <div class="slide-content"><p class="eyebrow">Nem kell egyedül megoldanod</p><h2>Mikor kell <mark>rögtön</mark><br>egy felnőtt?</h2><div class="tiles"><div class="tile"><h3>Fenyegetnek.</h3><p>Pénzt vagy újabb képet követelnek.</p></div><div class="tile"><h3>Titkos találkozót kérnek.</h3><p>„Ne szólj a szüleidnek.”</p></div><div class="tile"><h3>Intim képet kérnek.</h3><p>Vagy bármit, amitől rosszul érzed magad.</p></div></div></div>
+    </section>
+    <section class="slide" id="help" data-chapter="Segítséget kérni ér · 33–39 perc" data-notes="Gyakoroljátok el együtt a három lépést. Ne fizessenek, ne küldjenek újabb képet. Felnőtt segíthet a jelentésben, tiltásban és a szükséges üzenetek biztonságos megőrzésében. Intim képeket ne továbbítsanak.">
+      <div class="slide-content"><p class="eyebrow">Három lépés, amit megjegyezhetsz</p><h2>Állj meg.<br><mark>Ne válaszolj tovább.</mark><br>Kérj segítséget.</h2><p class="lead">Szülő, gondviselő, tanár vagy más megbízható felnőtt.</p><p class="subtle">Ha az első nem segít, szólj egy másiknak.</p></div>
+    </section>
+    <section class="slide" id="already" data-chapter="Segítséget kérni ér · 33–39 perc" data-notes="Ezt lassan, komolyan mondd el. Ne ígérj olyasmit, hogy biztosan senki nem lesz mérges. A fontos állítás: segítséget akkor is megérdemelsz, ha már történt valami. Ne szólíts fel nyilvános megosztásra.">
+      <div class="slide-content"><p class="eyebrow">Ezt különösen fontos tudnod</p><h2>Akkor is kérhetsz segítséget,<br>ha <mark>már elküldted.</mark></h2><p class="large-quote">Vagy kattintottál.<br>Vagy válaszoltál.<br>Vagy megszegtél egy szabályt.</p><p><strong>Megérdemled a segítséget.</strong></p></div>
+    </section>
+    <section class="slide" id="ai" data-chapter="AI és képek · 39–45 perc" data-notes="AI = mesterséges intelligencia. Sokféle AI van. A generatív AI tanult minták alapján új szöveget, képet vagy hangot hoz létre. Nem ember, és nem garantált igazságforrás. Kisebbeknek elég: sok példából mintákat tanult, de hibázhat.">
+      <div class="slide-content"><p class="eyebrow">AI = mesterséges intelligencia</p><h2>Példákból tanult<br><mark>mintákkal dolgozik.</mark></h2><div class="tiles"><div class="tile"><h3>Felismerhet.</h3><p>Például egy kutyát a képen.</p></div><div class="tile"><h3>Létrehozhat.</h3><p>Szöveget, képet vagy hangot.</p></div><div class="tile"><h3>Tévedhet.</h3><p>Akkor is, ha nagyon magabiztos.</p></div></div></div>
+    </section>
+    <section class="slide" id="dog-photo" data-chapter="AI és képek · 39–45 perc" data-notes="Ezek egyszerű képszerkesztett montázsok, nem AI-val generált bizonyítékok. Mondd ezt el a leleplezésnél. A valósághű AI-képeknél ugyanúgy fontos a forrás; a képhibák keresése önmagában nem megbízható módszer.">
+      <div class="slide-content split"><div class="stack"><p class="eyebrow">Rendkívüli kutyahír</p><h2>A kutyám<br><mark>a Holdon járt?</mark></h2><p>Ha van róla kép,<br>akkor megtörtént?</p><div class="reveal-answer"><button class="action" data-reveal="dog-answer" aria-expanded="false" type="button">Mutasd a trükköt!</button><div class="answer" id="dog-answer" hidden><p>Ez egy szerkesztett montázs. Az AI is készíthet képet olyasmiről, ami sosem történt meg.</p></div></div></div><figure class="moon-scene"><div class="moon-label">HOLDKÜLDETÉS / 2026</div><img src="kutya.jpeg" alt="Játékos montázs: a kutya kör alakú keretben, rajzolt holdfelszín fölött"><div class="moon-ground" aria-hidden="true"></div><figcaption>Vajon hihetünk a képnek?</figcaption></figure></div>
+    </section>
+    <section class="slide" id="proof" data-chapter="AI és képek · 39–45 perc" data-notes="Egy kép, képernyőkép vagy ismerős hang sem feltétlen bizonyíték. Kérdés: egy vicces kutyamontázs és egy embert megalázó hamis kép között mi a különbség? Nem továbbítani, felnőttnek jelezni, ha valakit bántanak.">
+      <div class="slide-content"><p class="eyebrow">A hihető nem ugyanaz, mint az igaz</p><h2>Ne csak azt kérdezd:<br><mark>„Jól néz ki?”</mark></h2><div class="tiles"><div class="tile"><h3>Ki tette közzé?</h3><p>Ismerjük a forrását?</p></div><div class="tile"><h3>Mi támasztja alá?</h3><p>Más megbízható hely is megerősíti?</p></div><div class="tile"><h3>Kit bánthat?</h3><p>Ne terjessz megalázó vagy privát képet.</p></div></div></div>
+    </section>
+    <section class="slide" id="photo-clues" data-chapter="Fotók és AI · 45–50 perc" data-notes="A cetlin kitalált adatok vannak. Keressétek meg, mi árulhat el többet egy képen, mint a főszereplő: cím, iskola, egyenruha, helyadat. A feladat nem arra tanít, hogyan keressünk meg valakit.">
+      <div class="slide-content split"><div class="stack"><p class="eyebrow">Mit árul el a háttér?</p><h2>„Csak egy<br><mark>kutyás kép.</mark>”</h2><p>Mit vágnál le róla,<br>mielőtt megosztod?</p><div class="reveal-answer"><button class="action" data-reveal="clues-answer" aria-expanded="false" type="button">Nézzük meg!</button><div class="answer" id="clues-answer" hidden><p>A cím vagy az iskola neve is személyes információ lehet. A háttérre is figyelj.</p></div></div></div><figure class="clue-photo"><img src="kutya.jpeg" alt="Kutyás illusztráció kitalált címet és iskolanevet mutató cetlivel"><div class="address-note">MINTA UTCA 12.<br>MINTA ISKOLA<br><small>Kitalált adatok</small></div></figure></div>
+    </section>
+    <section class="slide" id="upload" data-chapter="Fotók és AI · 45–50 perc" data-notes="Ne állítsd, hogy minden AI-feltöltést tanításra használnak. A tárolás, hozzáférés és felhasználás a szolgáltatástól és beállításoktól függ. A gyerekek felnőttel nézzék meg az életkori és adatvédelmi szabályokat. A bemutató semmit nem tölt fel.">
+      <div class="slide-content"><p class="eyebrow">Mi történik, ha feltöltöd AI-ba?</p><h2>A kép <mark>elhagyhatja</mark><br>a készülékedet.</h2><div class="process"><span>A te<br>fotód</span><b aria-hidden="true">→</b><span>Egy szolgáltató<br>rendszere</span><b aria-hidden="true">→</b><span>Tárolás és használat:<br>a szabályoktól függ</span></div><p>Ne tölts fel intim képet vagy személyes adatot.<br>Más képéhez is kérj engedélyt; kérj felnőtt segítséget.</p></div>
+    </section>
+    <section class="slide" id="homework" data-chapter="AI és tanulás · 45–50 perc" data-notes="Kézfeltartással szavazzatok. A tanár szabályai döntik el, használható-e AI az adott feladathoz. Egy tipp is lehet téves. Ha AI-t használnak és ezt jelezni kell, mondják el. Személyes adatot ne írjanak be.">
+      <div class="slide-content"><p class="eyebrow">AI + házi feladat</p><h2>Segít <mark>tanulni</mark>,<br>vagy helyetted dolgozik?</h2><div class="tiles"><div class="tile"><span class="label">A</span><h3>„Adj egy tippet.”</h3><p>Utána én gondolkodom tovább.</p></div><div class="tile"><span class="label">B</span><h3>„Kérdezz ki.”</h3><p>Gyakorlok, és ellenőrzöm a válaszokat.</p></div><div class="tile"><span class="label">C</span><h3>„Írd meg helyettem.”</h3><p>Beadom, de nem értem.</p></div></div><p class="subtle">Először mindig a tanár szabályait nézd meg.</p></div>
+    </section>
+    <section class="slide" id="explain" data-chapter="AI és tanulás · 45–50 perc" data-notes="Ez egy gyors önellenőrző kérdés, nem önmagában bizonyítéka a szabályos AI-használatnak. Kérj egy saját példát, vagy oldjanak meg egy hasonló feladatot az AI nélkül.">
+      <div class="slide-content"><p class="eyebrow">A legegyszerűbb önellenőrzés</p><h2>El tudom magyarázni<br><mark>a saját szavaimmal?</mark></h2><p class="large-quote">Ha nem, még van mit tanulnom.</p><p class="subtle">A kész válasz nem ugyanaz, mint a megszerzett tudás.</p></div>
+    </section>
+    <section class="slide" id="finish" data-chapter="Kérdések · 50–55 perc" data-notes="Kérj egy-egy választ: mit csinál egy mérnök, mit nem bizonyít egy kép, kitől lehet segítséget kérni? A 60 perces változatban maradjon öt extra perc kérdésekre. Személyes problémát ne beszéljetek meg a csoport előtt, segíts a tanárhoz fordulni.">
+      <div class="slide-content"><p class="eyebrow">Három dolog, amit vigyél magaddal</p><h2><mark>Kérdezz.</mark> Ellenőrizz.<br>Kérj segítséget.</h2><div class="tiles"><div class="tile"><h3>Te is alkothatsz.</h3><p>A hibákból lehet tanulni.</p></div><div class="tile"><h3>A hihető nem bizonyíték.</h3><p>Egy profil, kép vagy AI-válasz is tévedésbe vihet.</p></div><div class="tile"><h3>Nem vagy egyedül.</h3><p>Akkor is kérhetsz segítséget, ha már baj történt.</p></div></div><p><strong>Ti mit kérdeznétek?</strong></p></div>
+    </section>
+  </main>
+  <nav class="controls" aria-label="Diák közötti léptetés"><span id="chapter"></span><div class="controls-group"><button class="nav-button" id="previous" aria-label="Előző dia" type="button">←</button><output id="counter" aria-live="polite"></output><button class="nav-button" id="next" aria-label="Következő dia" type="button">→</button></div></nav>
+  <div id="progress" aria-hidden="true"></div>
+  <dialog id="notes-dialog" aria-labelledby="notes-heading"><div class="stack"><h2 id="notes-heading">Előadói jegyzet</h2><p class="subtle">Ez az ablak a kivetítőn is látszik.</p><p id="notes-text"></p><p>← →: diák · A kétszer: válasz · N: jegyzet · Esc: bezárás</p><form method="dialog"><button class="action" type="submit">Bezárás</button></form></div></dialog>
+  <noscript>Az interaktív előadáshoz engedélyezd a JavaScriptet a böngészőben.</noscript>
+  <script>
+    class PresentationController {
+      constructor() {
+        this.allSlides = [...document.querySelectorAll('.slide')];
+        this.index = 0;
+        this.lastAnswerTap = null;
+        this.notes = document.querySelector('#notes-dialog');
+        this.previous = document.querySelector('#previous');
+        this.next = document.querySelector('#next');
+        this.demo = document.querySelector('#demo-choice');
+        this.applyDemo();
+        this.previous.addEventListener('click', () => this.goTo(this.index - 1));
+        this.next.addEventListener('click', () => this.goTo(this.index + 1));
+        this.demo.addEventListener('change', () => this.applyDemo());
+        document.querySelector('#notes-button').addEventListener('click', () => this.showNotes());
+        document.querySelectorAll('[data-reveal]').forEach(button => {
+          button.addEventListener('click', () => this.toggleAnswer(button));
+        });
+        document.addEventListener('keydown', event => this.onKey(event));
+      }
+
+      applyDemo() {
+        const current = this.slides?.[this.index];
+        this.allSlides.forEach(slide => {
+          const excluded = Boolean(slide.dataset.demo && slide.dataset.demo !== this.demo.value);
+          slide.classList.toggle('excluded', excluded);
+          slide.hidden = true;
+          slide.inert = true;
+        });
+        this.slides = this.allSlides.filter(slide => !slide.classList.contains('excluded'));
+        this.goTo(Math.max(0, this.slides.indexOf(current)));
+      }
+
+      goTo(index) {
+        this.lastAnswerTap = null;
+        this.index = Math.max(0, Math.min(index, this.slides.length - 1));
+        this.slides.forEach((slide, position) => {
+          slide.hidden = position !== this.index;
+          slide.inert = position !== this.index;
+        });
+        const active = this.slides[this.index];
+        active.querySelectorAll('.reveal').forEach(element => element.classList.add('is-visible'));
+        this.previous.disabled = this.index === 0;
+        this.next.disabled = this.index === this.slides.length - 1;
+        document.querySelector('#counter').value = `${this.index + 1} / ${this.slides.length}`;
+        document.querySelector('#chapter').textContent = active.dataset.chapter;
+        document.querySelector('#progress').style.width = `${100 * this.index / Math.max(1, this.slides.length - 1)}%`;
+        document.title = `${this.index + 1} · Iskola másként 2026`;
+      }
+
+      toggleAnswer(button) {
+        const answer = document.getElementById(button.dataset.reveal);
+        answer.hidden = !answer.hidden;
+        button.setAttribute('aria-expanded', String(!answer.hidden));
+      }
+
+      revealNextAnswer() {
+        const buttons = [...this.slides[this.index].querySelectorAll('[data-reveal]')];
+        const button = buttons.find(item => document.getElementById(item.dataset.reveal).hidden);
+        if (button) this.toggleAnswer(button);
+      }
+
+      showNotes() {
+        this.lastAnswerTap = null;
+        document.querySelector('#notes-text').textContent = this.slides[this.index].dataset.notes || '';
+        this.notes.showModal();
+      }
+
+      onKey(event) {
+        if (event.ctrlKey || event.metaKey || event.altKey || event.repeat || event.isComposing) return;
+        if (this.notes.open) return;
+        if (event.target instanceof HTMLElement && event.target.closest('input, textarea, select, [contenteditable="true"]')) return;
+        const key = event.key.toLowerCase();
+        if (key === 'a') {
+          event.preventDefault();
+          const now = performance.now();
+          if (this.lastAnswerTap !== null && now - this.lastAnswerTap <= 450) {
+            this.lastAnswerTap = null;
+            this.revealNextAnswer();
+          } else {
+            this.lastAnswerTap = now;
+          }
+          return;
+        }
+        this.lastAnswerTap = null;
+        const destinations = { ArrowRight: this.index + 1, ArrowLeft: this.index - 1, Home: 0, End: this.slides.length - 1 };
+        if (Object.hasOwn(destinations, event.key)) {
+          event.preventDefault();
+          this.goTo(destinations[event.key]);
+        } else if (key === 'n') {
+          event.preventDefault();
+          this.showNotes();
+        }
+      }
+    }
+    new PresentationController();
+  </script>
+</body>
+</html>

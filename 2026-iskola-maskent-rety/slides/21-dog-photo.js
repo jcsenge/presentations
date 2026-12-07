@@ -1,5 +1,0 @@
-slideTemplates.push(`
-<section class="slide" id="dog-photo" data-chapter="AI és képek" data-notes="Ezek egyszerű képszerkesztett montázsok, nem AI-val generált bizonyítékok. Mondd ezt el a leleplezésnél. A valósághű AI-képeknél ugyanúgy fontos a forrás; a képhibák keresése önmagában nem megbízható módszer.">
-  <div class="slide-content split"><div class="stack"><p class="eyebrow">Kép, szerkesztés, AI</p><h2>Mit mond el<br><mark>önmagában</mark><br>egy kép?</h2><p>Egy kép lehet fotó, festmény, szerkesztett vagy AI-val készült.</p><div class="reveal-answer"><button class="action" data-reveal="dog-answer" aria-expanded="false" type="button">Mi segít ellenőrizni?</button><div class="answer" id="dog-answer" hidden><p>A forrás, a készítő és más megbízható beszámolók. A kép kinézete önmagában kevés.</p></div></div></div><figure class="moon-scene"><div class="moon-label">A SAJÁT FESTMÉNYEM</div><img src="photos/painting.jpeg" alt="Festmény egy kutyáról és egy körtéről"><div class="moon-ground" aria-hidden="true"></div><figcaption>Ez egy festmény, nem fénykép.</figcaption></figure></div>
-</section>
-`);

@@ -1,5 +1,0 @@
-slideTemplates.push(`
-<section class="slide" id="years" data-chapter="Online élet" data-notes="Interpol szerint az online ismerős lehet más, mint akinek mondja magát. Mesélj itt egy rövid, anonimizált saját példát: mi volt furcsa, és hogyan ellenőrizted. Jelszót és belépőkódot ne kérj be a közönségtől.">
-  <div class="slide-content split"><div class="stack"><p class="eyebrow">Saját példa: online ismerős</p><h2>„De már<br><mark>3 éve</mark><br>együtt játszunk!”</h2><p>Az online ismerős lehet más, mint akinek mondja magát.<br>A jelszó maradjon privát.</p></div><div class="chat card"><span class="label">Kitalált beszélgetés</span><blockquote>„Add meg a jelszavad, megszerzem neked a ritka tárgyat. Bízhatsz bennem.”</blockquote><div class="reveal-answer"><button class="action" data-reveal="years-answer" aria-expanded="false" type="button">Mi a gond?</button><div class="answer" id="years-answer" hidden><p>Az együtt töltött idő nem ellenőrzi, ki van a fiók mögött. Jelszót és belépőkódot ne adj át.</p></div></div></div></div>
-</section>
-`);

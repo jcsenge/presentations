@@ -1,5 +1,5 @@
 slideTemplates.push(`
-<section class="slide" id="already" data-chapter="Segítséget kérni ér" data-notes="Ezt lassan, komolyan mondd el. Ne ígérj olyasmit, hogy biztosan senki nem lesz mérges. A fontos állítás: segítséget akkor is megérdemelsz, ha már történt valami. Ne szólíts fel nyilvános megosztásra.">
-  <div class="slide-content"><p class="eyebrow">Ezt különösen fontos tudnod</p><h2>Akkor is kérhetsz segítséget,<br>ha <mark>már elküldted.</mark></h2><p class="large-quote">Vagy kattintottál.<br>Vagy válaszoltál.<br>Vagy megszegtél egy szabályt.</p><p><strong>Megérdemled a segítséget.</strong></p></div>
+<section class="slide" id="already" data-chapter="Online biztonság" data-notes="Interpol kiemeli: ha valaki már megosztott valamit, a szégyenérzet ne akadályozza meg a jelentést vagy a segítségkérést. Ne kérj nyilvános megosztást a csoporttól.">
+  <div class="slide-content"><p class="eyebrow">Ha már elküldted vagy válaszoltál</p><h2>A helyzetet akkor is<br><mark>lehet jelenteni.</mark></h2><p class="large-quote">Ne küldj többet.<br>Mentsd el, ami történt.<br>Mutasd meg egy felnőttnek.</p><p>Nem kell egyedül kezelni a helyzetet.</p></div>
 </section>
 `);

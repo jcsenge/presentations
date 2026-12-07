@@ -1,0 +1,5 @@
+slideTemplates.push(`
+<section class="slide" id="dog-photo" data-chapter="AI és képek" data-notes="Ezek egyszerű képszerkesztett montázsok, nem AI-val generált bizonyítékok. Mondd ezt el a leleplezésnél. A valósághű AI-képeknél ugyanúgy fontos a forrás; a képhibák keresése önmagában nem megbízható módszer.">
+  <div class="slide-content split"><div class="stack"><p class="eyebrow">Rendkívüli kutyahír</p><h2>A kutyám<br><mark>a Holdon járt?</mark></h2><p>Ha van róla kép,<br>akkor megtörtént?</p><div class="reveal-answer"><button class="action" data-reveal="dog-answer" aria-expanded="false" type="button">Mutasd a trükköt!</button><div class="answer" id="dog-answer" hidden><p>Ez egy szerkesztett montázs. Az AI is készíthet képet olyasmiről, ami sosem történt meg.</p></div></div></div><figure class="moon-scene"><div class="moon-label">HOLDKÜLDETÉS / 2026</div><img src="kutya.jpeg" alt="Játékos montázs: a kutya kör alakú keretben, rajzolt holdfelszín fölött"><div class="moon-ground" aria-hidden="true"></div><figcaption>Vajon hihetünk a képnek?</figcaption></figure></div>
+</section>
+`);

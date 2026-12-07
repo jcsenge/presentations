@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f5f4">
   <meta name="description" content="Interaktív iskolai előadás a szoftverfejlesztésről, a mesterséges intelligenciáról és az online biztonságról.">
-  <title>Ne csak kattints. Értsd is. · Iskola másként 2026</title>
+  <title>Szoftverfejlesztés, internet és AI · Iskola másként 2026</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23c0ffee'/%3E%3Ctext x='12' y='44' font-size='38' font-family='monospace' fill='%23192320'%3E%3E_%3C/text%3E%3C/svg%3E">
   <style id="theme">
     :root { color-scheme: light; --paper: #f4f5f4; --ink: #192320; --muted: #4b5853; --mint: #c0ffee; --line: #bdc8c2; --white: #fff; --pad: clamp(22px, 4.5vw, 88px); --gap: clamp(14px, 2.4vh, 32px); --body: clamp(21px, 2vw, 36px); --title: clamp(36px, 5.1vw, 88px); }
@@ -23,6 +23,7 @@
     h1, h2, h3, p, figure, blockquote { margin: 0; }
     h1, h2 { font-size: var(--title); line-height: 1.06; letter-spacing: -.045em; text-wrap: balance; }
     h1 { font-size: clamp(46px, 6.7vw, 116px); }
+    #hello h1 { font-size: clamp(32px, 4.1vw, 68px); }
     h3 { font-size: clamp(24px, 2.7vw, 44px); line-height: 1.15; }
     p, li, blockquote { font-size: var(--body); line-height: 1.4; text-wrap: pretty; }
     .lead { max-width: 38ch; }
@@ -193,97 +194,42 @@
 <body>
   <header class="brand"><span>&gt;_</span> ISKOLA MÁSKÉNT / 2026</header>
   <div class="top-actions"><button class="small-button" id="notes-button" type="button">Jegyzet · N</button><select class="small-button" id="demo-choice" aria-label="Gyakorlati bemutató"><option value="game">Demó: játék</option><option value="robot">Demó: alma a hűtőben</option></select></div>
-  <main id="deck" aria-label="Iskolai előadás">
-    <section class="slide" id="hello" data-chapter="Ismerkedés · 0–10 perc" data-notes="Köszöntsd a csoportot. Mondd el: ma nem felelés lesz, lehet tippelni és hibázni. A teljes bevezető legfeljebb 10 perc. Körülbelül 32 gyereknél kézfeltartással szavazzatok; ne kérdezz rá személyes online élményekre.">
-      <div class="slide-content split">
-        <div class="stack"><p class="eyebrow">Szoftver · AI · online biztonság</p><h1>Ne csak<br>kattints.<br><mark>Értsd is.</mark></h1><p class="lead">Ma ti is fejlesztők<br>és digitális nyomozók lesztek.</p></div>
-        <div class="hero-terminal mint-card card reveal"><span class="label">Mai küldetés</span><p class="terminal-line">Kérdezz.</p><p class="terminal-line">Próbáld ki.</p><p class="terminal-line">Ellenőrizd.<span class="cursor" aria-hidden="true">_</span></p><div class="terminal-foot">Nem kell mindent tudnod.</div></div>
-      </div>
-    </section>
-    <section class="slide" id="about" data-chapter="Ismerkedés · 0–3 perc" data-notes="Mutatkozz be a saját szavaiddal. Adj hozzá két valódi hobbit szóban; ezekről még nincs megadott információ. Meséld el a kutya nevét, ha szeretnéd. A kép az előző előadás szerkesztett kutyás illusztrációja, nem új AI-generálás.">
-      <div class="slide-content split"><div class="stack"><p class="eyebrow">Szia, Csenge vagyok.</p><h2>A munkám:<br><mark>ötletből</mark><br>működő dolog.</h2><p>Szoftvermérnök vagyok.<br>Mesterséges intelligenciával is dolgozom.</p><p class="subtle">És van egy négylábú segítőm.</p></div><figure class="dog-portrait"><img src="kutya.jpeg" alt="Alvó kutya egy szerkesztett illusztráción"><figcaption>Ő ma a példák főszereplője.</figcaption></figure></div>
-    </section>
-    <section class="slide" id="software" data-chapter="Ismerkedés · 3–6 perc" data-notes="Kézfeltartás: melyikben van szoftver? Játékkonzol, telefon, mosógép, autó. Magyarázd el: a szoftver utasításokból áll; a fejlesztéshez először meg kell értenünk a megoldandó problémát.">
-      <div class="slide-content"><p class="eyebrow">Gyors szavazás</p><h2>Hol lakik a <mark>szoftver?</mark></h2><div class="tiles"><div class="tile"><span class="symbol" aria-hidden="true">↗</span><h3>A játékodban</h3><p>Mi történjen, ha megnyomsz egy gombot?</p></div><div class="tile"><span class="symbol" aria-hidden="true">◎</span><h3>A mosógépben</h3><p>Mikor induljon el az öblítés?</p></div><div class="tile"><span class="symbol" aria-hidden="true">⌁</span><h3>Egy térképen</h3><p>Merre menj, hogy odaérj?</p></div></div></div>
-    </section>
-    <section class="slide" id="engineer" data-chapter="Ismerkedés · 3–6 perc" data-notes="A fejlesztő nem csak gépel. Kérdez, tervez, együtt dolgozik másokkal, tesztel és javít. Kérdezd: honnan tudjuk, hogy valami tényleg kész? Rövid válasz után menj tovább.">
-      <div class="slide-content"><p class="eyebrow">Nem csak kódolás</p><h2>Mit csinál egy<br><mark>szoftvermérnök?</mark></h2><div class="process"><span>Megérti<br>a problémát</span><b aria-hidden="true">→</b><span>Épít egy<br>megoldást</span><b aria-hidden="true">→</b><span>Kipróbálja.<br>Aztán javít.</span></div><p class="subtle">És mindezt általában egy csapattal.</p></div>
-    </section>
-    <section class="slide" id="my-job" data-chapter="Ismerkedés · 6–8 perc" data-notes="Ez a munkakör általános leírása. Mesélj mellé egy saját, nyilvánosan elmondható példát. Nem került a diákra belső céges projekt vagy ügyféladat. AI = mesterséges intelligencia; a részletes magyarázat később jön.">
-      <div class="slide-content"><p class="eyebrow">Az én munkám</p><h2>AI-val dolgozom.<br>De én is <mark>gondolkodom.</mark></h2><div class="tiles"><div class="tile"><h3>Kitaláljuk</h3><p>Miben segítsen a program?</p></div><div class="tile"><h3>Megépítjük</h3><p>Hogyan működjön együtt az AI és a szoftver?</p></div><div class="tile"><h3>Ellenőrizzük</h3><p>Jó a válasz? Mi történik, ha téved?</p></div></div></div>
-    </section>
-    <section class="slide" id="your-turn" data-chapter="Ismerkedés · 8–10 perc" data-notes="Legkésőbb a 10. percnél indítsd a gyakorlati részt. Kisebbeknek Scratch vagy papíron tervezett játék is elég. Nagyobbaktól kérdezd meg: milyen bosszantó dolgot oldanának meg egy programmal? Nem kell most fiókot létrehozni.">
-      <div class="slide-content"><p class="eyebrow">Lehetnél te is fejlesztő?</p><h2>Nem zseninek kell lenned.<br><mark>Kíváncsinak.</mark></h2><div class="tiles"><div class="tile"><h3>Kezdd kicsiben.</h3><p>Például egy Scratch-játékkal.</p></div><div class="tile"><h3>Merj hibázni.</h3><p>A hiba egy nyom, nem egy jegy.</p></div><div class="tile"><h3>Kérdezz másokat.</h3><p>A fejlesztés csapatmunka.</p></div></div></div>
-    </section>
-    <section class="slide" id="robot-task" data-demo="robot" data-chapter="Közös kísérlet · 10–25 perc" data-notes="Te vagy a szó szerint értő robot. Egy alma és egy doboz is elég kelléknek. A csoport utasít, te végrehajtod. Ne a gyereken nevessetek, hanem a robot furcsa viselkedésén. Alternatíva: szendvicskészítés játék alapanyagokból.">
-      <div class="slide-content"><p class="eyebrow">Ti vagytok a programozók. Én vagyok a robot.</p><h2>Tegyünk egy almát<br><mark>a hűtőbe.</mark></h2><div class="card mint-card"><p class="large-quote">„Csináld, amit mondok.”<br>Nem azt, amire gondolok.</p></div><p>Ki adja az első utasítást?</p></div>
-    </section>
-    <section class="slide" id="robot-test" data-demo="robot" data-chapter="Közös kísérlet · 10–25 perc" data-notes="Futtassátok le az utasításokat eltérő kezdőhelyzetekkel. Ha tele van a hűtő, kell egy új döntés. Siker: az alma bent, az ajtó csukva, semmi sem tört el. Vezesd rá őket a feltételekre és a tesztelésre.">
-      <div class="slide-content"><p class="eyebrow">Most jön a teszt</p><h2>És ha a hűtő<br>már <mark>nyitva van?</mark></h2><div class="tiles"><div class="tile"><h3>Csukva van.</h3><p>Melyik lépés kell először?</p></div><div class="tile"><h3>Nyitva van.</h3><p>Ugyanaz a megoldás jó?</p></div><div class="tile"><h3>Tele van.</h3><p>Mi legyen az új szabály?</p></div></div><p class="subtle">Ugyanazt a megoldást több helyzetben is teszteljük.</p></div>
-    </section>
-    <section class="slide" id="game-rules" data-demo="game" data-chapter="Közös kísérlet · 10–25 perc" data-notes="Válasszatok egy apró játékot. A játékot külön kell előkészíteni vagy élőben megépíteni; a diák nem tartalmaznak játszható demót. Ha szándékosan beültetett hibát mutatsz, ezt mondd el. Ne ígérd, hogy az AI biztosan nem tudja megjavítani. Internet nélkül az almás robotfeladat is működik.">
-      <div class="slide-content"><p class="eyebrow">Építsünk egy apró játékot</p><h2>Almavadászat.<br>Először a <mark>szabályok.</mark></h2><div class="tiles"><div class="tile"><h3>1 alma = 1 pont.</h3><p>Kattints az almára.</p></div><div class="tile"><h3>Egy kör: 20 mp.</h3><p>Ha lejár, vége a gyűjtésnek.</p></div><div class="tile"><h3>Újraindítás?</h3><p>Új kör. Ugyanolyan sebesség.</p></div></div><p class="subtle">Honnan fogjuk tudni, hogy tényleg jól működik?</p></div>
-    </section>
-    <section class="slide" id="debug" data-demo="game" data-chapter="Közös kísérlet · 10–25 perc" data-notes="Itt válts át a külön élő játékbemutatóra. Példahiba: újraindításkor a régi időzítő nem áll le, ezért gyorsul a visszaszámlálás. Ha AI-val dolgozol, ellenőrizzétek a javasolt javítást. Ne ígérd meg, hogy az AI biztosan elrontja.">
-      <div class="slide-content"><p class="eyebrow">Élő bemutató</p><h2>Újraindítjuk.<br>Miért lett <mark>gyorsabb?</mark></h2><div class="process"><span>Figyeld meg<br>a hibát.</span><b aria-hidden="true">→</b><span>Próbáld<br>újra előidézni.</span><b aria-hidden="true">→</b><span>Javítsd.<br>És teszteld újra.</span></div><p class="subtle">Az AI javasolhat megoldást. De működik is?</p></div>
-    </section>
-    <section class="slide" id="engineering-lesson" data-chapter="Közös kísérlet · 10–25 perc" data-notes="Zárd le a gyakorlati részt a 25. perc körül. A fejlesztő és az AI is tévedhet. A lényeg a követelmény megértése és az ellenőrzés, nem az AI legyőzése.">
-      <div class="slide-content"><p class="eyebrow">Ez az igazi fejlesztés</p><h2>Nem az a kérdés:<br>„Van már kód?”</h2><div class="card mint-card"><p class="large-quote">Hanem az: <strong>„Honnan tudjuk,<br>hogy jól működik?”</strong></p></div></div>
-    </section>
-    <section class="slide" id="social" data-chapter="Online élet · 25–33 perc" data-notes="Ne feltételezd, hogy mindenkinek van közösségi fiókja. Játékbeli chat is jó példa. Az egyes szolgáltatásoknak vannak életkori szabályai; nem cél fióknyitásra biztatni. Kérdés: miért jó együtt játszani vagy alkotni?">
-      <div class="slide-content"><p class="eyebrow">Facebook · TikTok · videók · játékbeli chat</p><h2>Mi az a<br><mark>közösségi média?</mark></h2><p class="lead">Olyan online tér, ahol tartalmakat osztunk meg, nézünk, és kapcsolatba lépünk másokkal.</p><div class="tiles"><div class="tile"><h3>Alkotunk.</h3></div><div class="tile"><h3>Kapcsolódunk.</h3></div><div class="tile"><h3>Tanulunk.</h3></div></div></div>
-    </section>
-    <section class="slide" id="feed" data-chapter="Online élet · 25–33 perc" data-notes="Magyarázd el: a rendszer jelekből következtet arra, mire figyelsz. Nem gondolatolvasás, és nem az igazságot rangsorolja. Kisebbeknek: ha sok kutyás videót nézel, még többet kaphatsz.">
-      <div class="slide-content"><p class="eyebrow">„Csak még egy videó…”</p><h2>A hírfolyam nem<br><mark>véletlen sorrend.</mark></h2><div class="tiles"><div class="tile"><h3>Megnézed.</h3><p>A rendszer észreveszi, mire figyelsz.</p></div><div class="tile"><h3>Ajánl még.</h3><p>Hasonló videókat tesz eléd.</p></div><div class="tile"><h3>Te döntesz.</h3><p>Tarthatsz szünetet. Kiléphetsz.</p></div></div><p class="subtle">Attól, hogy sokan látják, még nem biztos, hogy igaz.</p></div>
-    </section>
-    <section class="slide" id="years" data-chapter="Online élet · 25–33 perc" data-notes="Hangsúlyozd: valaki akár évekig is másnak mutathatja magát. Egy valódi barát is kérhet veszélyes dolgot, és az ismerős fiókját más is átveheti. Nem a bizalmat vagy a barátságot tiltjuk, hanem határokat tanulunk. Itt fér el egy saját, igaz történet, ha szeretnéd; a történet részleteit még te adod hozzá.">
-      <div class="slide-content split"><div class="stack"><p class="eyebrow">Mit válaszolnál?</p><h2>„De már<br><mark>3 éve</mark><br>együtt játszunk!”</h2><p>Az online barátság lehet valódi.<br>A jelszavad akkor is a tiéd.</p></div><div class="chat card"><span class="label">Kitalált beszélgetés</span><blockquote>„Add meg a jelszavad, megszerzem neked a ritka tárgyat. Bízhatsz bennem.”</blockquote><div class="reveal-answer"><button class="action" data-reveal="years-answer" aria-expanded="false" type="button">Mitől veszélyes?</button><div class="answer" id="years-answer" hidden><p>Az eltelt idő nem igazolja, ki van a fiók mögött. Jelszót és belépőkódot ne adj át.</p></div></div></div></div>
-    </section>
-    <section class="slide" id="money" data-chapter="Online élet · 25–33 perc" data-notes="Nagyobbaknak pénzkérés, kisebbeknek játékbeli ajándékkártya. A megjelenített név és a profilkép másolható. Ellenőrzéshez ismert elérhetőséget használjunk, ne az üzenetben kapott új számot.">
-      <div class="slide-content"><p class="eyebrow">Ugyanaz a név. Ugyanaz a profilkép.</p><h2>Biztos, hogy <mark>ő az?</mark></h2><blockquote class="card large-quote">„Szia, új számom van! Küldj gyorsan pénzt, később elmondom!”</blockquote><div class="reveal-answer"><button class="action" data-reveal="money-answer" aria-expanded="false" type="button">Előbb mit csinálnál?</button><div class="answer" id="money-answer" hidden><p>Állj meg. Szólj egy felnőttnek. Ellenőrizzétek a kérést egy már ismert elérhetőségen.</p></div></div></div>
-    </section>
-    <section class="slide" id="gifts" data-chapter="Segítséget kérni ér · 33–39 perc" data-notes="Ez nyomásgyakorlás. Ajándékért nem tartozol személyes képpel, titokkal vagy találkozóval. Ne kérj személyes vallomásokat a csoport előtt. Ha valaki érintettnek tűnik, vonj be egy tanárt négyszemközt.">
-      <div class="slide-content"><p class="eyebrow">Piros zászló: nyomás és titkolózás</p><h2>„Vettem neked ajándékot.<br>Most te <mark>tartozol.</mark>”</h2><div class="card"><p class="large-quote">„Küldj egy képet.<br>De ezt ne mondd el senkinek.”</p></div><p><strong>Nem tartozol képpel, titokkal vagy találkozóval.</strong><br>Állj meg, és szólj egy megbízható felnőttnek.</p></div>
-    </section>
-    <section class="slide" id="urgent" data-chapter="Segítséget kérni ér · 33–39 perc" data-notes="Magyarázd el egyszerűen: privát vagy intim kép = olyan testrészről készült kép is, amit az alsónemű takar. Ismerőstől is veszélyes lehet ilyen kérés. Titkos találkozóra ne menj el. Közvetlen fizikai veszély esetén azonnali felnőtt vagy sürgősségi segítség kell.">
-      <div class="slide-content"><p class="eyebrow">Nem kell egyedül megoldanod</p><h2>Mikor kell <mark>rögtön</mark><br>egy felnőtt?</h2><div class="tiles"><div class="tile"><h3>Fenyegetnek.</h3><p>Pénzt vagy újabb képet követelnek.</p></div><div class="tile"><h3>Titkos találkozót kérnek.</h3><p>„Ne szólj a szüleidnek.”</p></div><div class="tile"><h3>Intim képet kérnek.</h3><p>Vagy bármit, amitől rosszul érzed magad.</p></div></div></div>
-    </section>
-    <section class="slide" id="help" data-chapter="Segítséget kérni ér · 33–39 perc" data-notes="Gyakoroljátok el együtt a három lépést. Ne fizessenek, ne küldjenek újabb képet. Felnőtt segíthet a jelentésben, tiltásban és a szükséges üzenetek biztonságos megőrzésében. Intim képeket ne továbbítsanak.">
-      <div class="slide-content"><p class="eyebrow">Három lépés, amit megjegyezhetsz</p><h2>Állj meg.<br><mark>Ne válaszolj tovább.</mark><br>Kérj segítséget.</h2><p class="lead">Szülő, gondviselő, tanár vagy más megbízható felnőtt.</p><p class="subtle">Ha az első nem segít, szólj egy másiknak.</p></div>
-    </section>
-    <section class="slide" id="already" data-chapter="Segítséget kérni ér · 33–39 perc" data-notes="Ezt lassan, komolyan mondd el. Ne ígérj olyasmit, hogy biztosan senki nem lesz mérges. A fontos állítás: segítséget akkor is megérdemelsz, ha már történt valami. Ne szólíts fel nyilvános megosztásra.">
-      <div class="slide-content"><p class="eyebrow">Ezt különösen fontos tudnod</p><h2>Akkor is kérhetsz segítséget,<br>ha <mark>már elküldted.</mark></h2><p class="large-quote">Vagy kattintottál.<br>Vagy válaszoltál.<br>Vagy megszegtél egy szabályt.</p><p><strong>Megérdemled a segítséget.</strong></p></div>
-    </section>
-    <section class="slide" id="ai" data-chapter="AI és képek · 39–45 perc" data-notes="AI = mesterséges intelligencia. Sokféle AI van. A generatív AI tanult minták alapján új szöveget, képet vagy hangot hoz létre. Nem ember, és nem garantált igazságforrás. Kisebbeknek elég: sok példából mintákat tanult, de hibázhat.">
-      <div class="slide-content"><p class="eyebrow">AI = mesterséges intelligencia</p><h2>Példákból tanult<br><mark>mintákkal dolgozik.</mark></h2><div class="tiles"><div class="tile"><h3>Felismerhet.</h3><p>Például egy kutyát a képen.</p></div><div class="tile"><h3>Létrehozhat.</h3><p>Szöveget, képet vagy hangot.</p></div><div class="tile"><h3>Tévedhet.</h3><p>Akkor is, ha nagyon magabiztos.</p></div></div></div>
-    </section>
-    <section class="slide" id="dog-photo" data-chapter="AI és képek · 39–45 perc" data-notes="Ezek egyszerű képszerkesztett montázsok, nem AI-val generált bizonyítékok. Mondd ezt el a leleplezésnél. A valósághű AI-képeknél ugyanúgy fontos a forrás; a képhibák keresése önmagában nem megbízható módszer.">
-      <div class="slide-content split"><div class="stack"><p class="eyebrow">Rendkívüli kutyahír</p><h2>A kutyám<br><mark>a Holdon járt?</mark></h2><p>Ha van róla kép,<br>akkor megtörtént?</p><div class="reveal-answer"><button class="action" data-reveal="dog-answer" aria-expanded="false" type="button">Mutasd a trükköt!</button><div class="answer" id="dog-answer" hidden><p>Ez egy szerkesztett montázs. Az AI is készíthet képet olyasmiről, ami sosem történt meg.</p></div></div></div><figure class="moon-scene"><div class="moon-label">HOLDKÜLDETÉS / 2026</div><img src="kutya.jpeg" alt="Játékos montázs: a kutya kör alakú keretben, rajzolt holdfelszín fölött"><div class="moon-ground" aria-hidden="true"></div><figcaption>Vajon hihetünk a képnek?</figcaption></figure></div>
-    </section>
-    <section class="slide" id="proof" data-chapter="AI és képek · 39–45 perc" data-notes="Egy kép, képernyőkép vagy ismerős hang sem feltétlen bizonyíték. Kérdés: egy vicces kutyamontázs és egy embert megalázó hamis kép között mi a különbség? Nem továbbítani, felnőttnek jelezni, ha valakit bántanak.">
-      <div class="slide-content"><p class="eyebrow">A hihető nem ugyanaz, mint az igaz</p><h2>Ne csak azt kérdezd:<br><mark>„Jól néz ki?”</mark></h2><div class="tiles"><div class="tile"><h3>Ki tette közzé?</h3><p>Ismerjük a forrását?</p></div><div class="tile"><h3>Mi támasztja alá?</h3><p>Más megbízható hely is megerősíti?</p></div><div class="tile"><h3>Kit bánthat?</h3><p>Ne terjessz megalázó vagy privát képet.</p></div></div></div>
-    </section>
-    <section class="slide" id="photo-clues" data-chapter="Fotók és AI · 45–50 perc" data-notes="A cetlin kitalált adatok vannak. Keressétek meg, mi árulhat el többet egy képen, mint a főszereplő: cím, iskola, egyenruha, helyadat. A feladat nem arra tanít, hogyan keressünk meg valakit.">
-      <div class="slide-content split"><div class="stack"><p class="eyebrow">Mit árul el a háttér?</p><h2>„Csak egy<br><mark>kutyás kép.</mark>”</h2><p>Mit vágnál le róla,<br>mielőtt megosztod?</p><div class="reveal-answer"><button class="action" data-reveal="clues-answer" aria-expanded="false" type="button">Nézzük meg!</button><div class="answer" id="clues-answer" hidden><p>A cím vagy az iskola neve is személyes információ lehet. A háttérre is figyelj.</p></div></div></div><figure class="clue-photo"><img src="kutya.jpeg" alt="Kutyás illusztráció kitalált címet és iskolanevet mutató cetlivel"><div class="address-note">MINTA UTCA 12.<br>MINTA ISKOLA<br><small>Kitalált adatok</small></div></figure></div>
-    </section>
-    <section class="slide" id="upload" data-chapter="Fotók és AI · 45–50 perc" data-notes="Ne állítsd, hogy minden AI-feltöltést tanításra használnak. A tárolás, hozzáférés és felhasználás a szolgáltatástól és beállításoktól függ. A gyerekek felnőttel nézzék meg az életkori és adatvédelmi szabályokat. A bemutató semmit nem tölt fel.">
-      <div class="slide-content"><p class="eyebrow">Mi történik, ha feltöltöd AI-ba?</p><h2>A kép <mark>elhagyhatja</mark><br>a készülékedet.</h2><div class="process"><span>A te<br>fotód</span><b aria-hidden="true">→</b><span>Egy szolgáltató<br>rendszere</span><b aria-hidden="true">→</b><span>Tárolás és használat:<br>a szabályoktól függ</span></div><p>Ne tölts fel intim képet vagy személyes adatot.<br>Más képéhez is kérj engedélyt; kérj felnőtt segítséget.</p></div>
-    </section>
-    <section class="slide" id="homework" data-chapter="AI és tanulás · 45–50 perc" data-notes="Kézfeltartással szavazzatok. A tanár szabályai döntik el, használható-e AI az adott feladathoz. Egy tipp is lehet téves. Ha AI-t használnak és ezt jelezni kell, mondják el. Személyes adatot ne írjanak be.">
-      <div class="slide-content"><p class="eyebrow">AI + házi feladat</p><h2>Segít <mark>tanulni</mark>,<br>vagy helyetted dolgozik?</h2><div class="tiles"><div class="tile"><span class="label">A</span><h3>„Adj egy tippet.”</h3><p>Utána én gondolkodom tovább.</p></div><div class="tile"><span class="label">B</span><h3>„Kérdezz ki.”</h3><p>Gyakorlok, és ellenőrzöm a válaszokat.</p></div><div class="tile"><span class="label">C</span><h3>„Írd meg helyettem.”</h3><p>Beadom, de nem értem.</p></div></div><p class="subtle">Először mindig a tanár szabályait nézd meg.</p></div>
-    </section>
-    <section class="slide" id="explain" data-chapter="AI és tanulás · 45–50 perc" data-notes="Ez egy gyors önellenőrző kérdés, nem önmagában bizonyítéka a szabályos AI-használatnak. Kérj egy saját példát, vagy oldjanak meg egy hasonló feladatot az AI nélkül.">
-      <div class="slide-content"><p class="eyebrow">A legegyszerűbb önellenőrzés</p><h2>El tudom magyarázni<br><mark>a saját szavaimmal?</mark></h2><p class="large-quote">Ha nem, még van mit tanulnom.</p><p class="subtle">A kész válasz nem ugyanaz, mint a megszerzett tudás.</p></div>
-    </section>
-    <section class="slide" id="finish" data-chapter="Kérdések · 50–55 perc" data-notes="Kérj egy-egy választ: mit csinál egy mérnök, mit nem bizonyít egy kép, kitől lehet segítséget kérni? A 60 perces változatban maradjon öt extra perc kérdésekre. Személyes problémát ne beszéljetek meg a csoport előtt, segíts a tanárhoz fordulni.">
-      <div class="slide-content"><p class="eyebrow">Három dolog, amit vigyél magaddal</p><h2><mark>Kérdezz.</mark> Ellenőrizz.<br>Kérj segítséget.</h2><div class="tiles"><div class="tile"><h3>Te is alkothatsz.</h3><p>A hibákból lehet tanulni.</p></div><div class="tile"><h3>A hihető nem bizonyíték.</h3><p>Egy profil, kép vagy AI-válasz is tévedésbe vihet.</p></div><div class="tile"><h3>Nem vagy egyedül.</h3><p>Akkor is kérhetsz segítséget, ha már baj történt.</p></div></div><p><strong>Ti mit kérdeznétek?</strong></p></div>
-    </section>
-  </main>
+  <main id="deck" aria-label="Iskolai előadás"></main>
   <nav class="controls" aria-label="Diák közötti léptetés"><span id="chapter"></span><div class="controls-group"><button class="nav-button" id="previous" aria-label="Előző dia" type="button">←</button><output id="counter" aria-live="polite"></output><button class="nav-button" id="next" aria-label="Következő dia" type="button">→</button></div></nav>
   <div id="progress" aria-hidden="true"></div>
   <dialog id="notes-dialog" aria-labelledby="notes-heading"><div class="stack"><h2 id="notes-heading">Előadói jegyzet</h2><p class="subtle">Ez az ablak a kivetítőn is látszik.</p><p id="notes-text"></p><p>← →: diák · A kétszer: válasz · N: jegyzet · Esc: bezárás</p><form method="dialog"><button class="action" type="submit">Bezárás</button></form></div></dialog>
   <noscript>Az interaktív előadáshoz engedélyezd a JavaScriptet a böngészőben.</noscript>
+  <script>const slideTemplates = [];</script>
+  <script src="slides/01-hello.js"></script>
+  <script src="slides/02-about.js"></script>
+  <script src="slides/03-software.js"></script>
+  <script src="slides/04-engineer.js"></script>
+  <script src="slides/05-my-job.js"></script>
+  <script src="slides/06-your-turn.js"></script>
+  <script src="slides/07-robot-task.js"></script>
+  <script src="slides/08-robot-test.js"></script>
+  <script src="slides/09-game-rules.js"></script>
+  <script src="slides/10-debug.js"></script>
+  <script src="slides/11-engineering-lesson.js"></script>
+  <script src="slides/12-social.js"></script>
+  <script src="slides/13-feed.js"></script>
+  <script src="slides/14-years.js"></script>
+  <script src="slides/15-money.js"></script>
+  <script src="slides/16-gifts.js"></script>
+  <script src="slides/17-urgent.js"></script>
+  <script src="slides/18-help.js"></script>
+  <script src="slides/19-already.js"></script>
+  <script src="slides/20-ai.js"></script>
+  <script src="slides/21-dog-photo.js"></script>
+  <script src="slides/22-proof.js"></script>
+  <script src="slides/23-photo-clues.js"></script>
+  <script src="slides/24-upload.js"></script>
+  <script src="slides/25-homework.js"></script>
+  <script src="slides/26-explain.js"></script>
+  <script src="slides/27-finish.js"></script>
   <script>
+    document.querySelector('#deck').innerHTML = slideTemplates.join('\n');
+
     class PresentationController {
       constructor() {
         this.allSlides = [...document.querySelectorAll('.slide')];

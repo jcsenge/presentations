@@ -1,0 +1,5 @@
+slideTemplates.push(`
+<section class="slide" id="years" data-chapter="Online élet" data-notes="Hangsúlyozd: valaki akár évekig is másnak mutathatja magát. Egy valódi barát is kérhet veszélyes dolgot, és az ismerős fiókját más is átveheti. Nem a bizalmat vagy a barátságot tiltjuk, hanem határokat tanulunk. Itt fér el egy saját, igaz történet, ha szeretnéd; a történet részleteit még te adod hozzá.">
+  <div class="slide-content split"><div class="stack"><p class="eyebrow">Mit válaszolnál?</p><h2>„De már<br><mark>3 éve</mark><br>együtt játszunk!”</h2><p>Az online barátság lehet valódi.<br>A jelszavad akkor is a tiéd.</p></div><div class="chat card"><span class="label">Kitalált beszélgetés</span><blockquote>„Add meg a jelszavad, megszerzem neked a ritka tárgyat. Bízhatsz bennem.”</blockquote><div class="reveal-answer"><button class="action" data-reveal="years-answer" aria-expanded="false" type="button">Mitől veszélyes?</button><div class="answer" id="years-answer" hidden><p>Az eltelt idő nem igazolja, ki van a fiók mögött. Jelszót és belépőkódot ne adj át.</p></div></div></div></div>
+</section>
+`);

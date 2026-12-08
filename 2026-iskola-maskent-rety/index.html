@@ -72,9 +72,21 @@
     .hobby-card:nth-child(2) { top: 10%; left: 27%; transform: rotate(4deg); }
     .hobby-card:nth-child(3) { top: 1%; left: 52%; transform: rotate(-2deg); }
     .hobby-card:nth-child(4) { top: 13%; right: 1%; transform: rotate(5deg); }
-    .slide-dog { position: absolute; right: clamp(26px, 5vw, 88px); bottom: clamp(70px, 11vh, 118px); z-index: 1; width: min(22vw, 300px); max-height: 45vh; object-fit: contain; object-position: right bottom; pointer-events: none; filter: drop-shadow(5px 8px 0 #c0ffee); }
-    .with-dog .slide-content { padding-right: min(18vw, 250px); }
-    #hello .slide-dog { width: min(36vw, 520px); max-height: 62vh; bottom: 8vh; }
+    .slide-dog { --dog-width: min(22vw, 300px); position: absolute; right: clamp(26px, 5vw, 88px); bottom: 20vh; z-index: 1; width: var(--dog-width); max-height: 42vh; object-fit: contain; object-position: right bottom; pointer-events: none; filter: drop-shadow(5px 8px 0 #c0ffee); }
+    .with-dog .slide-content { padding-right: calc(min(22vw, 300px) + clamp(90px, 9vw, 150px)); }
+    .dog-pose-1 { bottom: 22vh; transform: rotate(-4deg); filter: drop-shadow(6px 8px 0 #c0ffee); }
+    .dog-pose-2 { top: 16vh; bottom: auto; object-position: right top; transform: rotate(3deg); filter: drop-shadow(0 0 22px #c0ffee) drop-shadow(0 0 6px #c0ffee); }
+    .dog-pose-3 { bottom: 30vh; right: clamp(40px, 7vw, 120px); transform: rotate(-1.5deg); filter: drop-shadow(-7px 7px 0 #c0ffee) drop-shadow(0 0 14px #19674f33); }
+    .dog-pose-4 { top: 21vh; bottom: auto; object-position: right top; transform: rotate(5deg) scale(.92); filter: drop-shadow(0 10px 18px #19674f55) drop-shadow(4px 4px 0 #c0ffee); }
+    #hello .slide-dog { --dog-width: min(36vw, 520px); width: var(--dog-width); max-height: 60vh; bottom: 14vh; transform: rotate(2deg); filter: drop-shadow(0 0 28px #c0ffee) drop-shadow(8px 10px 0 #c0ffee); }
+    #hello.with-dog .slide-content { padding-right: calc(min(36vw, 520px) + clamp(40px, 4vw, 80px)); }
+    .slide-meme { --dog-width: min(32vw, 460px); width: var(--dog-width); max-height: 58vh; bottom: 18vh; border-radius: 14px; border: 2px solid var(--ink); background: var(--white); transform: rotate(2.5deg); filter: drop-shadow(8px 8px 0 #c0ffee); }
+    .slide-gif { --dog-width: min(38vw, 580px); width: var(--dog-width); transform: rotate(-2deg); }
+    #engineer.with-dog .slide-content { padding-right: calc(min(32vw, 460px) + clamp(70px, 7vw, 120px)); }
+    #my-job.with-dog .slide-content { padding-right: calc(min(38vw, 580px) + clamp(70px, 7vw, 120px)); }
+    .slide-picture { margin: 0 auto; min-height: 0; display: flex; justify-content: center; }
+    .slide-picture img { width: auto; max-width: 100%; max-height: 62vh; object-fit: contain; border: 2px solid var(--ink); border-radius: 18px; box-shadow: 10px 10px 0 var(--mint); }
+    #ai-chatgpt .slide-picture img { max-height: 50vh; }
     .portrait-photo { align-self: center; width: min(100%, 440px); margin: 0; border: 2px solid var(--ink); border-radius: 20px; overflow: hidden; box-shadow: 10px 10px 0 var(--mint); }
     .portrait-photo img { width: 100%; height: min(57vh, 620px); object-position: center 70%; }
     .everywhere-stamp { display: grid; place-items: center; width: min(100%, 900px); min-height: min(48vh, 520px); margin: auto; border: clamp(6px, 1vw, 14px) solid var(--ink); background: var(--mint); box-shadow: 12px 12px 0 #19232033; font-size: clamp(58px, 10vw, 180px); font-weight: 700; letter-spacing: -.07em; text-transform: uppercase; transform: rotate(-7deg); }
@@ -229,12 +241,10 @@
    <script src="slides/03c-software-everywhere.js"></script>
    <script src="slides/04-engineer.js"></script>
    <script src="slides/05-my-job.js"></script>
-   <script src="slides/06-your-turn.js"></script>
    <script src="slides/20-ai-what.js"></script>
-   <script src="slides/21-ai-tasks.js"></script>
-   <script src="slides/22-ai-chatgpt.js"></script>
-   <script src="slides/23-ai-training.js"></script>
    <script src="slides/24-ai-my-work.js"></script>
+   <script src="slides/22-ai-chatgpt.js"></script>
+   <script src="slides/22b-ai-kinds.js"></script>
    <script src="slides/25-ai-mistakes.js"></script>
    <script src="slides/26-ai-privacy.js"></script>
    <script src="slides/27-ai-images.js"></script>
@@ -262,13 +272,14 @@
 
     const dogPhotos = ['photos/image.png', 'photos/image copy.png', 'photos/image copy 2.png', 'photos/image copy 3.png', 'photos/image copy 4.png', 'photos/image copy 5.png', 'photos/image copy 6.png', 'photos/image copy 7.png'];
     document.querySelectorAll('.slide').forEach((slide, index) => {
-      if (['hello', 'about', 'hobbies', 'dog-photo', 'photo-clues'].includes(slide.id) || slide.querySelector('.slide-dog')) return;
+      if (['hello', 'about', 'hobbies', 'dog-photo', 'photo-clues', 'ai-chatgpt', 'ai-kinds'].includes(slide.id) || slide.querySelector('.slide-dog')) return;
       const dog = document.createElement('img');
       dog.className = 'slide-dog';
       dog.src = dogPhotos[index % dogPhotos.length];
       slide.classList.add('with-dog');
       slide.append(dog);
     });
+    document.querySelectorAll('.slide:not(#hello) .slide-dog:not(.slide-meme)').forEach((dog, index) => dog.classList.add(`dog-pose-${index % 4 + 1}`));
 
     class PresentationController {
       constructor() {

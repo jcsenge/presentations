@@ -1,5 +1,5 @@
 slideTemplates.push(`
 <section class="slide" id="ai-chatgpt" data-chapter="MI">
-  <div class="slide-content"><p class="eyebrow">Hogyan működik a ChatGPT?</p><h2>Kitalálja a<br><mark>következő szót.</mark></h2><div class="process"><span>Kérdés</span><b aria-hidden="true">→</b><span>Következő szó?</span><b aria-hidden="true">→</b><span>Válasz</span></div></div>
+  <div class="slide-content"><h2>Hogyan működik<br>az <mark>AI?</mark></h2><p class="lead">Kitalálja a következő szót.</p><figure class="slide-picture"><img src="photos/ai_explained.jpeg"></figure></div>
 </section>
 `);

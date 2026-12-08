@@ -87,6 +87,9 @@
     .slide-picture { margin: 0 auto; min-height: 0; display: flex; justify-content: center; }
     .slide-picture img { width: auto; max-width: 100%; max-height: 62vh; object-fit: contain; border: 2px solid var(--ink); border-radius: 18px; box-shadow: 10px 10px 0 var(--mint); }
     #ai-chatgpt .slide-picture img { max-height: 50vh; }
+    body.laser-on, body.laser-on * { cursor: none !important; }
+    #laser { position: fixed; inset: 0; z-index: 100; width: 100vw; height: 100vh; pointer-events: none; }
+    .image-placeholder { width: min(100%, 760px); height: min(46vh, 480px); margin: 0 auto; border: 3px dashed var(--line); border-radius: 18px; background: var(--white); }
     .portrait-photo { align-self: center; width: min(100%, 440px); margin: 0; border: 2px solid var(--ink); border-radius: 20px; overflow: hidden; box-shadow: 10px 10px 0 var(--mint); }
     .portrait-photo img { width: 100%; height: min(57vh, 620px); object-position: center 70%; }
     .everywhere-stamp { display: grid; place-items: center; width: min(100%, 900px); min-height: min(48vh, 520px); margin: auto; border: clamp(6px, 1vw, 14px) solid var(--ink); background: var(--mint); box-shadow: 12px 12px 0 #19232033; font-size: clamp(58px, 10vw, 180px); font-weight: 700; letter-spacing: -.07em; text-transform: uppercase; transform: rotate(-7deg); }
@@ -229,7 +232,8 @@
   <main id="deck" aria-label="Iskolai előadás"></main>
    <nav class="controls" aria-label="Diák közötti léptetés"><span id="chapter"></span><div class="controls-group"><button class="nav-button" id="previous" aria-label="Előző dia" type="button">←</button><button class="nav-button" id="next" aria-label="Következő dia" type="button">→</button></div></nav>
   <div id="progress" aria-hidden="true"></div>
-  <dialog id="notes-dialog" aria-labelledby="notes-heading"><div class="stack"><h2 id="notes-heading">Előadói jegyzet</h2><p class="subtle">Ez az ablak a kivetítőn is látszik.</p><p id="notes-text"></p><p>← →: diák · A kétszer: válasz · N: jegyzet · Esc: bezárás</p><form method="dialog"><button class="action" type="submit">Bezárás</button></form></div></dialog>
+  <canvas id="laser" hidden></canvas>
+  <dialog id="notes-dialog" aria-labelledby="notes-heading"><div class="stack"><h2 id="notes-heading">Előadói jegyzet</h2><p class="subtle">Ez az ablak a kivetítőn is látszik.</p><p id="notes-text"></p><p>← →: diák · A kétszer: válasz · N: jegyzet · C: lézer · Esc: bezárás</p><form method="dialog"><button class="action" type="submit">Bezárás</button></form></div></dialog>
   <noscript>Az interaktív előadáshoz engedélyezd a JavaScriptet a böngészőben.</noscript>
   <script>const slideTemplates = [];</script>
    <script src="slides/01-hello.js"></script>
@@ -247,24 +251,20 @@
    <script src="slides/22b-ai-kinds.js"></script>
    <script src="slides/25-ai-mistakes.js"></script>
    <script src="slides/26-ai-privacy.js"></script>
-   <script src="slides/27-ai-images.js"></script>
    <script src="slides/28-ai-homework.js"></script>
+   <script src="slides/28a-social-what.js"></script>
    <script src="slides/29-fb-upload.js"></script>
    <script src="slides/30-fb-terms.js"></script>
    <script src="slides/31-fb-delete.js"></script>
-   <script src="slides/32-fb-ads.js"></script>
    <script src="slides/33-fb-clues.js"></script>
-   <script src="slides/34-fb-friend-photo.js"></script>
+   <script src="slides/34a-info-bubble.js"></script>
    <script src="slides/35-friends-question.js"></script>
+   <script src="slides/35a-communities.js"></script>
    <script src="slides/36-friends-my-story.js"></script>
    <script src="slides/37-friends-red-flags.js"></script>
    <script src="slides/38-friends-years.js"></script>
    <script src="slides/39-friends-boys.js"></script>
    <script src="slides/40-friends-encryption.js"></script>
-   <script src="slides/41-friends-tell.js"></script>
-   <script src="slides/42-hack-what.js"></script>
-   <script src="slides/43-hack-permission.js"></script>
-   <script src="slides/44-hack-demo.js"></script>
    <script src="slides/45-questions-end.js"></script>
    <script src="slides/19-thanks.js"></script>
   <script>
@@ -272,7 +272,7 @@
 
     const dogPhotos = ['photos/image.png', 'photos/image copy.png', 'photos/image copy 2.png', 'photos/image copy 3.png', 'photos/image copy 4.png', 'photos/image copy 5.png', 'photos/image copy 6.png', 'photos/image copy 7.png'];
     document.querySelectorAll('.slide').forEach((slide, index) => {
-      if (['hello', 'about', 'hobbies', 'dog-photo', 'photo-clues', 'ai-chatgpt', 'ai-kinds'].includes(slide.id) || slide.querySelector('.slide-dog')) return;
+      if (['hello', 'about', 'hobbies', 'dog-photo', 'photo-clues', 'ai-chatgpt', 'ai-kinds', 'ai-my-work', 'ai-mistakes', 'ai-privacy', 'fb-clues', 'friends-my-story', 'ai-homework'].includes(slide.id) || slide.querySelector('.slide-dog')) return;
       const dog = document.createElement('img');
       dog.className = 'slide-dog';
       dog.src = dogPhotos[index % dogPhotos.length];
@@ -288,6 +288,8 @@
         this.index = 0;
         this.lastAnswerTap = null;
         this.notes = document.querySelector('#notes-dialog');
+        this.laser = document.querySelector('#laser');
+        this.laserTrail = [];
         this.previous = document.querySelector('#previous');
         this.next = document.querySelector('#next');
         this.goTo(0);
@@ -297,6 +299,7 @@
           button.addEventListener('click', () => this.toggleAnswer(button));
         });
         document.addEventListener('keydown', event => this.onKey(event));
+        document.addEventListener('pointermove', event => this.moveLaser(event));
       }
 
       goTo(index) {
@@ -325,6 +328,67 @@
         const buttons = [...this.slides[this.index].querySelectorAll('[data-reveal]')];
         const button = buttons.find(item => document.getElementById(item.dataset.reveal).hidden);
         if (button) this.toggleAnswer(button);
+      }
+
+      toggleLaser() {
+        this.laser.hidden = !this.laser.hidden;
+        document.body.classList.toggle('laser-on', !this.laser.hidden);
+        this.laserTrail = [];
+        if (!this.laser.hidden) {
+          this.laser.width = innerWidth * devicePixelRatio;
+          this.laser.height = innerHeight * devicePixelRatio;
+          requestAnimationFrame(() => this.drawLaser());
+        }
+      }
+
+      moveLaser(event) {
+        if (this.laser.hidden) return;
+        this.laserTrail = [...this.laserTrail, { x: event.clientX, y: event.clientY, time: performance.now() }];
+      }
+
+      drawLaser() {
+        if (this.laser.hidden) return;
+        const trailLifetime = 900;
+        const now = performance.now();
+        this.laserTrail = this.laserTrail.filter(point => now - point.time < trailLifetime);
+        const context = this.laser.getContext('2d');
+        context.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+        context.clearRect(0, 0, innerWidth, innerHeight);
+        context.lineCap = 'round';
+        context.lineJoin = 'round';
+        const segments = this.laserTrail.slice(1).map((point, index) => ({ from: this.laserTrail[index], to: point, freshness: 1 - (now - point.time) / trailLifetime }));
+        segments.forEach(({ from, to, freshness }) => this.drawTrailSegment(context, from, to, { color: `rgba(192, 255, 238, ${freshness})`, width: 6 + 12 * freshness, glow: 22 }));
+        segments.forEach(({ from, to, freshness }) => this.drawTrailSegment(context, from, to, { color: `rgba(25, 103, 79, ${freshness})`, width: 2 + 4 * freshness, glow: 0 }));
+        const tip = this.laserTrail.at(-1);
+        if (tip) this.drawLaserTip(context, tip);
+        requestAnimationFrame(() => this.drawLaser());
+      }
+
+      drawTrailSegment(context, from, to, { color, width, glow }) {
+        context.shadowColor = '#c0ffee';
+        context.shadowBlur = glow;
+        context.strokeStyle = color;
+        context.lineWidth = width;
+        context.beginPath();
+        context.moveTo(from.x, from.y);
+        context.lineTo(to.x, to.y);
+        context.stroke();
+      }
+
+      drawLaserTip(context, tip) {
+        context.shadowColor = '#c0ffee';
+        context.shadowBlur = 16;
+        context.fillStyle = '#c0ffee';
+        context.strokeStyle = '#192320';
+        context.lineWidth = 2.5;
+        context.beginPath();
+        context.moveTo(tip.x, tip.y);
+        context.lineTo(tip.x + 7, tip.y + 22);
+        context.lineTo(tip.x + 20, tip.y + 13);
+        context.closePath();
+        context.fill();
+        context.shadowBlur = 0;
+        context.stroke();
       }
 
       showNotes() {
@@ -357,6 +421,9 @@
         } else if (key === 'n') {
           event.preventDefault();
           this.showNotes();
+        } else if (key === 'c') {
+          event.preventDefault();
+          this.toggleLaser();
         }
       }
     }

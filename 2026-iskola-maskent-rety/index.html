@@ -107,6 +107,17 @@
     .floating-questions span { position: absolute; left: var(--x); top: var(--y); font: 700 calc(clamp(48px, 7vw, 120px) * var(--s))/1 'Trebuchet MS', sans-serif; color: var(--mint); -webkit-text-stroke: 2px var(--ink); animation: float-question 6s ease-in-out var(--d) infinite; will-change: transform; }
     #questions-end .slide-content { position: relative; }
     @keyframes float-question { 0%, 100% { transform: translateY(0) rotate(-8deg); } 50% { transform: translateY(-24px) rotate(8deg); } }
+    #icebreaker .slide-content { display: grid; grid-template-columns: 1fr minmax(0, 1fr); align-items: center; gap: var(--pad); }
+    .wheel-question { min-height: 3.6em; font-size: clamp(22px, 2.4vw, 42px); font-weight: 700; line-height: 1.2; }
+    .wheel-question.is-picked { animation: wheel-question-in .4s ease-out; }
+    .wheel-stage { position: relative; justify-self: center; width: min(100%, 64vh, 620px); aspect-ratio: 1; }
+    .wheel-pointer { position: absolute; top: -10px; left: 50%; z-index: 1; width: 0; height: 0; border-left: 20px solid transparent; border-right: 20px solid transparent; border-top: 42px solid var(--ink); transform: translateX(-50%); }
+    .wheel { --segment: calc(360deg / var(--count)); position: relative; width: 100%; height: 100%; border: 4px solid var(--ink); border-radius: 50%; background: repeating-conic-gradient(var(--mint) 0 var(--segment), var(--white) 0 calc(var(--segment) * 2)); box-shadow: 10px 10px 0 #dce5e0; transition: transform 3s cubic-bezier(.12, .7, .1, 1), box-shadow .3s; }
+    .wheel.is-glowing { box-shadow: 0 0 0 8px var(--mint), 0 0 60px 20px #c0ffeecc, 0 0 120px 40px #19674f55; animation: wheel-glow .6s ease-in-out 4 alternate; }
+    .wheel-label { position: absolute; inset: 0; display: flex; justify-content: center; padding-top: 5%; font-size: clamp(22px, 3.6vh, 40px); transform: rotate(calc(var(--segment) * (var(--i) + .5))); pointer-events: none; }
+    @keyframes wheel-glow { to { box-shadow: 0 0 0 14px var(--mint), 0 0 90px 36px #c0ffee, 0 0 160px 60px #19674f77; } }
+    @keyframes wheel-question-in { from { opacity: 0; transform: translateY(12px) scale(.96); } }
+    @media (max-width: 800px) { #icebreaker .slide-content { grid-template-columns: 1fr; } .wheel-stage { width: min(100%, 44vh); } }
     .portrait-photo { align-self: center; width: min(100%, 440px); margin: 0; border: 2px solid var(--ink); border-radius: 20px; overflow: hidden; box-shadow: 10px 10px 0 var(--mint); }
     .portrait-photo img { width: 100%; height: min(57vh, 620px); object-position: center 70%; }
     .everywhere-stamp { display: grid; place-items: center; width: min(100%, 900px); min-height: min(48vh, 520px); margin: auto; border: clamp(6px, 1vw, 14px) solid var(--ink); background: var(--mint); box-shadow: 12px 12px 0 #19232033; font-size: clamp(58px, 10vw, 180px); font-weight: 700; letter-spacing: -.07em; text-transform: uppercase; transform: rotate(-7deg); }
@@ -223,6 +234,8 @@
       *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
       .reveal { opacity: 1; transform: none; }
       [data-stepped]:not(.steps-shown) .step-hint { animation: step-hint 1.2s ease-in-out infinite !important; }
+      .wheel { transition: transform 3s cubic-bezier(.12, .7, .1, 1), box-shadow .3s !important; }
+      .wheel.is-glowing { animation: wheel-glow .6s ease-in-out 4 alternate !important; }
     }
     @media print {
       @page { size: 16in 9in; margin: 0; }
@@ -258,6 +271,7 @@
    <script src="slides/01-hello.js"></script>
    <script src="slides/02-about.js"></script>
    <script src="slides/02a-questions.js"></script>
+   <script src="slides/02b-icebreaker.js"></script>
     <script src="slides/03-software.js"></script>
    <script src="slides/03a-software-question.js"></script>
    <script src="slides/03b-software-examples.js"></script>
@@ -291,7 +305,7 @@
 
     const dogPhotos = ['photos/dog11.png', 'photos/dog.png', 'photos/dog3.png', 'photos/dog4.png', 'photos/dog2.png', 'photos/dog5.png', 'photos/dog6.png', 'photos/dog7.png', 'photos/dog8.png', 'photos/dog9.png', 'photos/dog10.png'];
     document.querySelectorAll('.slide').forEach((slide, index) => {
-      if (['hello', 'about', 'hobbies', 'dog-photo', 'photo-clues', 'ai-chatgpt', 'ai-kinds', 'ai-my-work', 'ai-mistakes', 'ai-privacy', 'fb-clues', 'info-bubble', 'friends-my-story', 'ai-homework'].includes(slide.id) || slide.querySelector('.slide-dog')) return;
+      if (['hello', 'about', 'icebreaker', 'hobbies', 'dog-photo', 'photo-clues', 'ai-chatgpt', 'ai-kinds', 'ai-my-work', 'ai-mistakes', 'ai-privacy', 'fb-clues', 'info-bubble', 'friends-my-story', 'ai-homework'].includes(slide.id) || slide.querySelector('.slide-dog')) return;
       const dog = document.createElement('img');
       dog.className = 'slide-dog';
       dog.src = dogPhotos[index % dogPhotos.length];
@@ -299,6 +313,51 @@
       slide.append(dog);
     });
     document.querySelectorAll('.slide:not(#hello) .slide-dog:not(.slide-meme)').forEach((dog, index) => dog.classList.add(`dog-pose-${index % 4 + 1}`));
+
+    class IcebreakerWheel {
+      constructor(slide, questions) {
+        this.wheel = slide.querySelector('.wheel');
+        this.question = slide.querySelector('.wheel-question');
+        this.questions = questions;
+        this.rotation = 0;
+        this.spinning = false;
+        this.lastPicked = -1;
+        this.resetTimer = null;
+      }
+
+      spin() {
+        if (this.spinning) return;
+        this.spinning = true;
+        clearTimeout(this.resetTimer);
+        this.wheel.classList.remove('is-glowing');
+        const segment = 360 / this.questions.length;
+        const picked = this.lastPicked < 0
+          ? Math.floor(Math.random() * this.questions.length)
+          : (this.lastPicked + 1 + Math.floor(Math.random() * (this.questions.length - 1))) % this.questions.length;
+        this.lastPicked = picked;
+        const target = 360 - (picked + .5) * segment;
+        const currentAngle = ((this.rotation % 360) + 360) % 360;
+        this.rotation += 360 * 5 + ((target - currentAngle + 360) % 360);
+        this.wheel.getBoundingClientRect();
+        this.wheel.style.transform = `rotate(${this.rotation}deg)`;
+        this.resetTimer = setTimeout(() => this.land(picked), 3100);
+      }
+
+      land(picked) {
+        const { icon, text } = this.questions[picked];
+        this.question.textContent = `${icon} …${text}`;
+        this.question.classList.remove('is-picked');
+        void this.question.offsetWidth;
+        this.question.classList.add('is-picked');
+        this.wheel.classList.add('is-glowing');
+        this.spinning = false;
+        this.resetTimer = setTimeout(() => this.reset(), 3000);
+      }
+
+      reset() {
+        this.wheel.classList.remove('is-glowing');
+      }
+    }
 
     class PresentationController {
       constructor() {
@@ -309,6 +368,7 @@
         this.notes = document.querySelector('#notes-dialog');
         this.laser = document.querySelector('#laser');
         this.laserTrail = [];
+        this.icebreaker = new IcebreakerWheel(document.querySelector('#icebreaker'), icebreakerQuestions);
         this.previous = document.querySelector('#previous');
         this.next = document.querySelector('#next');
         this.goTo(0);
@@ -441,6 +501,9 @@
         } else if (['ArrowUp', 'ArrowDown'].includes(event.key) && this.slides[this.index].hasAttribute('data-stepped')) {
           event.preventDefault();
           this.slides[this.index].classList.toggle('steps-shown', event.key === 'ArrowUp');
+        } else if (event.key === 'Enter' && this.slides[this.index].id === 'icebreaker') {
+          event.preventDefault();
+          this.icebreaker.spin();
         } else if (key === 'n') {
           event.preventDefault();
           this.showNotes();

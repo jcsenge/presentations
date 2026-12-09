@@ -19,7 +19,7 @@ const icebreakerQuestions = [
 ];
 
 slideTemplates.push(`
-<section class="slide" id="icebreaker" data-chapter="Ismerkedés" data-notes="Enter: pörgetés">
+<section class="slide" id="icebreaker" data-chapter="Ismerkedés">
   <div class="slide-content">
     <div class="stack">
       <p class="eyebrow">Jégtörő</p>

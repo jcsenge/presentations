@@ -1,0 +1,81 @@
+=== hello | Szoftverfejlesztés, internet és AI.
+- Bemutatkozás
+- Miről lesz ma szó
+
+=== about | Sziasztok, Csenge vagyok.
+
+- Ki vagyok én: kovásznai, hogyan lettem feljesztő, hol tartok most
+
+=== questions | Szakítsatok félbe, kérdezzetek bármikor.
+
+- kiemelni, hogy legyenek aktívak nyugodtan
+
+=== hobbies
+
+=== icebreaker | Emeld fel a kezed, ha…
+Enter: pörgetés
+
+=== software-question | Mi az a szoftver és hol lakik?
+- először őket kérdezem
+
+=== software-examples | Autóban. Telefonon. Bankban.
+- példák
+
+=== software-everywhere
+
+=== engineer | Mit csinál egy szoftvermérnök?
+- először nekik kérdés
+
+=== my-job | Hogyan lesz valakiből szoftverfejlesztő?
+- először nekik kérdés
+- ki érzi úgy, hogy szeretne és tudna az lenni?
+
+=== ai-what | Mi az a mesterséges intelligencia?
+- először nekik kérdés
+
+=== ai-my-work | Mit csinál az AI expert?
+
+=== ai-chatgpt | Hogyan működik az AI?
+
+=== ai-kinds | Sokféle mesterséges intelligencia létezik.
+
+=== ai-mistakes | Magabiztosság ≠ hiteles információ
+
+=== ai-privacy | Amit megosztasz a ChatGPT-vel, nem feltétlenül marad titok.
+
+=== ai-homework | Másolás ≠ tanulás.
+
+=== social-what | Mi az a Facebook, Tiktok, Insta, stb
+
+=== fb-upload | Hová megy a képed?
+
+=== fb-terms | Feltöltöd, és engedélyt adsz.
+
+=== fb-delete | Töröltem. Akkor eltűnt?
+
+=== fb-clues | Csak egy kutyás kép a nyaralásról?
+
+=== info-bubble | Információs buborék
+- példa edzés elvárások az online tér alapján vs valóság
+
+=== friends-question | Online barátok
+
+=== communities | Közösségek
+
+=== friends-my-story | Velem is megtörtént.
+- személyes sztori 1 - "áldozatként": engem is kerestek idősebb fiúk, férfiak, akartak találkozni, stb 
+- személyes sztoi 2 - "ragadozóként": hackelés, mások kihasználása az online térben
+
+=== friends-red-flags | Figyelmeztető jelek 🚩🚩
+
+=== friends-years | 3 év barátság is lehet veszélyes.
+
+=== friends-boys | Lányokkal. És fiúkkal is.
+
+=== friends-encryption | Senki nem lát bele. A rendőrség sem.
+- példa: fiúk lányok képeivel "kereskedtek", a lányok azt hitték csak 1 emberrel oszják meg
+
+=== questions-end | Kérdések?
+- akár egy kérdés-kalapból, akár bekiabálósan
+
+=== thanks | Köszi!

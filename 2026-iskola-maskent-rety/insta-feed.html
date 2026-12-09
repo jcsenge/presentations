@@ -64,7 +64,7 @@
   </main>
   <script>
     document.addEventListener('keydown', event => {
-      if (['ArrowLeft', 'ArrowRight', 'Home', 'End', 'n', 'c', 'a'].includes(event.key)) parent.postMessage({ deckKey: event.key }, '*');
+      if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End', 'n', 'c', 'a'].includes(event.key)) parent.postMessage({ deckKey: event.key }, '*');
     });
   </script>
 </body>

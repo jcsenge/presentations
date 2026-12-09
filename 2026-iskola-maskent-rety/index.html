@@ -53,6 +53,11 @@
     #progress { position: fixed; bottom: 0; left: 0; height: 5px; background: #19674f; width: 0; transition: width 180ms ease; z-index: 11; }
     .reveal { opacity: 0; transform: translateY(10px); transition: opacity 250ms ease, transform 250ms ease; }
     .reveal.is-visible { opacity: 1; transform: none; }
+    [data-stepped]:not(.steps-shown) .step { opacity: 0; visibility: hidden; }
+    .step-hint { display: inline-block; margin-left: .04em; color: var(--ink); transform-origin: 50% 85%; }
+    [data-stepped]:not(.steps-shown) .step-hint { animation: step-hint 1.2s ease-in-out infinite; }
+    @keyframes step-hint { 0%, 100% { transform: translateY(0) rotate(-10deg) scale(1); } 50% { transform: translateY(-.18em) rotate(12deg) scale(1.15); } }
+    .step { transition: opacity 300ms ease, visibility 300ms; }
     .hero-terminal { transform: rotate(2deg); display: flex; flex-direction: column; gap: clamp(16px, 3vh, 36px); }
     .terminal-line { font-size: clamp(26.1px, 2.88vw, 54px); line-height: 1.12; font-weight: 700; letter-spacing: -.04em; }
     .terminal-foot { font-size: clamp(14.4px, 1.26vw, 21.6px); border-top: 1px solid #617e71; padding-top: 16px; }
@@ -217,6 +222,7 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
       .reveal { opacity: 1; transform: none; }
+      [data-stepped]:not(.steps-shown) .step-hint { animation: step-hint 1.2s ease-in-out infinite !important; }
     }
     @media print {
       @page { size: 16in 9in; margin: 0; }
@@ -228,6 +234,7 @@
       .slide-dog { display: none; }
       .answer[hidden] { display: block !important; }
       .reveal { opacity: 1; transform: none; }
+      .step { opacity: 1 !important; visibility: visible !important; }
       :root { --title: 48.6px; --body: 25.2px; --gap: 26px; }
       h1 { font-size: 81px; }
       .split { grid-template-columns: 1.15fr 1fr; }
@@ -322,6 +329,7 @@
           slide.inert = position !== this.index;
         });
         const active = this.slides[this.index];
+        active.classList.remove('steps-shown');
         active.querySelectorAll('.reveal').forEach(element => element.classList.add('is-visible'));
         this.previous.disabled = this.index === 0;
         this.next.disabled = this.index === this.slides.length - 1;
@@ -430,6 +438,9 @@
         if (Object.hasOwn(destinations, event.key)) {
           event.preventDefault();
           this.goTo(destinations[event.key]);
+        } else if (['ArrowUp', 'ArrowDown'].includes(event.key) && this.slides[this.index].hasAttribute('data-stepped')) {
+          event.preventDefault();
+          this.slides[this.index].classList.toggle('steps-shown', event.key === 'ArrowUp');
         } else if (key === 'n') {
           event.preventDefault();
           this.showNotes();

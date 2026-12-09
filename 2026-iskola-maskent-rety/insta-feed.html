@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kutyagram</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: #fafafa; color: #262626; font: 15px/1.4 -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    header { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; background: #fff; border-bottom: 1px solid #dbdbdb; }
+    .logo { font: italic 700 24px/1 'Brush Script MT', 'Segoe Script', cursive; }
+    .icons { display: flex; gap: 16px; font-size: 20px; }
+    main { padding-bottom: 24px; }
+    .feed { display: grid; gap: 24px; padding: 24px; }
+    .feed .post { margin-top: 0; border: 1px solid #dbdbdb; border-radius: 8px; overflow: hidden; }
+    .ring { padding: 2px; border-radius: 50%; background: conic-gradient(#feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5, #feda75); }
+    .avatar { display: grid; place-items: center; width: 56px; height: 56px; border: 3px solid #fff; border-radius: 50%; background: #efefef; font-size: 26px; }
+    .post { margin-top: 12px; background: #fff; border-block: 1px solid #dbdbdb; }
+    .post-head { display: flex; align-items: center; gap: 10px; padding: 10px 12px; }
+    .post-head .avatar { width: 34px; height: 34px; border: 0; font-size: 18px; }
+    .post-head b { display: block; font-size: 14px; }
+    .post-head small { color: #8e8e8e; font-size: 12px; }
+    .more { margin-left: auto; font-weight: 700; }
+    .media { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; background: linear-gradient(135deg, #feda75, #d62976 55%, #4f5bd5); }
+    .emoji-media { display: grid; place-items: center; font-size: 120px; }
+    .actions { display: flex; gap: 14px; padding: 10px 12px 4px; font-size: 22px; }
+    .actions span:last-child { margin-left: auto; }
+    .body { padding: 0 12px 12px; font-size: 14px; }
+    .body p { margin: 4px 0; }
+    .muted { color: #8e8e8e; }
+    .tag { color: #00376b; }
+  </style>
+</head>
+<body>
+  <header><span class="logo">Kutyagram</span><span class="icons"><span>♡</span><span>✈︎</span></span></header>
+  <main>
+    <div class="feed">
+    <article class="post">
+      <div class="post-head"><span class="ring"><span class="avatar">🐶</span></span><div><b>gusstoid</b><small>📍 Párizs, Eiffel-torony</small></div><span class="more">···</span></div>
+      <img class="media" src="photos/dog_in_paris.jpeg" alt="Kutya Párizsban" loading="lazy" decoding="async">
+      <div class="actions"><span>❤️</span><span>💬</span><span>✈︎</span><span>🔖</span></div>
+      <div class="body">
+        <p><b>1 284 kedvelés</b></p>
+        <p><b>gusstoid</b> Végre nyaralás! 🇫🇷 Két hétig itt vagyunk, otthon senki 😎 <span class="tag">#nyaralás #párizs #kutya</span></p>
+        <p><b>ismeretlen_123</b> Mikor jöttök haza pontosan? 👀</p>
+        <p class="muted">2 perce</p>
+      </div>
+    </article>
+
+    <article class="post">
+      <div class="post-head"><span class="ring"><span class="avatar">🍕</span></span><div><b>pizzeria</b><small>Hirdetés</small></div><span class="more">···</span></div>
+      <div class="media emoji-media" style="background: linear-gradient(135deg, #ffe0b3, #ffb3b3)">🍕</div>
+      <div class="actions"><span>🤍</span><span>💬</span><span>✈︎</span><span>🔖</span></div>
+      <div class="body"><p><b>2 041 kedvelés</b></p><p><b>pizzeria</b> Ma minden pizza féláron! 🔥</p><p class="muted">Tegnap</p></div>
+    </article>
+
+    <article class="post">
+      <div class="post-head"><span class="ring"><span class="avatar">😎</span></span><div><b>gusstoid</b></div><span class="more">···</span></div>
+      <img class="media" src="photos/flexing_with_the_monies.png" alt="Pénzzel flexelő kutya" loading="lazy" decoding="async">
+      <div class="actions"><span>🤍</span><span>💬</span><span>✈︎</span><span>🔖</span></div>
+      <div class="body"><p><b>777 kedvelés</b></p><p><b>💰💰💰</p><p class="muted">3 órája</p></div>
+    </article>
+    </div>
+  </main>
+  <script>
+    document.addEventListener('keydown', event => {
+      if (['ArrowLeft', 'ArrowRight', 'Home', 'End', 'n', 'c', 'a'].includes(event.key)) parent.postMessage({ deckKey: event.key }, '*');
+    });
+  </script>
+</body>
+</html>

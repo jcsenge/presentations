@@ -83,6 +83,7 @@
     .slide-meme { --dog-width: min(32vw, 460px); width: var(--dog-width); max-height: 58vh; bottom: 18vh; border-radius: 14px; border: 2px solid var(--ink); background: var(--white); transform: rotate(2.5deg); filter: drop-shadow(8px 8px 0 #c0ffee); }
     .slide-gif { --dog-width: min(38vw, 580px); width: var(--dog-width); transform: rotate(-2deg); }
     #engineer.with-dog .slide-content { padding-right: calc(min(32vw, 460px) + clamp(70px, 7vw, 120px)); }
+    :is(#questions-end, #thanks) .slide-dog { --dog-width: min(36vw, 600px); width: var(--dog-width); max-height: 66vh; top: auto; bottom: 16vh; right: clamp(60px, 12vw, 240px); object-position: center bottom; }
     #my-job.with-dog .slide-content { padding-right: calc(min(38vw, 580px) + clamp(70px, 7vw, 120px)); }
     .slide-picture { margin: 0 auto; min-height: 0; display: flex; justify-content: center; }
     .slide-picture img { width: auto; max-width: 100%; max-height: 62vh; object-fit: contain; border: 2px solid var(--ink); border-radius: 18px; box-shadow: 10px 10px 0 var(--mint); }
@@ -90,6 +91,17 @@
     body.laser-on, body.laser-on * { cursor: none !important; }
     #laser { position: fixed; inset: 0; z-index: 100; width: 100vw; height: 100vh; pointer-events: none; }
     .image-placeholder { width: min(100%, 760px); height: min(46vh, 480px); margin: 0 auto; border: 3px dashed var(--line); border-radius: 18px; background: var(--white); }
+    #fb-clues .slide-content { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: clamp(24px, 4vw, 72px); }
+    #fb-clues h2 { font-size: clamp(26px, 3.4vw, 56px); }
+    #fb-clues .feed-frame { display: block; justify-self: center; width: min(100%, 560px); height: 100%; min-height: 280px; border: 2px solid var(--ink); box-shadow: 10px 10px 0 var(--mint); }
+    @media (max-width: 800px) { #fb-clues .slide-content { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); } }
+    #info-bubble .slide-content { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: clamp(24px, 4vw, 72px); }
+    #info-bubble .slide-picture img { max-height: 68vh; }
+    @media (max-width: 800px) { #info-bubble .slide-content { grid-template-columns: 1fr; } #info-bubble .slide-picture img { max-height: 45vh; } }
+    .floating-questions { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .floating-questions span { position: absolute; left: var(--x); top: var(--y); font: 700 calc(clamp(48px, 7vw, 120px) * var(--s))/1 'Trebuchet MS', sans-serif; color: var(--mint); -webkit-text-stroke: 2px var(--ink); animation: float-question 6s ease-in-out var(--d) infinite; will-change: transform; }
+    #questions-end .slide-content { position: relative; }
+    @keyframes float-question { 0%, 100% { transform: translateY(0) rotate(-8deg); } 50% { transform: translateY(-24px) rotate(8deg); } }
     .portrait-photo { align-self: center; width: min(100%, 440px); margin: 0; border: 2px solid var(--ink); border-radius: 20px; overflow: hidden; box-shadow: 10px 10px 0 var(--mint); }
     .portrait-photo img { width: 100%; height: min(57vh, 620px); object-position: center 70%; }
     .everywhere-stamp { display: grid; place-items: center; width: min(100%, 900px); min-height: min(48vh, 520px); margin: auto; border: clamp(6px, 1vw, 14px) solid var(--ink); background: var(--mint); box-shadow: 12px 12px 0 #19232033; font-size: clamp(58px, 10vw, 180px); font-weight: 700; letter-spacing: -.07em; text-transform: uppercase; transform: rotate(-7deg); }
@@ -270,9 +282,9 @@
   <script>
     document.querySelector('#deck').innerHTML = slideTemplates.join('\n');
 
-    const dogPhotos = ['photos/image.png', 'photos/image copy.png', 'photos/image copy 2.png', 'photos/image copy 3.png', 'photos/image copy 4.png', 'photos/image copy 5.png', 'photos/image copy 6.png', 'photos/image copy 7.png'];
+    const dogPhotos = ['photos/dog11.png', 'photos/dog.png', 'photos/dog3.png', 'photos/dog4.png', 'photos/dog2.png', 'photos/dog5.png', 'photos/dog6.png', 'photos/dog7.png', 'photos/dog8.png', 'photos/dog9.png', 'photos/dog10.png'];
     document.querySelectorAll('.slide').forEach((slide, index) => {
-      if (['hello', 'about', 'hobbies', 'dog-photo', 'photo-clues', 'ai-chatgpt', 'ai-kinds', 'ai-my-work', 'ai-mistakes', 'ai-privacy', 'fb-clues', 'friends-my-story', 'ai-homework'].includes(slide.id) || slide.querySelector('.slide-dog')) return;
+      if (['hello', 'about', 'hobbies', 'dog-photo', 'photo-clues', 'ai-chatgpt', 'ai-kinds', 'ai-my-work', 'ai-mistakes', 'ai-privacy', 'fb-clues', 'info-bubble', 'friends-my-story', 'ai-homework'].includes(slide.id) || slide.querySelector('.slide-dog')) return;
       const dog = document.createElement('img');
       dog.className = 'slide-dog';
       dog.src = dogPhotos[index % dogPhotos.length];
@@ -428,6 +440,9 @@
       }
     }
     new PresentationController();
+    addEventListener('message', ({ data }) => {
+      if (data?.deckKey) document.dispatchEvent(new KeyboardEvent('keydown', { key: data.deckKey }));
+    });
   </script>
 </body>
 </html>

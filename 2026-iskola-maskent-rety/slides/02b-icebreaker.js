@@ -26,12 +26,12 @@ slideTemplates.push(`
       <h2>Emeld fel a kezed, ha…</h2>
       <p class="wheel-question" aria-live="polite"></p>
     </div>
-    <div class="wheel-stage">
-      <span class="wheel-pointer"></span>
-      <div class="wheel" style="--count: ${icebreakerQuestions.length}">
+    <button class="wheel-stage" type="button" aria-label="Kerék megpörgetése">
+      <span class="wheel-pointer" aria-hidden="true"></span>
+      <span class="wheel" style="--count: ${icebreakerQuestions.length}" aria-hidden="true">
         ${icebreakerQuestions.map(({ icon }, index) => `<span class="wheel-label" style="--i: ${index}">${icon}</span>`).join("")}
-      </div>
-    </div>
+      </span>
+    </button>
   </div>
 </section>
 `);

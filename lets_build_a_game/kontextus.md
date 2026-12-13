@@ -1,6 +1,6 @@
-Olvasd el a lets_build_a_game/build_a_game_entry.md fájlt, és kövesd az útmutatóját.
+Olvasd el a lets_build_a_game/docs/build_a_game_entry.md fájlt, és kövesd az útmutatóját.
 
-Építs belőle egy új játékot a gyerekek szavazata alapján. Ne a game/ mappát módosítsd, hanem másold át ide: new_games/test_game_1 (ha a new_games mappa nincs meg, hozd létre). Minden új fájl ide kerüljön.
+Építs belőle egy új játékot a gyerekek szavazata alapján. Ne az example_game/ mappát módosítsd, hanem másold át ide: lets_build_a_game/generated_games/<rövid_név> (ha a generated_games mappa nincs meg, hozd létre). Minden új fájl ide kerüljön.
 
 A szavazás eredménye:
 - Ellenségek: boldog, mosolygós fagyik 🍦

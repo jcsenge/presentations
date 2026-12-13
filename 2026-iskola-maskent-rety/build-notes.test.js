@@ -18,7 +18,7 @@ test('builds rehearsal notes with removed friends slides merged into the red fla
   assert.equal(writes.length, 1);
   assert.equal(writes[0].target, path.join(__dirname, 'speaker-notes.js'));
   const notes = vm.runInNewContext(`${writes[0].content}\nspeakerNotes;`);
-  assert.equal(Object.keys(notes).length, 28);
+  assert.equal(Object.keys(notes).length, 32);
   assert.match(notes.hello, /Ma arról szeretnék beszélni veletek/);
   assert.match(notes.hobbies, /Szeretek utazni, edzeni, festeni/);
   assert.match(notes['friends-red-flags'], /Titkolózás, nyomás/);
@@ -30,6 +30,10 @@ test('builds rehearsal notes with removed friends slides merged into the red fla
     assert.equal(notes[removedId], undefined);
   }
   assert.match(notes['questions-end'], /kérdés-kalapból/);
+  assert.match(notes['game-intro'], /AI-asszisztens/);
+  assert.match(notes['game-blanks'], /ellenségek/);
+  assert.match(notes['game-how'], /A gép programoz/);
+  assert.match(notes['game-architecture'], /theme\.js/);
 
   const indexHtml = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
   const slideSources = [...indexHtml.matchAll(/<script src="(slides\/[^"]+)"/g)]

@@ -83,6 +83,7 @@
     @media (max-height: 450px) { .arch { gap: 12px; } .arch-computer { padding: 8px 12px; gap: 6px; } .arch-files { gap: 4px; } .arch-files li { padding: 3px 10px; font-size: 13px; } .arch-files .arch-parts li { font-size: 12px; } .arch-node .flow-icon { font-size: 32px; } }
     .sprites { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
     .sprite { position: absolute; left: var(--x); top: var(--y); font-size: calc(clamp(34px, 5vw, 84px) * var(--s)); line-height: 1; filter: drop-shadow(0 0 12px var(--c)) drop-shadow(0 0 3px var(--c)); opacity: .9; will-change: transform; }
+    .secret-copy { z-index: 5; pointer-events: auto; cursor: pointer; padding: 0; border: 0; background: none; font-family: inherit; }
     .sprite-bob { animation: sprite-bob 3s ease-in-out var(--d) infinite; }
     .sprite-drift { animation: sprite-drift 7s ease-in-out var(--d) infinite; }
     .sprite-pulse { animation: sprite-pulse 1.6s ease-in-out var(--d) infinite; }
@@ -401,6 +402,32 @@
     });
     document.querySelectorAll('.slide:not(#hello) .slide-dog:not(.slide-meme)').forEach((dog, index) => dog.classList.add(`dog-pose-${index % 4 + 1}`));
 
+    const slugify = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+
+    const buildGamePrompt = ({ enemies, obstacles, character }) =>
+      `A @generated_games/ mappaba keszits es '${slugify(enemies) || 'uj'}_jatek' mappat, es keszits es jatekot a @kontextus.md alapjan ahol az ellensegek: ${enemies}, az akadalyok ${obstacles} es a fohos ${character}`;
+
+    const writeToClipboard = async text => {
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const field = Object.assign(document.createElement('textarea'), { value: text });
+        document.body.append(field);
+        field.select();
+        document.execCommand('copy');
+        field.remove();
+      }
+    };
+
+    const copyGamePrompt = async button => {
+      const value = name => document.querySelector(`#game-blanks [name="${name}"]`).value.trim() || '…';
+      const prompt = buildGamePrompt({ enemies: value('enemies'), obstacles: value('obstacles'), character: value('character') });
+      await writeToClipboard(prompt);
+      button.blur();
+      button.textContent = '✅';
+      setTimeout(() => { button.textContent = '🧱'; }, 1200);
+    };
+
     class IcebreakerWheel {
       constructor(slide, questions) {
         this.button = slide.querySelector('.wheel-stage');
@@ -519,6 +546,10 @@
             if (event.target.closest('a, button, input, textarea, select, iframe, [contenteditable]')) return;
             slide.classList.toggle('steps-shown');
           });
+        });
+        document.addEventListener('click', event => {
+          const button = event.target.closest('[data-copy-prompt]');
+          if (button) copyGamePrompt(button);
         });
         document.addEventListener('keydown', event => this.onKey(event));
         document.addEventListener('pointermove', event => this.moveLaser(event));

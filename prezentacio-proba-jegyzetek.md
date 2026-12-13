@@ -369,3 +369,46 @@ Forrás: `2026-iskola-maskent-rety/slides/37-friends-red-flags.js` · Diaazonos�
 **5–6.:** A kívülálló teendője: ne kérje a képet, ne továbbítsa, szóljon felnőttnek.
 
 *[Háttér: Take It Down – ne tölts le vagy kérj új képet a bejelentéshez](https://takeitdown.ncmec.org/faq/)*
+
+
+## 28. dia – Programozzunk együtt… egy játékot!
+
+Forrás: `2026-iskola-maskent-rety/slides/41a-game-intro.js` · Diaazonosító: `game-intro`
+
+- „Most ti jöttök: közösen csinálunk egy játékot, még ma.”
+- Én nem gépelem be a kódot. Egy AI-asszisztens írja meg, nekem a feladatom elmondani neki, mit szeretnétek.
+- A játék 3D, böngészőben fut: WASD vagy nyilak a mozgás, egér a nézelődés, szóköz a lövés.
+
+## 29. dia – Ti döntötök!
+
+Forrás: `2026-iskola-maskent-rety/slides/41b-game-blanks.js` · Diaazonosító: `game-blanks`
+
+- Három szavazás: **ellenségek**, **akadályok**, **főszereplő**.
+- Mindegyikre kérjetek ötleteket, szavazzatok kézfeltartással, a nyertes kerül a mezőbe.
+- Ami belefér: ami rajzolható egyszerű formákból (gömbök, dobozok), pl. fagyi, felhő, űrkutya.
+- Ami nem: bántó vagy ijesztő ötlet, márkanév, valódi személy. Ilyenkor kedvesen kérjetek másikat.
+- A lövedéket és a találat effektjét is rá lehet bízni: „Mi legyen a lövedék?”
+- Prompt az AI-nak (példa, a nyertes ötletekkel): `A @generated_games/ mappaba keszits es 'uborkas_jatek' mappat, es keszits es jatekot a @kontextus.md alapjan ahol az ellensegek: uborkak, az akadalyok hegyek es a fohos egy kutya`
+
+## 30. dia – Hogyan lesz ebből játék?
+
+Forrás: `2026-iskola-maskent-rety/slides/41c-game-how.js` · Diaazonosító: `game-how`
+
+- **Ti szavaztok:** ez a ti dolgotok.
+- **Leírjuk:** a három nyertes ötletet beírom az AI-asszisztensnek, magyarul, ahogy nektek mondtam.
+- **A gép programoz:** elkészíti a kinézetet, lefuttatja a teszteket, elindítja a játékot. Közben mondhatom, mit csinál.
+- **Kész, játsszatok!** Kipróbáljuk. Ha valami nem tetszik, szólhattok, és módosítjuk.
+- „Ez ma már így is megy: leírod, mit szeretnél, és a gép megírja. De a jó ötlet még mindig tőletek jön.”
+
+## 31. dia – Mi van a játék belsejében?
+
+Forrás: `2026-iskola-maskent-rety/slides/41d-game-architecture.js` · Diaazonosító: `game-architecture`
+
+- Egy játék nem egyetlen nagy varázslat, hanem **fájlok egy mappában**. Mindegyiknek más a dolga.
+- **index.html:** összefogja a többit, ezt nyitja meg a böngésző.
+- **three.js:** kész 3D eszköztár, ezt nem mi írtuk.
+- **logic.js:** a fizika és a szabályok: ki hová mozog, mi találja el mit, mikor jönnek az ellenségek, mikor lesz nehezebb.
+- **main.js:** kirajzolja a világot, és figyeli a gombokat és az egeret.
+- **theme.js:** a kinézet. Csak ezt cseréljük ki a szavazás alapján: ellenség, akadály, főszereplő, lövedék.
+- „Ezért tudjuk percek alatt átalakítani: a szabályok maradnak, csak a ruha változik.”
+- A nehézség magától nő: 3 másodpercenként jön új ellenség, 10 másodpercenként nehezebb a hullám.

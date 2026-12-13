@@ -44,13 +44,13 @@ Super lightweight 3D arena shooter on [three.js](https://threejs.org/). One HTML
 ```
 lets_build_a_game/
   game.md              this spec
-  game/
+  example_game/
     index.html         canvas, HUD, import map, loads main.js
     main.js            three.js scene, input, render loop (no rules here)
     logic.js           pure rules, no three.js, no DOM
     theme.js           swappable skin: enemy, player, obstacle, palette
-    logic.test.js      node --test
-    vendor/three.module.min.js
+    logic.test.js      node --test theme.test.js logic.test.js (inside example_game/)
+    vendor/three.min.js
 ```
 
 ### logic.js (pure, immutable)

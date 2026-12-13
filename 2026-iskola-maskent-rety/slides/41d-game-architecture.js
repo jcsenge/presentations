@@ -7,17 +7,17 @@ slideTemplates.push(`
   <div class="slide-content">
     <h2>Mi van a <mark>játék</mark> belsejében?</h2>
     <div class="arch">
-      <div class="arch-node" style="--neon: #ff2bd6"><span class="flow-icon" aria-hidden="true">🤖</span><h3>A gép</h3><p>Megírja a fájlokat</p></div>
+      <div class="arch-node" style="--neon: #ff2bd6"><span class="flow-icon" aria-hidden="true">🤖</span><h3>A gép</h3><p>Összeállítja a részeket</p></div>
       <div class="arch-computer" style="--neon: #00f0ff">
-        <h3><span aria-hidden="true">💻</span> A számítógép &nbsp;<span aria-hidden="true">📁</span> játék mappa</h3>
+        <h3><span aria-hidden="true">📦</span> A játék „dobozai”</h3>
         <ul class="arch-files">
-          <li style="--neon: #7dff6b"><span aria-hidden="true">📄</span><b>index.html</b><span>egy fájl, ami összefogja a többit</span></li>
-          <li style="--neon: #ffd23f"><span aria-hidden="true">🧰</span><b>three.js</b><span>kész 3D eszköztár</span></li>
-          <li style="--neon: #c026ff"><span aria-hidden="true">⚙️</span><b>logic.js</b><span>egy fájl, ami leírja a fizikát és a szabályokat</span></li>
-          <li style="--neon: #00f0ff"><span aria-hidden="true">🎥</span><b>main.js</b><span>egy fájl, ami kirajzol és figyeli a gombokat</span></li>
-          <li class="arch-hot" style="--neon: #ff2bd6"><span aria-hidden="true">🎨</span><b>theme.js</b><span>egy fájl, ami leírja a kinézetet</span>
+          <li style="--neon: #7dff6b"><span aria-hidden="true">🧩</span><b>Összekötés</b><span>együtt tartja a részeket</span></li>
+          <li style="--neon: #ffd23f"><span aria-hidden="true">🧰</span><b>Eszköztár</b><span>segít 3D-ben rajzolni</span></li>
+          <li style="--neon: #c026ff"><span aria-hidden="true">⚙️</span><b>Szabályok</b><span>mi történjen a játékban?</span></li>
+          <li style="--neon: #00f0ff"><span aria-hidden="true">🎮</span><b>Működés</b><span>mozgás, gombok és kép</span></li>
+          <li class="arch-hot" style="--neon: #ff2bd6"><span aria-hidden="true">🎨</span><b>Kinézet</b><span>ezt ti találjátok ki!</span>
             <ul class="arch-parts" aria-label="Ezt ti találjátok ki">
-              <li>🍅 ellenségek</li><li>🧱 akadályok</li><li>🐱 főszereplő</li><li>✨ lövedék</li>
+              <li>🍅 ellenségek</li><li>🧱 akadályok</li><li>🐱 főszereplő</li>
             </ul>
           </li>
         </ul>

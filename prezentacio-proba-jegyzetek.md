@@ -236,12 +236,12 @@ Forrás: `2026-iskola-maskent-rety/slides/31-fb-delete.js` · Diaazonosító: `f
 
 - Na, feltöltötted a Minecraftos képet, aztán észrevetted a háttérben a büdös zoknit. Kitörlöd. Akkor eltűnt?
 
-_Várj a válaszokra, majd ↑: jelenjen meg mindhárom kártya._
+_Várj a válaszokra; itt nincs külön felfedendő kártya._
 
-- A Facebook példájánál a törlési folyamat alatt a posztot mások már nem látják. De a háttérrendszerekből való törlés akár 90 nap, aztán a biztonsági mentésekből még legfeljebb 90 nap lehet. Vannak kivételek is, például jogi kötelezettségek.
-- Ha valaki előtte lementette, a te törlésed nem törli az ő telefonjáról. Ettől még nem kap engedélyt arra, hogy bármit csináljon vele; a jogsértő megosztást lehet jelenteni.
-- Szóval törölni érdemes, csak nem tudjuk garantálni, hogy az összes korábbi másolat is eltűnik.
-- „A poszt eltűnhet, de a másik telefonjára lementett kép ott maradhat.”
+- Valaki már lementhette vagy lefotózhatta. A te törlésed nem törli az ő telefonjáról.
+- Törölni ettől még érdemes; a jogsértő továbbosztást lehet jelenteni.
+
+_Háttér, csak ha rákérdeznek:_ A Facebook példájánál a törlési folyamat alatt a posztot mások már nem látják. De a háttérrendszerekből való törlés akár 90 nap, aztán a biztonsági mentésekből még legfeljebb 90 nap lehet. Vannak kivételek is, például jogi kötelezettségek.
 
 **5–8.:** Ha felmerül: „A 90 nap a háttértörlésről szól, nem arról, meddig hagyhatnak kint egy bejelentett képet.”
 
@@ -290,10 +290,7 @@ Forrás: `2026-iskola-maskent-rety/slides/35-friends-question.js` · Diaazonosí
 _Várj; neveket és személyes történeteket ne kérj._
 
 - Ez tök jó lehet: találsz valakit, aki ugyanazt a játékot szereti, vagy akivel angolul is tudsz beszélgetni. Nekem is sokat adott ez.
-- Közben figyeljetek arra, hogyan bántok egymással. Nem kell pontosan megneveznetek, mi nincs rendben ahhoz, hogy nemet mondjatok vagy segítséget kérjetek.
 - Meséljetek ezekről a kapcsolatokról egy felnőttnek, akiben bíztok. Személyes találkozót se titokban szervezzetek, hanem vele együtt gondoljátok át.
-
-**3–4.:** A határokról egyszerűen: „Nem kell megtenned, amit nem szeretnél; kérhetsz segítséget.” BÁRMILYEN határt lehet húzni
 
 ## 25. dia – Közösségek
 
@@ -301,12 +298,7 @@ Forrás: `2026-iskola-maskent-rety/slides/35a-communities.js` · Diaazonosító:
 
 - Ezekből a közös érdeklődésekből közösségek is lesznek. Én például a férjemmel sokat tanultam a 3D nyomtatásról online: valaki leírta, neki mi működött, mi meg megosztottuk a saját tapasztalatunkat.
 - Kovásznán sem feltétlenül találok rögtön valakit, aki ugyanazzal a programozós problémával foglalkozik. Ilyenkor nagyon hasznos másoktól tanulni.
-- A beszélgetést viszont a másik oldalán más is láthatja, például aki hozzáfér a telefonhoz. Ez nem ugyanaz, mint amikor valaki más ír a fiókból.
-- Ha zavar vagy nem érted, hogy miért viselkedik pl valaki máshogy online beszélj róla egy megbízható felnőttel.
-  -SOHA nem küldünk olyan képet, SENKINEK, amit nem szeretnél az egész interneten látni!
-  -SOHA nem használjuk apuka anyuka bankkártyáját online kérdezés nélkül!!!
-  -SOHA nem adjuk meg a címed!
-  -végül pedig: akkor is kerülhettek emiatt bajba (bűncselekmény) ha gyerek vagy, mások intim képeit megosztani, sőt akár birtokolni is komoly dolog
+- Ha egy hobbihoz online vásárolnátok, előbb beszéljétek meg a szüleitekkel; a bankkártyájukat csak engedéllyel használjátok.
 
 ## 26. dia – Velem is megtörtént.
 
@@ -331,41 +323,20 @@ Forrás: `2026-iskola-maskent-rety/slides/36-friends-my-story.js` · Diaazonosí
 Forrás: `2026-iskola-maskent-rety/slides/37-friends-red-flags.js` · Diaazonosító: `friends-red-flags`
 
 - Titkolózás, nyomás, a „nem” el nem fogadása = vészjel.
-- A
 - Abbahagyhatjátok a beszélgetést, és kérhettek segítséget egy felnőttől.
 
 **3–4.:** „Ami nyomaszt, arról akkor is beszélhetsz, ha titoknak mondták.”
 
 **7–8.:** „Lehet magánéleted. Az más, amikor valaki megtiltaná, hogy segítséget kérj.”
 
-**3 év barátság is lehet veszélyes.**
-
-- Az idő nem garancia: én is éltem vissza régi beszélgetőpartnerek bizalmával.
-- Nem kell mindenkire gyanakodni: nézzétek, mit kér most, és elfogadja-e a határaitokat (pl. „bocsi, én nem szeretek képet küldeni”).
-- Régi barátnak is mondhattok nemet.
-
-**3–4.:** „Attól, hogy régóta együtt játszotok, még nem kell odaadnod a jelszavad SOHA.”
-
-**Lányokkal. És fiúkkal is.**
-
-- Fiúkkal is előfordul: ti is mondhattok nemet.
-
-- Nem kell bejelentenetek neki, hogy felnőttel beszéltek.
+- 3 év barátság sem garancia: azt nézzétek, elfogadja-e a határaitokat. Régi barátnak is mondhattok nemet.
+- Fiúkkal is előfordul, nem csak lányokkal. Nem kell bejelentenetek a másik félnek, hogy segítséget kértek.
 
 **A titkosítás nem akadályozza meg a továbbküldést.**
 
-- A titkosított chatet a szolgáltató nem olvassa, de a másik fél megmutathatja, továbbküldheti.
-- A rendőrség így is kaphat bizonyítékot, és segíteni így is lehet.
-- Elküldtél valamit, amit megbántál? Nem dőlt össze a világ, de szólj egy felnőttnek.
-- Más privát képét ne kérd el, ne küldd tovább, akkor sem, ha összevesztetek.
-- Kiskorú intim képéből bizonyítéknak sem készíts új másolatot.
-- Minél előbb szóltok, annál gyorsabb a segítség, de később is lehet. Minden másolat eltűnését nem ígérhetjük.
-- Ha az első felnőtt nem segít, keressetek másikat.
+- A másik fél egy titkosított chatből is továbbküldhet képet. Más privát képét ne kérd el, ne továbbítsd; kiskorú intim képéből bizonyítéknak se készíts új másolatot.
+- Ha megbántál valamit, még kérhetsz segítséget. Ha az első felnőtt nem segít, keress másikat.
 - Lélekben én ott vagyok, és fogom a kezeteket: de mondjátok el!
-
-**3–4.:** „Más képét engedély nélkül nem adjuk tovább. Ha ilyet látsz, mutasd meg egy felnőttnek.”
-
-**5–6.:** A kívülálló teendője: ne kérje a képet, ne továbbítsa, szóljon felnőttnek.
 
 _[Háttér: Take It Down – ne tölts le vagy kérj új képet a bejelentéshez](https://takeitdown.ncmec.org/faq/)_
 
@@ -414,14 +385,10 @@ Forrás: `2026-iskola-maskent-rety/slides/41c-game-how.js` · Diaazonosító: `g
 
 Forrás: `2026-iskola-maskent-rety/slides/41d-game-architecture.js` · Diaazonosító: `game-architecture`
 
-- Egy játék nem egyetlen nagy varázslat, hanem **fájlok egy mappában**. Mindegyiknek más a dolga.
-- **index.html:** összefogja a többit, ezt nyitja meg a böngésző.
-- **three.js:** kész 3D eszköztár, ezt nem mi írtuk.
-- **logic.js:** a fizika és a szabályok: ki hová mozog, mi találja el mit, mikor jönnek az ellenségek, mikor lesz nehezebb.
-- **main.js:** kirajzolja a világot, és figyeli a gombokat és az egeret.
-- **theme.js:** a figurák, színek és könnyű animációk. A világot és a visszajelzéseket a **main.js** és az **index.html** segítségével is alakítjuk.
-- „Ezért tudunk gyorsan építeni: a kipróbált szabályokat megtartjuk, és köréjük készítjük a ti világotokat.”
-- A nehézség magától nő: 3 másodpercenként jön új ellenség, 10 másodpercenként nehezebb a hullám.
+- Képzeljétek el, hogy a játék több **dobozból** áll: az egyikben a szabályok vannak, a másik a mozgásról gondoskodik, a harmadik a kinézetről.
+- Ezek együtt adják a játékot. A kipróbált szabályokat megtartjuk, és köréjük készítjük a ti világotokat.
+
+_Csak az összképet mutasd meg, ne menj végig dobozonként. Ha kész a játék, rögtön válts a kipróbálásra._
 
 ## 33. dia – Kérdések?
 

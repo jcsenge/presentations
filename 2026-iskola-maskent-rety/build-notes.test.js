@@ -33,7 +33,7 @@ test('builds rehearsal notes with removed friends slides merged into the red fla
   assert.match(notes['game-intro'], /AI-asszisztens/);
   assert.match(notes['game-blanks'], /ellenségek/);
   assert.match(notes['game-how'], /A gép programoz/);
-  assert.match(notes['game-architecture'], /theme\.js/);
+  assert.match(notes['game-architecture'], /doboz/);
   assert.match(notes['hobbies-end'], /alkossatok és tanuljatok/);
   assert.match(notes.thanks, /Köszönöm/);
 

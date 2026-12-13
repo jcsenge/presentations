@@ -67,13 +67,17 @@ Enter: pörgetés
 - személyes sztoi 2 - "ragadozóként": hackelés, mások kihasználása az online térben
 
 === friends-red-flags | Figyelmeztető jelek 🚩🚩
+- Példa: mások privát képeit továbbadták, pedig a küldők azt hitték, csak egy emberrel osztják meg. Ne kérd el, ne továbbítsd, kérj segítséget.
 
-=== friends-years | 3 év barátság is lehet veszélyes.
+=== hobbies-end | Jóóó, de akkor mit lehet csinálni az interneten?
 
-=== friends-boys | Lányokkal. És fiúkkal is.
+=== game-intro | Programozzunk együtt… egy játékot!
 
-=== friends-encryption | Senki nem lát bele. A rendőrség sem.
-- példa: fiúk lányok képeivel "kereskedtek", a lányok azt hitték csak 1 emberrel oszják meg
+=== game-blanks | Ti döntötök!
+
+=== game-how | Hogyan lesz ebből játék?
+
+=== game-architecture | Mi van a játék belsejében?
 
 === questions-end | Kérdések?
 - akár egy kérdés-kalapból, akár bekiabálósan

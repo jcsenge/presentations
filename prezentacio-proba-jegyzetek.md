@@ -1,6 +1,6 @@
 # Prezentációpróba – átdolgozott előadói jegyzetek
 
-Rövidített beszédvázlat a visszajelzések alapján. A *dőlt részek* előadói instrukciók; a korosztályos megjegyzések csak az eltéréseket jelzik.
+Rövidített beszédvázlat a visszajelzések alapján. A _dőlt részek_ előadói instrukciók; a korosztályos megjegyzések csak az eltéréseket jelzik.
 
 ## 1. dia – Szoftverfejlesztés, internet és AI.
 
@@ -9,7 +9,6 @@ Forrás: `2026-iskola-maskent-rety/slides/01-hello.js` · Diaazonosító: `hello
 - Szoftverfejlesztés, internet és AI. És más dolgok, amiket senki sem ért.
 - Ma arról szeretnék beszélni veletek, hogyan készülnek a programok, mi ez az AI-dolog, és hogyan tudjátok az internetet úgy használni, hogy hasznos legyen, és közben vigyázzatok magatokra.
 
-
 ## 2. dia – Sziasztok, Csenge vagyok.
 
 Forrás: `2026-iskola-maskent-rety/slides/02-about.js` · Diaazonosító: `about`
@@ -17,7 +16,7 @@ Forrás: `2026-iskola-maskent-rety/slides/02-about.js` · Diaazonosító: `about
 - Csenge vagyok. Az én munkámra azt is mondják, hogy szoftvermérnök, programozó vagy szoftverfejlesztő vagy csak "fejlesztő"
 - Ezek mind egy kicsit mást jelentenek, de nem szoktuk kijavítani, örülünk ha valaki nem azt mondha, hogy "hát, nyomtatószerelő"
 - Mesterséges intelligenciával is foglalkozom, ezért van itt az, hogy AI-szakértő, ez a szoftverfejlesztésen belül egy ágazat
-    - pl orvosok: szívsebész vs belgyógyász
+  - pl orvosok: szívsebész vs belgyógyász
 - De először egy kicsit arról, hogy a munkán kívül miket szeretek.
 
 ## 3. dia – Szakítsatok félbe, kérdezzetek bármikor.
@@ -26,10 +25,10 @@ Forrás: `2026-iskola-maskent-rety/slides/02a-questions.js` · Diaazonosító: `
 
 - Kérdezzetek, de tényleg bármikor! Arra is kíváncsi vagyok, ti mit gondoltok. Emeljétek fel a kezeteket, és beszélgessünk.
 - Ha nem szeretnétek hangosan kérdezni, írjátok fel egy papírra, és tegyétek a kérdéskalapba, akár névvel akár anélkül
-- A végén ezeket közösen elővesszük. 
+- A végén ezeket közösen elővesszük.
 - Ha valamit egyáltalán nem a többiek előtt szeretnétek megbeszélni, szóljatok külön és találunk rá megoldást
 
-*Mondd meg, név nélkül is lehet-e kérdezni. Mutasd meg a kalapot és a cetlit, főleg a 3–4. osztálynak.*
+_Mondd meg, név nélkül is lehet-e kérdezni. Mutasd meg a kalapot és a cetlit, főleg a 3–4. osztálynak._
 
 ## 4. dia – Rólam
 
@@ -38,8 +37,8 @@ Forrás: `2026-iskola-maskent-rety/slides/03-software.js` · Diaazonosító: `ho
 - Szeretek utazni, edzeni, festeni, és néha a saját programozós ötleteimen dolgozni. Kutyával és kutya nélkül is, ahogy látjátok.
 - Ha elakadok a munkában, nekem sokat segít, hogy elmegyek festeni, edezni vagy találkozom a barátaimmal. Kicsit elszakadok a képernyőtől, és utána visszatérek a problémához.
 - Sokszor én is csak a kanapén akarok feküdni és tekerni az instagramot, de sokszor belegondolok, hogy:
-    - ez nem ad semmilyen élményt mint például egy kirándulás (nem fogok emlékezni rá mint eggy szép emlék) és 
-    - ha ezt az időt pihenéssel vagy valami hasznossal tölteném, akkor jobban érzem magam
+  - ez nem ad semmilyen élményt mint például egy kirándulás (nem fogok emlékezni rá mint eggy szép emlék) és
+  - ha ezt az időt pihenéssel vagy valami hasznossal tölteném, akkor jobban érzem magam
 
 **5–8.:** Kapcsolódás: „Nektek is biztos van valami, amivel suli után ki tudtok kapcsolni.”
 
@@ -50,9 +49,9 @@ Forrás: `2026-iskola-maskent-rety/slides/02b-icebreaker.js` · Diaazonosító: 
 - Na, csináljunk egy kis feladatot, hogy könnyebb legyen ez a beszélgetés dolog. Ötöt pörgetünk; ha igaz rád az állítás, emeld fel a kezed!
 - Ha nem igaz, lent marad. Nincs nyeremény annak, aki minden alkalmazást használt már :)
 
-*Enter → kb. 3 másodperc pörgés → felolvasás → várj a kezekre → rövid reakció. Az állítások véletlenszerűek, ismétlődhetnek.*
+_Enter → kb. 3 másodperc pörgés → felolvasás → várj a kezekre → rövid reakció. Az állítások véletlenszerűek, ismétlődhetnek._
 
-*Ha Messenger jön: „Most más üzenetküldő alkalmazás is számít.” A kisebbeknek az ismeretlen alkalmazásneveket röviden magyarázd el.*
+_Ha Messenger jön: „Most más üzenetküldő alkalmazás is számít.” A kisebbeknek az ismeretlen alkalmazásneveket röviden magyarázd el._
 
 ## 6. dia – Mi az a szoftver és hol lakik?
 
@@ -60,11 +59,11 @@ Forrás: `2026-iskola-maskent-rety/slides/03a-software-question.js` · Diaazonos
 
 - Na, de mi az a szoftver, amit én fejlesztek? Szerintetek hol használjuk, hol lakik?
 
-*Várj a válaszokra, aztán kapcsolódj hozzájuk.*
+_Várj a válaszokra, aztán kapcsolódj hozzájuk._
 
 - Úgy képzeljétek el egy programot, mint a számítógépnek adott utasításokat
 - Az eszközön tárolják, és ott fut: mondjuk megnyomod a telefonon a lejátszást, és elindul a zene.
-- A számítógép buta és nem elég csak leírni, az ő nyelvét kell használni __[csak idősebbeknek]__ valamilyen "programozási nyelvet"
+- A számítógép buta és nem elég csak leírni, az ő nyelvét kell használni **[csak idősebbeknek]** valamilyen "programozási nyelvet"
 
 **3–4.:** Ha csend van: „Szerintetek a minek a működéséhez kell szoftver vagy valamilyen program?”
 
@@ -97,13 +96,13 @@ Forrás: `2026-iskola-maskent-rety/slides/05-my-job.js` · Diaazonosító: `my-j
 
 - Szóval hogyan lesz valakiből szoftverfejlesztő? Ti mit gondoltok?
 
-*Várj, reagálj, majd ↑: egyszerre megjelenik a három készség és a GIF.*
+_Várj, reagálj, majd ↑: egyszerre megjelenik a három készség és a GIF._
 
 - Programozás: meg kell tanulni elmagyarázni a gépnek, mit csináljon.
 - Például: almát a hűtőbe - fogd meg az almát, nyisd ki a hűtőt, tedd be. Fontos, hogy milyen lépéseket tud már, és milyen sorrendben kérjük őket.
 - Kommunikáció: emberekkel dolgozunk, és nem mindig ugyanarra gondolunk. Meg kell beszélni, mit szeretnénk: emberek vagy állatok legyenek a játékban pl? Milyen színű legyen egy gomb?
-    - Az angol is nagyon fontos, egy programozó szinte mindent angolul tanul meg és az angolhoz hasonlítanak a legjobban a programozási nyelvek is
-    - ezt programozással együtt tanulni.
+  - Az angol is nagyon fontos, egy programozó szinte mindent angolul tanul meg és az angolhoz hasonlítanak a legjobban a programozási nyelvek is
+  - ezt programozással együtt tanulni.
 - Hibakeresés: mint amikor nem sikerül egy pálya a játékban. Megnézed, hol akadtál el, változtatsz valamin, és kipróbálod újra.
 - Ezeket nem kell előre tudnotok. Tanulással és gyakorlással fejlődnek, és bármi más (pl matek, fizika) is; hogy mennyi kell belőle, az a feladattól függ.
 
@@ -114,10 +113,10 @@ Forrás: `2026-iskola-maskent-rety/slides/05-my-job.js` · Diaazonosító: `my-j
 Forrás: `2026-iskola-maskent-rety/slides/20-ai-what.js` · Diaazonosító: `ai-what`
 
 - AI, angolul Artificial Intelligence; magyarul mesterséges intelligencia, vagyis MI. Ezeket keverve fogom használni,
-     mint ahogy a termen kívül is hallani szoktátok
+  mint ahogy a termen kívül is hallani szoktátok
 - Na és szerintetek mi az?
 
-*Várj a válaszokra.*
+_Várj a válaszokra._
 
 - Most olyan rendszerekről beszélünk, amiket példákon tanítunk. A megtanult minták alapján például felismernek valamit, vagy szöveget, képet készítenek.
 
@@ -127,11 +126,12 @@ Forrás: `2026-iskola-maskent-rety/slides/24-ai-my-work.js` · Diaazonosító: `
 
 - Itt ez a csodálatos mém: az AI átveszi a világuralmat, közben meg a macskára azt mondja, hogy kutya. Nyilván ez egy vicc, de jól mutatja, miért kell mindent ellenőrizni.
 - Az egyik feladatunk, hogy tanítsuk ezeket a rendszereket, és új képeken is kipróbáljuk őket.
- Olyanokon, amiket tanítás közben nem láttak.
- -Ha hibáznak, meg kell érteni miért és javítani
+  Olyanokon, amiket tanítás közben nem láttak.
+  -Ha hibáznak, meg kell érteni miért és javítani
 - Macskát felismerni és új macskás képet készíteni két külön feladat. Nem ugyanazt kérjük a programtól.
 
 **7–8.:** Modellválasztásnál egy szempont: „Pontosabb választ szeretnénk, vagy gyorsabbat?”
+
 - És a modell köré megépítjük az alkalmazást is. Például külön keresőeszközhöz kapcsoljuk, és megoldjuk, hogy jelezze, ha valamihez nem fér hozzá. Azt is kiválasztjuk, melyik modell jó az adott feladatra: például a házi feladat író programhoz lehet hogy több félét is használnánk
 
 ## 13. dia – Hogyan működik az AI?
@@ -154,7 +154,7 @@ Forrás: `2026-iskola-maskent-rety/slides/22b-ai-kinds.js` · Diaazonosító: `a
 - Nem minden rendszer ugyanabban ügyes. Azt külön meg kell nézni, hogy arra a feladatra jó-e, amire használni szeretnénk.
 - Ez nem pár éve kezdődött (kb 2018 körül, kb 8 éve): régóta kutatják. Azóta a képességeik is fejlődtek
 - több ember számára elérhetők lettek.
-- De attól, hogy az AI elkészült valamivel, a feladatnak még nincs vége. 
+- De attól, hogy az AI elkészült valamivel, a feladatnak még nincs vége.
 - Nekünk is érteni és ellenőrizni kell az eredményt, és ahol lehet, kipróbálni.
 - Például ha megoldattam vele a matekházit, nem csak az eredménynek kell jónak lennie, az egész levezetésnek!
 
@@ -181,13 +181,14 @@ Forrás: `2026-iskola-maskent-rety/slides/26-ai-privacy.js` · Diaazonosító: `
 
 **7–8.:** Tedd hozzá: „A szolgáltató hozzáférése nem ugyanaz, mint hogy bárki elolvashatja.” DE felhasználói feltételek!!!
 
-*Reklámpélda alapja: a bemásolt OpenAI „Ads and privacy controls in ChatGPT” cikk; csak érintett csomagban és régióban jogosult felnőttre vonatkozik.*
+_Reklámpélda alapja: a bemásolt OpenAI „Ads and privacy controls in ChatGPT” cikk; csak érintett csomagban és régióban jogosult felnőttre vonatkozik._
 
 ## 17. dia – Másolás ≠ tanulás.
 
 Forrás: `2026-iskola-maskent-rety/slides/28-ai-homework.js` · Diaazonosító: `ai-homework`
 
 -„Kérdőjelezzetek meg mindent!”
+
 - Én nem vagyok se rendőr, se tanár, nem azért jöttem, hogy elrettentselek, vagy megpróbáljalak megijeszteni. De az adott feladatnál beszéljétek meg a tanárral, mire használhattok AI-t és miért segítene nektek
 - A képen az orvos várja a választ. Ti sem szeretnétek, hogy úgy kezeljen, hogy nem érti, amit a gép javasolt. A chatbot figyelembe veheti a megadott tüneteket és életkort, de ettől még tévedhet. Az orvos saját tudása nem maradhat ki.
 - Ugyanez kicsiben a házi: kérj egy tippet vagy magyarázatot, aztán tedd félre a választ, oldj meg egy hasonló feladatot, és ellenőrizd a tanult szabályokkal. Ha nem megy, kérdezz újra, vagy kérj segítséget a tanártól.
@@ -201,7 +202,7 @@ Forrás: `2026-iskola-maskent-rety/slides/28a-social-what.js` · Diaazonosító:
 
 - Szerintetek mik ezek? Mire használják őket az emberek?
 
-*Várj a válaszokra; saját fiók nélkül is lehet véleményük.*
+_Várj a válaszokra; saját fiók nélkül is lehet véleményük._
 
 - Közösségi oldalak: beszélgethettek, megoszthattok dolgokat, tarthatjátok a kapcsolatot távoli rokonokkal. Ezek valódi kapcsolatok, közben viszont a szolgáltató pénzt is keres.
 - Te beszélgetni szeretnél, a platform például reklámhelyet ad el, a hirdető pedig azt szeretné, hogy vásárolj. A platform akkor is kereshet, ha te végül semmit sem veszel.
@@ -235,7 +236,7 @@ Forrás: `2026-iskola-maskent-rety/slides/31-fb-delete.js` · Diaazonosító: `f
 
 - Na, feltöltötted a Minecraftos képet, aztán észrevetted a háttérben a büdös zoknit. Kitörlöd. Akkor eltűnt?
 
-*Várj a válaszokra, majd ↑: jelenjen meg mindhárom kártya.*
+_Várj a válaszokra, majd ↑: jelenjen meg mindhárom kártya._
 
 - A Facebook példájánál a törlési folyamat alatt a posztot mások már nem látják. De a háttérrendszerekből való törlés akár 90 nap, aztán a biztonsági mentésekből még legfeljebb 90 nap lehet. Vannak kivételek is, például jogi kötelezettségek.
 - Ha valaki előtte lementette, a te törlésed nem törli az ő telefonjáról. Ettől még nem kap engedélyt arra, hogy bármit csináljon vele; a jogsértő megosztást lehet jelenteni.
@@ -244,7 +245,7 @@ Forrás: `2026-iskola-maskent-rety/slides/31-fb-delete.js` · Diaazonosító: `f
 
 **5–8.:** Ha felmerül: „A 90 nap a háttértörlésről szól, nem arról, meddig hagyhatnak kint egy bejelentett képet.”
 
-*[Facebook-feltételek, törlés](https://www.facebook.com/legal/terms)*
+_[Facebook-feltételek, törlés](https://www.facebook.com/legal/terms)_
 
 ## 22. dia – Csak egy kutyás kép a nyaralásról?
 
@@ -252,12 +253,12 @@ Forrás: `2026-iskola-maskent-rety/slides/33-fb-clues.js` · Diaazonosító: `fb
 
 - Na, itt a Kutyagram, ahol Gusztó oszt meg képeket. Szerintetek mit tudhat meg egy idegen ebből az első posztból?
 
-*↑: mutasd a hírfolyamot, várj a válaszokra. Ha kell, olvasd fel a képaláírást.*
+_↑: mutasd a hírfolyamot, várj a válaszokra. Ha kell, olvasd fel a képaláírást._
 
 - A kutyás képnél többet árul el, hogy „két hétig itt vagyunk, otthon senki”. Ez olyannak is hasznos lehet, aki be akar törni. A „két perce” csak a feltöltés ideje, nem bizonyítja, mikor készült a kép.
 - Görgessünk tovább. Ezen a második képen mit vesztek észre?
 
-*Várj; ha a címke nem olvasható, olvasd fel. A pénz is jó találat.*
+_Várj; ha a címke nem olvasható, olvasd fel. A pénz is jó találat._
 
 - Pénz, kulcs és egy cím. Egy részletes kulcsfotó bizonyos kulcsok másolását is segítheti, bár nem minden képről lehet kulcsot másolni, a távirányító fényképe pedig nem másolja le az elektronikus azonosítóját.
 - És ha összerakjátok a két posztot? Van egy címünk, és azt írják, nincs otthon senki. Nem csak a képet érdemes nézni, hanem a hátteret és azt is, amit mellé írtok.
@@ -286,7 +287,7 @@ Forrás: `2026-iskola-maskent-rety/slides/35-friends-question.js` · Diaazonosí
 
 - Most olyan barátokra gondolok, akikkel személyesen még nem találkoztatok, de együtt játszotok vagy beszélgettek. Akinek van kedve, emelje fel a kezét, ha van ilyen barátja.
 
-*Várj; neveket és személyes történeteket ne kérj.*
+_Várj; neveket és személyes történeteket ne kérj._
 
 - Ez tök jó lehet: találsz valakit, aki ugyanazt a játékot szereti, vagy akivel angolul is tudsz beszélgetni. Nekem is sokat adott ez.
 - Közben figyeljetek arra, hogyan bántok egymással. Nem kell pontosan megneveznetek, mi nincs rendben ahhoz, hogy nemet mondjatok vagy segítséget kérjetek.
@@ -302,22 +303,22 @@ Forrás: `2026-iskola-maskent-rety/slides/35a-communities.js` · Diaazonosító:
 - Kovásznán sem feltétlenül találok rögtön valakit, aki ugyanazzal a programozós problémával foglalkozik. Ilyenkor nagyon hasznos másoktól tanulni.
 - A beszélgetést viszont a másik oldalán más is láthatja, például aki hozzáfér a telefonhoz. Ez nem ugyanaz, mint amikor valaki más ír a fiókból.
 - Ha zavar vagy nem érted, hogy miért viselkedik pl valaki máshogy online beszélj róla egy megbízható felnőttel.
--SOHA nem küldünk olyan képet, SENKINEK, amit nem szeretnél az egész interneten látni!
--SOHA nem használjuk apuka anyuka bankkártyáját online kérdezés nélkül!!!
--SOHA nem adjuk meg a címed!
--végül pedig: akkor is kerülhettek emiatt bajba (bűncselekmény) ha gyerek vagy, mások intim képeit megosztani, sőt akár birtokolni is komoly dolog
+  -SOHA nem küldünk olyan képet, SENKINEK, amit nem szeretnél az egész interneten látni!
+  -SOHA nem használjuk apuka anyuka bankkártyáját online kérdezés nélkül!!!
+  -SOHA nem adjuk meg a címed!
+  -végül pedig: akkor is kerülhettek emiatt bajba (bűncselekmény) ha gyerek vagy, mások intim képeit megosztani, sőt akár birtokolni is komoly dolog
 
 ## 26. dia – Velem is megtörtént.
 
 Forrás: `2026-iskola-maskent-rety/slides/36-friends-my-story.js` · Diaazonosító: `friends-my-story`
 
 - Hogy ne csak arról beszéljek, mi történhetne, elmondok két saját történetet.
-- Amikor 11–13 éves voltam, idősebb férfiak írogattak nekem és a barátnőimnek. Volt, aki azt mondta, nem kell erről tudniuk a szüleimnek. Én meg csak azt éreztem, hogy ezt nem akarom, de nem tudtam jól megfogalmazni.
+- Amikor 11–13 éves voltam, idősebb férfiak írogattak nekem és a barátnőimnek.
 - Az egyik valahonnan megszerezte a telefonszámomat, és éjszaka is hívogatott. Végül letiltottam. Akkor nem szóltam a szüleimnek; ma azt mondom nektek, hogy ezzel nem kell egyedül maradnotok.
 - Attól, hogy valaki azt mondja, milyen érettek vagytok, vagy jól esik a figyelme, még nem lépheti át a határaitokat. Akkor sem a ti hibátok a zaklatás, ha visszaírtatok.
 - Na, és akkor én egy törékeny virágszál voltam? Hát annyira mint a medve az erdőbe!
 - Sok online játékban játszottam. Online játékokban visszaéltem mások bizalmával, elvettem a hozzáférésüket ahhoz, amiért fizettek.
- - Pont olyan, mintha ellopnál egy csokit
+- Pont olyan, mintha ellopnál egy csokit
 - Ez nem ügyes/vagány/menő! Megkárosítottam őket, és sok helyről kitiltottak. Jogos volt. Nem csak azért volt rossz, mert engem megbüntettek, hanem mert másnak valódi kárt okoztam. Ennek is szintén lehetett volna következménye, attól még hogy gyerek voltam!
 - A kettő nem törli el egymást: amit velem tettek, azért ők felelnek, amit én tettem, azért én. Mások határait tiszteletben tartjuk, a sajátjaink megtartásához pedig kérhetünk segítséget.
 
@@ -330,7 +331,7 @@ Forrás: `2026-iskola-maskent-rety/slides/36-friends-my-story.js` · Diaazonosí
 Forrás: `2026-iskola-maskent-rety/slides/37-friends-red-flags.js` · Diaazonosító: `friends-red-flags`
 
 - Titkolózás, nyomás, a „nem” el nem fogadása = vészjel.
-- Ajándék vagy találkozási kérés önmagában nem bizonyíték, de nem tartoztok érte képpel, jelszóval vagy találkozással.
+- A
 - Abbahagyhatjátok a beszélgetést, és kérhettek segítséget egy felnőttől.
 
 **3–4.:** „Ami nyomaszt, arról akkor is beszélhetsz, ha titoknak mondták.”
@@ -348,12 +349,10 @@ Forrás: `2026-iskola-maskent-rety/slides/37-friends-red-flags.js` · Diaazonos�
 **Lányokkal. És fiúkkal is.**
 
 - Fiúkkal is előfordul: ti is mondhattok nemet.
-- Felnőtt férfi vagy nő sem kényszeríthet olyanra, amit nem akartok.
+
 - Nem kell bejelentenetek neki, hogy felnőttel beszéltek.
 
 **A titkosítás nem akadályozza meg a továbbküldést.**
-
-*A dián is javítandó: a cím legyen a fenti; a kártyák: „Üzenetek, név, időpont” / „Ne terjeszd tovább!” / „Kérj segítséget!”*
 
 - A titkosított chatet a szolgáltató nem olvassa, de a másik fél megmutathatja, továbbküldheti.
 - A rendőrség így is kaphat bizonyítékot, és segíteni így is lehet.
@@ -368,18 +367,27 @@ Forrás: `2026-iskola-maskent-rety/slides/37-friends-red-flags.js` · Diaazonos�
 
 **5–6.:** A kívülálló teendője: ne kérje a képet, ne továbbítsa, szóljon felnőttnek.
 
-*[Háttér: Take It Down – ne tölts le vagy kérj új képet a bejelentéshez](https://takeitdown.ncmec.org/faq/)*
+_[Háttér: Take It Down – ne tölts le vagy kérj új képet a bejelentéshez](https://takeitdown.ncmec.org/faq/)_
 
+## 28. dia – Jóóó, de akkor mit lehet csinálni az interneten?
 
-## 28. dia – Programozzunk együtt… egy játékot!
+Forrás: `2026-iskola-maskent-rety/slides/44a-hobbies-end.js` · Diaazonosító: `hobbies-end`
+
+- Sok veszélyről beszéltünk, de az internet nem csak ezekből áll. Rengeteg jó dolgot lehet tanulni és alkotni vele.
+- A képeken például 3D nyomtatás, sütés, horgolás, festés és programozás van. Keressetek olyasmit, ami titeket érdekel!
+- Ne csak görgessetek, **alkossatok és tanuljatok!**
+- „Nézzük meg együtt: most készítsünk egy saját játékot!”
+
+## 29. dia – Programozzunk együtt… egy játékot!
 
 Forrás: `2026-iskola-maskent-rety/slides/41a-game-intro.js` · Diaazonosító: `game-intro`
 
 - „Most ti jöttök: közösen csinálunk egy játékot, még ma.”
 - Én nem gépelem be a kódot. Egy AI-asszisztens írja meg, nekem a feladatom elmondani neki, mit szeretnétek.
+- Megnézzük a gyors, egymondatos kérést és a mérnökként előkészített változatot: más modell, részletes terv, kész játékalap és a ti ötleteitek.
 - A játék 3D, böngészőben fut: WASD vagy nyilak a mozgás, egér a nézelődés, szóköz a lövés.
 
-## 29. dia – Ti döntötök!
+## 30. dia – Ti döntötök!
 
 Forrás: `2026-iskola-maskent-rety/slides/41b-game-blanks.js` · Diaazonosító: `game-blanks`
 
@@ -388,19 +396,21 @@ Forrás: `2026-iskola-maskent-rety/slides/41b-game-blanks.js` · Diaazonosító:
 - Ami belefér: ami rajzolható egyszerű formákból (gömbök, dobozok), pl. fagyi, felhő, űrkutya.
 - Ami nem: bántó vagy ijesztő ötlet, márkanév, valódi személy. Ilyenkor kedvesen kérjetek másikat.
 - A lövedéket és a találat effektjét is rá lehet bízni: „Mi legyen a lövedék?”
-- Prompt az AI-nak (példa, a nyertes ötletekkel): `A @generated_games/ mappaba keszits es 'uborkas_jatek' mappat, es keszits es jatekot a @kontextus.md alapjan ahol az ellensegek: uborkak, az akadalyok hegyek es a fohos egy kutya`
+- A 🧱 gomb másolja az aktuális szavazatokkal kitöltött promptot. Ezt illesztem az előkészített AI-munkamenetbe; a beszélgetés magyarul zajlik.
 
-## 30. dia – Hogyan lesz ebből játék?
+_Az egymondatos kérés külön, kontextus nélküli munkamenetben: `Epits egy 3d lovoldozos jatekott, koszi`. Az előkészített prompt a `lets_build_a_game/generated_games/context/kontextus.md` fájlt használja; az új játék a `context/<név>_jatek/` mappába kerül. Mindkét változat egyetlen kezdő promptot kap._
+
+## 31. dia – Hogyan lesz ebből játék?
 
 Forrás: `2026-iskola-maskent-rety/slides/41c-game-how.js` · Diaazonosító: `game-how`
 
 - **Ti szavaztok:** ez a ti dolgotok.
-- **Leírjuk:** a három nyertes ötletet beírom az AI-asszisztensnek, magyarul, ahogy nektek mondtam.
-- **A gép programoz:** elkészíti a kinézetet, lefuttatja a teszteket, elindítja a játékot. Közben mondhatom, mit csinál.
-- **Kész, játsszatok!** Kipróbáljuk. Ha valami nem tetszik, szólhattok, és módosítjuk.
-- „Ez ma már így is megy: leírod, mit szeretnél, és a gép megírja. De a jó ötlet még mindig tőletek jön.”
+- **Leírjuk:** a nyertes ötletek mellé megadom a szabályokat, a hangulatot és azt is, mitől legyen élő a világ.
+- **A gép programoz:** elkészíti a világot és az animációkat, lefuttatja a teszteket, elindítja a játékot. Közben megnézzük, mi van a belsejében.
+- **Kész, játsszatok!** Kipróbáljuk mindkettőt: felismeritek az ötleteiteket? Mozog a világ? Jó érzés játszani?
+- „Az AI sokat segít. Az ötlet, a felkészülés és az ellenőrzés a mi részünk.”
 
-## 31. dia – Mi van a játék belsejében?
+## 32. dia – Mi van a játék belsejében?
 
 Forrás: `2026-iskola-maskent-rety/slides/41d-game-architecture.js` · Diaazonosító: `game-architecture`
 
@@ -409,6 +419,20 @@ Forrás: `2026-iskola-maskent-rety/slides/41d-game-architecture.js` · Diaazonos
 - **three.js:** kész 3D eszköztár, ezt nem mi írtuk.
 - **logic.js:** a fizika és a szabályok: ki hová mozog, mi találja el mit, mikor jönnek az ellenségek, mikor lesz nehezebb.
 - **main.js:** kirajzolja a világot, és figyeli a gombokat és az egeret.
-- **theme.js:** a kinézet. Csak ezt cseréljük ki a szavazás alapján: ellenség, akadály, főszereplő, lövedék.
-- „Ezért tudjuk percek alatt átalakítani: a szabályok maradnak, csak a ruha változik.”
+- **theme.js:** a figurák, színek és könnyű animációk. A világot és a visszajelzéseket a **main.js** és az **index.html** segítségével is alakítjuk.
+- „Ezért tudunk gyorsan építeni: a kipróbált szabályokat megtartjuk, és köréjük készítjük a ti világotokat.”
 - A nehézség magától nő: 3 másodpercenként jön új ellenség, 10 másodpercenként nehezebb a hullám.
+
+## 33. dia – Kérdések?
+
+Forrás: `2026-iskola-maskent-rety/slides/45-questions-end.js` · Diaazonosító: `questions-end`
+
+- Jöhetnek a kérdések, akár egy kérdés-kalapból, akár kézfeltartással.
+- Amit nem tudok biztosan, arra nem találgatok: megbeszéljük, hogyan lehet utánanézni.
+
+## 34. dia – Köszi!
+
+Forrás: `2026-iskola-maskent-rety/slides/19-thanks.js` · Diaazonosító: `thanks`
+
+- Köszönöm, hogy kérdeztetek és együtt alkottunk!
+- Próbáljatok ki valami újat, és vigyétek magatokkal: nem csak nézni lehet az internetet, hanem tanulni és alkotni is.

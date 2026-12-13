@@ -77,6 +77,17 @@
     .hobby-card:nth-child(2) { top: 10%; left: 27%; transform: rotate(4deg); }
     .hobby-card:nth-child(3) { top: 1%; left: 52%; transform: rotate(-2deg); }
     .hobby-card:nth-child(4) { top: 13%; right: 1%; transform: rotate(5deg); }
+    #hobbies-end .slide-content { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+    #hobbies-end h2 { max-width: 25ch; font-size: clamp(28px, 3.5vw, 60px); }
+    .creation-collage { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); align-items: center; justify-items: center; gap: clamp(10px, 2vw, 30px); min-height: 0; padding: clamp(8px, 1.5vh, 18px); }
+    .creation-collage img { width: 100%; height: 100%; min-height: 0; object-fit: contain; filter: drop-shadow(4px 6px 0 var(--mint)); }
+    .creation-collage img:nth-child(1) { transform: rotate(-6deg); }
+    .creation-collage img:nth-child(2) { height: 65%; transform: rotate(7deg); }
+    .creation-collage img:nth-child(3) { transform: rotate(-3deg); }
+    .creation-collage img:nth-child(4) { transform: rotate(8deg); }
+    .creation-collage img:nth-child(5) { transform: rotate(-5deg); }
+    .creation-message { font-size: clamp(20px, 2.5vw, 42px); font-weight: 700; }
+    @media (max-width: 540px) { .creation-collage { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); } }
     .slide-dog { --dog-width: min(22vw, 300px); position: absolute; right: clamp(26px, 5vw, 88px); bottom: 20vh; z-index: 1; width: var(--dog-width); max-height: 42vh; object-fit: contain; object-position: right bottom; pointer-events: none; filter: drop-shadow(5px 8px 0 #c0ffee); }
     .with-dog .slide-content { padding-right: calc(min(22vw, 300px) + clamp(90px, 9vw, 150px)); }
     .dog-pose-1 { bottom: 22vh; transform: rotate(-4deg); filter: drop-shadow(6px 8px 0 #c0ffee); }
@@ -299,6 +310,7 @@
    <script src="slides/38-friends-years.js"></script>
    <script src="slides/39-friends-boys.js"></script>
    <script src="slides/40-friends-encryption.js"></script>
+   <script src="slides/44a-hobbies-end.js"></script>
    <script src="slides/45-questions-end.js"></script>
    <script src="slides/19-thanks.js"></script>
   <script src="speaker-notes.js"></script>
@@ -311,7 +323,7 @@
 
     const dogPhotos = ['photos/dog11.png', 'photos/dog.png', 'photos/dog3.png', 'photos/dog4.png', 'photos/dog2.png', 'photos/dog5.png', 'photos/dog6.png', 'photos/dog7.png', 'photos/dog8.png', 'photos/dog9.png', 'photos/dog10.png'];
     document.querySelectorAll('.slide').forEach((slide, index) => {
-      if (['hello', 'about', 'icebreaker', 'hobbies', 'dog-photo', 'photo-clues', 'ai-chatgpt', 'ai-kinds', 'ai-my-work', 'ai-mistakes', 'ai-privacy', 'fb-clues', 'info-bubble', 'friends-my-story', 'ai-homework'].includes(slide.id) || slide.querySelector('.slide-dog')) return;
+      if (['hello', 'about', 'icebreaker', 'hobbies', 'hobbies-end', 'dog-photo', 'photo-clues', 'ai-chatgpt', 'ai-kinds', 'ai-my-work', 'ai-mistakes', 'ai-privacy', 'fb-clues', 'info-bubble', 'friends-my-story', 'ai-homework'].includes(slide.id) || slide.querySelector('.slide-dog')) return;
       const dog = document.createElement('img');
       dog.className = 'slide-dog';
       dog.src = dogPhotos[index % dogPhotos.length];

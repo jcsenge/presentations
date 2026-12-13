@@ -329,49 +329,42 @@ Forrás: `2026-iskola-maskent-rety/slides/36-friends-my-story.js` · Diaazonosí
 
 Forrás: `2026-iskola-maskent-rety/slides/37-friends-red-flags.js` · Diaazonosító: `friends-red-flags`
 
-- „Ez a mi titkunk.” „Ha nem teszed meg, szomorú leszek.” Itt arra figyeljetek, ha valaki titkolózásra kényszerít, nyomást gyakorol rátok, vagy nem fogadja el a nemet.
-- Egy ajándék vagy találkozási kérés önmagában még nem bizonyít semmit. De attól, hogy kaptatok valamit, nem tartoztok képpel, jelszóval vagy találkozással.
-- Ilyenkor abbahagyhatjátok a beszélgetést, és kérhettek segítséget egy felnőttől. Ő segít a következő lépésben.
+- Titkolózás, nyomás, a „nem” el nem fogadása = vészjel.
+- Ajándék vagy találkozási kérés önmagában nem bizonyíték, de nem tartoztok érte képpel, jelszóval vagy találkozással.
+- Abbahagyhatjátok a beszélgetést, és kérhettek segítséget egy felnőttől.
 
 **3–4.:** „Ami nyomaszt, arról akkor is beszélhetsz, ha titoknak mondták.”
 
 **7–8.:** „Lehet magánéleted. Az más, amikor valaki megtiltaná, hogy segítséget kérj.”
 
-## 28. dia – 3 év barátság is lehet veszélyes.
+**3 év barátság is lehet veszélyes.**
 
-Forrás: `2026-iskola-maskent-rety/slides/38-friends-years.js` · Diaazonosító: `friends-years`
-
-- Ahogy a saját történetemnél mondtam, én is gyakran olyanok bizalmával éltem vissza, akikkel régóta beszélgettünk. Az idő önmagában nem garancia.
-- Nem kell mindenkire gyanakodni. Azt nézzétek, most mit kér tőletek, és elfogadja-e a határaitokat 
- - pl bocsi, én nem szeretek képet küldeni
+- Az idő nem garancia: én is éltem vissza régi beszélgetőpartnerek bizalmával.
+- Nem kell mindenkire gyanakodni: nézzétek, mit kér most, és elfogadja-e a határaitokat (pl. „bocsi, én nem szeretek képet küldeni”).
 - Régi barátnak is mondhattok nemet.
 
 **3–4.:** „Attól, hogy régóta együtt játszotok, még nem kell odaadnod a jelszavad SOHA.”
 
-## 29. dia – Lányokkal. És fiúkkal is.
+**Lányokkal. És fiúkkal is.**
 
-Forrás: `2026-iskola-maskent-rety/slides/39-friends-boys.js` · Diaazonosító: `friends-boys`
+- Fiúkkal is előfordul: ti is mondhattok nemet.
+- Felnőtt férfi vagy nő sem kényszeríthet olyanra, amit nem akartok.
+- Nem kell bejelentenetek neki, hogy felnőttel beszéltek.
 
-- Sokszor inkább a lányokat féltik, de fiúkkal is előfordulhat ilyesmi. Fiúk, most hozzátok is szólok: ti is mondhattok nemet, és kérhettek segítséget.
-- Attól, hogy a másik felnőtt nő vagy férfi, még nincs joga olyasmire nyomást gyakorolni rátok, amit nem szeretnétek.
-- És még csak azt sem kell bejelentenetek neki, hogy beszéltek egy felnőttel. Elég odamenni valakihez: „Ez furcsa volt, segíts megérteni, mi történik.”
-
-## 30. dia – A titkosítás nem akadályozza meg a továbbküldést.
-
-Forrás: `2026-iskola-maskent-rety/slides/40-friends-encryption.js` · Diaazonosító: `friends-encryption`
+**A titkosítás nem akadályozza meg a továbbküldést.**
 
 *A dián is javítandó: a cím legyen a fenti; a kártyák: „Üzenetek, név, időpont” / „Ne terjeszd tovább!” / „Kérj segítséget!”*
 
-- Még egy utolsó dolog. A végpontok között titkosított chatet a szolgáltató nem tudja csak úgy elolvasni. De a másik ember láthatja, megmutathatja, továbbküldheti. Ez nem azt jelenti, hogy a rendőrség sem kaphat bizonyítékot, vagy senki nem tud segíteni.
-- Ha elküldtetek valamit, amit már megbántatok, nem dőlt össze a világ. Menjetek oda egy felnőtthöz, mutassátok meg a helyzetet.
-- Más privát képét ne kérjétek el és ne küldjétek tovább.
- Ha kiskorú intim/szexuális képéről van szó, bizonyítéknak se készítsetek vagy töltsetek le új másolatot. A biztonságos kezeléséhez kérjetek segítséget!! 
-- Amikor én iskolás voltam, hallottam arról, hogy fiúk lányok privát képeit cserélgették, a lányok tudta nélkül.
-- Attól, hogy valaki neked elküldött egy képet, másnak még nem küldheted tovább. Akkor sem, ha összevesztetek vagy szakítottatok.
-- Minél előbb szóltok, annál hamarabb lehet lépni, de később és törölt üzenettel is kérhettek segítséget. Nem lehet megígérni, hogy minden másolat eltűnik. Ha az első felnőtt nem segít, keressetek másikat.
-- Lélekben én ott vagyok, és fogom a kezeteket, amikor elmondjátok, hogy segítségre van szükségetek. De mondjátok el!
+- A titkosított chatet a szolgáltató nem olvassa, de a másik fél megmutathatja, továbbküldheti.
+- A rendőrség így is kaphat bizonyítékot, és segíteni így is lehet.
+- Elküldtél valamit, amit megbántál? Nem dőlt össze a világ, de szólj egy felnőttnek.
+- Más privát képét ne kérd el, ne küldd tovább, akkor sem, ha összevesztetek.
+- Kiskorú intim képéből bizonyítéknak sem készíts új másolatot.
+- Minél előbb szóltok, annál gyorsabb a segítség, de később is lehet. Minden másolat eltűnését nem ígérhetjük.
+- Ha az első felnőtt nem segít, keressetek másikat.
+- Lélekben én ott vagyok, és fogom a kezeteket: de mondjátok el!
 
-**3–4.:** A képes rész egyszerűen: „Más képét engedély nélkül nem adjuk tovább. Ha ilyet látsz, mutasd meg egy felnőttnek.”
+**3–4.:** „Más képét engedély nélkül nem adjuk tovább. Ha ilyet látsz, mutasd meg egy felnőttnek.”
 
 **5–6.:** A kívülálló teendője: ne kérje a képet, ne továbbítsa, szóljon felnőttnek.
 

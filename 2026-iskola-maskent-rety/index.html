@@ -37,6 +37,65 @@
     .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(12px, 2vw, 28px); }
     .tile { border-top: 2px solid var(--ink); padding-top: clamp(14px, 2vh, 24px); display: flex; flex-direction: column; gap: clamp(8px, 1.5vh, 18px); }
     .tile p { font-size: clamp(18px, 1.62vw, 27px); }
+    .tile .blank { width: 100%; box-sizing: border-box; padding: 0.5em 0.7em; font: inherit; font-size: clamp(18px, 1.62vw, 27px); color: var(--ink); background: #fff; border: 3px solid var(--ink); border-radius: 12px; box-shadow: 4px 4px 0 var(--mint); }
+    .tile .blank::placeholder { color: #8a948f; }
+    .tile .blank:focus { outline: none; box-shadow: 4px 4px 0 var(--ink); }
+    .cyber-slide { --neon-cyan: #00f0ff; --neon-pink: #ff2bd6; --neon-violet: #c026ff; color: #f4f1ff; background: radial-gradient(ellipse at 80% 20%, #3a0f6b 0%, transparent 55%), radial-gradient(ellipse at 10% 90%, #05424d 0%, transparent 50%), linear-gradient(#0b0620, #0b0620); }
+    .cyber-slide::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, #ffffff08 0 1px, transparent 1px 4px), linear-gradient(90deg, #00f0ff14 1px, transparent 1px) 0 0 / 64px 64px, linear-gradient(0deg, #00f0ff14 1px, transparent 1px) 0 0 / 64px 64px; mask-image: linear-gradient(transparent 5%, #000 90%); }
+    .cyber-slide .slide-content { position: relative; z-index: 1; }
+    .cyber-slide h2 { color: #fff; text-shadow: 0 0 18px #00f0ff88, 3px 3px 0 var(--neon-pink); }
+    .cyber-slide mark { color: #0b0620; background: var(--neon-cyan); box-shadow: 0 0 24px var(--neon-cyan), 5px 5px 0 var(--neon-pink); text-shadow: none; }
+    .cyber-slide .eyebrow { color: var(--neon-cyan); text-shadow: 0 0 10px var(--neon-cyan); }
+    .cyber-slide .eyebrow::before { content: '> '; }
+    .cyber-split { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; gap: clamp(20px, 4vw, 72px); }
+    .cyber-slide .cyber-dog { max-width: 100%; max-height: 62vh; width: auto; justify-self: center; object-fit: contain; filter: drop-shadow(0 0 22px var(--neon-cyan)) drop-shadow(8px 8px 0 var(--neon-pink)); animation: dog-hover 4s ease-in-out infinite; }
+    #game-blanks .cyber-dog { position: absolute; top: 0; right: 0; height: clamp(110px, 30vh, 320px); max-height: none; transform: rotate(4deg); }
+    #game-blanks .tile { border-top: 2px solid var(--neon); }
+    #game-blanks .tile h3 { color: var(--neon); text-shadow: 0 0 14px var(--neon); }
+    #game-blanks .tile .blank { color: #fff; background: #140a35; border-color: var(--neon); box-shadow: 0 0 18px var(--neon), inset 0 0 12px #00000088; font-family: 'Courier New', monospace; font-weight: 700; }
+    #game-blanks .tile .blank::placeholder { color: #8f86b8; }
+    #game-blanks .tile .blank:focus { box-shadow: 0 0 32px var(--neon), 0 0 0 3px var(--neon); }
+    .flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(24px, 3.4vw, 56px); counter-reset: none; }
+    .flow-step { position: relative; display: flex; flex-direction: column; align-items: center; gap: clamp(6px, 1.2vh, 14px); text-align: center; padding: clamp(14px, 2.4vh, 28px) clamp(10px, 1.2vw, 20px); border: 3px solid var(--neon); border-radius: 18px; background: #140a35; box-shadow: 0 0 22px var(--neon), inset 0 0 14px #00000088; }
+    .flow-step:not(:last-child)::after { content: '➜'; position: absolute; right: calc(clamp(24px, 3.4vw, 56px) / -2 - .5em); top: 50%; translate: 0 -50%; font-size: clamp(22px, 2.6vw, 44px); line-height: 1; color: var(--neon-cyan); text-shadow: 0 0 12px var(--neon-cyan); animation: flow-arrow 1.4s ease-in-out infinite; }
+    .flow-step:nth-child(2)::after { animation-delay: .2s; }
+    .flow-step:nth-child(3)::after { animation-delay: .4s; }
+    .flow-icon { font-size: clamp(44px, 6vw, 100px); line-height: 1; filter: drop-shadow(0 0 14px var(--neon)); }
+    .flow-step h3 { color: var(--neon); text-shadow: 0 0 12px var(--neon); font-size: clamp(18px, 1.9vw, 32px); }
+    .flow-step p { color: #f4f1ff; font-size: clamp(14px, 1.3vw, 22px); }
+    @keyframes flow-arrow { 0%, 100% { transform: translateX(-4px); opacity: .6; } 50% { transform: translateX(6px); opacity: 1; } }
+    @media (max-width: 800px) { .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: clamp(20px, 4vh, 36px); } .flow-step:nth-child(2)::after { display: none; } }
+    .arch { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 3.4vw, 56px); }
+    .arch-node, .arch-computer { position: relative; border: 3px solid var(--neon); border-radius: 18px; background: #140a35; box-shadow: 0 0 22px var(--neon), inset 0 0 14px #00000088; }
+    .arch-node { display: flex; flex-direction: column; align-items: center; gap: clamp(6px, 1.2vh, 14px); text-align: center; padding: clamp(14px, 2.4vh, 28px) clamp(10px, 1.2vw, 20px); }
+    .arch-node h3, .arch-computer > h3 { color: var(--neon); text-shadow: 0 0 12px var(--neon); font-size: clamp(18px, 1.9vw, 32px); }
+    .arch-node p { color: #f4f1ff; font-size: clamp(14px, 1.3vw, 22px); }
+    .arch-computer { padding: clamp(14px, 2.4vh, 28px) clamp(14px, 1.6vw, 28px); display: flex; flex-direction: column; gap: clamp(10px, 1.8vh, 20px); }
+    .arch-files { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(8px, 1.4vh, 16px); }
+    .arch-files li { display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: clamp(8px, 1vw, 16px); padding: clamp(6px, 1vh, 12px) clamp(10px, 1.2vw, 18px); border: 2px solid var(--neon); border-radius: 12px; color: #f4f1ff; font-size: clamp(14px, 1.4vw, 24px); box-shadow: 0 0 10px var(--neon); }
+    .arch-files b { color: var(--neon); font-family: 'Courier New', monospace; text-shadow: 0 0 8px var(--neon); }
+    .arch-hot { background: #2a0a3a; animation: pulse-hot 1.6s ease-in-out infinite; }
+    .arch-files .arch-parts { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: clamp(6px, .8vw, 12px); margin: 0; padding: 0; list-style: none; }
+    .arch-files .arch-parts li { display: block; padding: clamp(2px, .5vh, 6px) clamp(8px, 1vw, 14px); border: 2px dashed var(--neon); border-radius: 999px; box-shadow: none; font-size: clamp(13px, 1.25vw, 22px); }
+    .arch-node:first-child::after, .arch-computer::after { content: '➜'; position: absolute; right: calc(clamp(24px, 3.4vw, 56px) / -2 - .5em); top: 50%; translate: 0 -50%; font-size: clamp(22px, 2.6vw, 44px); line-height: 1; color: var(--neon-cyan); text-shadow: 0 0 12px var(--neon-cyan); animation: flow-arrow 1.4s ease-in-out infinite; }
+    @keyframes pulse-hot { 0%, 100% { box-shadow: 0 0 10px var(--neon); } 50% { box-shadow: 0 0 26px var(--neon); } }
+    @media (max-width: 800px) { .arch { grid-template-columns: minmax(0, 1fr); } .arch-node:first-child::after, .arch-computer::after { display: none; } .arch-node { flex-direction: row; justify-content: center; } .arch-node .flow-icon { font-size: 36px; } }
+    @media (max-height: 450px) { .arch { gap: 12px; } .arch-computer { padding: 8px 12px; gap: 6px; } .arch-files { gap: 4px; } .arch-files li { padding: 3px 10px; font-size: 13px; } .arch-files .arch-parts li { font-size: 12px; } .arch-node .flow-icon { font-size: 32px; } }
+    .sprites { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+    .sprite { position: absolute; left: var(--x); top: var(--y); font-size: calc(clamp(34px, 5vw, 84px) * var(--s)); line-height: 1; filter: drop-shadow(0 0 12px var(--c)) drop-shadow(0 0 3px var(--c)); opacity: .9; will-change: transform; }
+    .sprite-bob { animation: sprite-bob 3s ease-in-out var(--d) infinite; }
+    .sprite-drift { animation: sprite-drift 7s ease-in-out var(--d) infinite; }
+    .sprite-pulse { animation: sprite-pulse 1.6s ease-in-out var(--d) infinite; }
+    .bolt { position: absolute; left: 0; top: var(--y); width: clamp(28px, 4vw, 64px); height: 4px; border-radius: 4px; background: var(--neon-cyan); box-shadow: 0 0 12px var(--neon-cyan), 0 0 24px var(--neon-cyan); animation: bolt-fly 2.4s linear var(--d) infinite; will-change: transform; }
+    @keyframes sprite-bob { 0%, 100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-18px) rotate(6deg); } }
+    @keyframes sprite-drift { 0%, 100% { transform: translateX(0) translateY(0); } 25% { transform: translateX(26px) translateY(-10px); } 75% { transform: translateX(-26px) translateY(10px); } }
+    @keyframes sprite-pulse { 0%, 100% { transform: scale(.85) rotate(-8deg); } 50% { transform: scale(1.2) rotate(8deg); } }
+    @keyframes bolt-fly { from { transform: translateX(-10vw); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } to { transform: translateX(110vw); opacity: 0; } }
+    @keyframes dog-hover { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+    body:has(.cyber-slide:not([hidden])) :is(.brand, #chapter) { color: #f4f1ff; }
+    body:has(.cyber-slide:not([hidden])) .brand span { color: #0b0620; background: #00f0ff; }
+    body:has(.cyber-slide:not([hidden])) .nav-button { background: #140a35; color: #00f0ff; border-color: #00f0ff; box-shadow: 0 0 10px #00f0ff88; }
+    @media (max-width: 800px) { .cyber-split { grid-template-columns: 1fr; } .cyber-slide .cyber-dog { max-height: 32vh; } #game-blanks .cyber-dog { height: 16vh; } }
     .card { background: var(--white); border: 1px solid var(--line); border-radius: 18px; padding: clamp(20px, 3vw, 44px); }
     .mint-card { background: var(--mint); border: 2px solid var(--ink); box-shadow: 10px 10px 0 #dce5e0, 0 0 50px #c0ffee66; }
     .large-quote { font-size: clamp(27px, 3.6vw, 57.6px); line-height: 1.25; letter-spacing: -.025em; }
@@ -316,9 +375,10 @@
    <script src="slides/35a-communities.js"></script>
    <script src="slides/36-friends-my-story.js"></script>
    <script src="slides/37-friends-red-flags.js"></script>
-   <script src="slides/38-friends-years.js"></script>
-   <script src="slides/39-friends-boys.js"></script>
-   <script src="slides/40-friends-encryption.js"></script>
+   <script src="slides/41a-game-intro.js"></script>
+   <script src="slides/41b-game-blanks.js"></script>
+  <script src="slides/41c-game-how.js"></script>
+  <script src="slides/41d-game-architecture.js"></script>
    <script src="slides/44a-hobbies-end.js"></script>
    <script src="slides/45-questions-end.js"></script>
    <script src="slides/19-thanks.js"></script>
@@ -332,7 +392,7 @@
 
     const dogPhotos = ['photos/dog11.png', 'photos/dog.png', 'photos/dog3.png', 'photos/dog4.png', 'photos/dog2.png', 'photos/dog5.png', 'photos/dog6.png', 'photos/dog7.png', 'photos/dog8.png', 'photos/dog9.png', 'photos/dog10.png'];
     document.querySelectorAll('.slide').forEach((slide, index) => {
-      if (['hello', 'about', 'icebreaker', 'hobbies', 'hobbies-end', 'dog-photo', 'photo-clues', 'ai-chatgpt', 'ai-kinds', 'ai-my-work', 'ai-mistakes', 'ai-privacy', 'fb-clues', 'info-bubble', 'friends-my-story', 'ai-homework'].includes(slide.id) || slide.querySelector('.slide-dog')) return;
+      if (['hello', 'about', 'icebreaker', 'hobbies', 'hobbies-end', 'game-intro', 'game-blanks', 'game-how', 'game-architecture', 'dog-photo', 'photo-clues', 'ai-chatgpt', 'ai-kinds', 'ai-my-work', 'ai-mistakes', 'ai-privacy', 'fb-clues', 'info-bubble', 'friends-my-story', 'ai-homework'].includes(slide.id) || slide.querySelector('.slide-dog')) return;
       const dog = document.createElement('img');
       dog.className = 'slide-dog';
       dog.src = dogPhotos[index % dogPhotos.length];

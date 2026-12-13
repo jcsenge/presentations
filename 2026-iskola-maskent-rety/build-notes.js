@@ -24,9 +24,14 @@ const parseRehearsalNotes = text => text
     return [metadata[1], block.slice(metadata.index + metadata[0].length).trim()];
   });
 
+const indexHtml = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
+const slideSources = [...indexHtml.matchAll(/<script src="(slides\/[^"]+)"/g)]
+  .map(([, file]) => fs.readFileSync(path.join(__dirname, file), 'utf8'))
+  .join('\n');
+
 const notes = Object.fromEntries([
   ...parseNotes(fs.readFileSync(sourcePath, 'utf8')),
   ...parseRehearsalNotes(fs.readFileSync(rehearsalPath, 'utf8'))
-]);
+].filter(([id]) => slideSources.includes(`id="${id}"`)));
 fs.writeFileSync(targetPath, `const speakerNotes = ${JSON.stringify(notes, null, 2)};\n`);
 console.log(`speaker-notes.js: ${Object.keys(notes).length} slides with notes`);

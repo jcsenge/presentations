@@ -1,8 +1,8 @@
 import * as THREE from 'three';
 import { createGame, step } from './logic.js';
 import { theme } from './theme.js';
+import { buildScenery } from './scenery.js';
 
-const ARENA_RADIUS = 30;
 const BULLET_HEIGHT = 0.8;
 const MAX_DT = 0.05;
 const LOOK_SENSITIVITY = 0.0025;
@@ -10,6 +10,9 @@ const MAX_PITCH = 0.9;
 const MIN_PITCH = -0.2;
 const CAMERA_BACK = 6;
 const CAMERA_UP = 3.5;
+const POP_HEIGHT = 0.8;
+const MAX_POPS = 12;
+const MAX_POP_DT = 0.1;
 const { palette } = theme;
 
 const canvas = document.getElementById('canvas');
@@ -19,66 +22,23 @@ const hud = Object.fromEntries(
   ['score', 'wave', 'time', 'enemies', 'finalScore'].map((id) => [id, document.getElementById(id)])
 );
 
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+const dpr = window.devicePixelRatio || 1;
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: dpr < 2, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(dpr, 1.5));
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(palette.background);
-scene.fog = new THREE.Fog(palette.fog, 25, 90);
+scene.fog = new THREE.Fog(palette.fog, 35, 120);
 
-const camera = new THREE.PerspectiveCamera(70, 1, 0.1, 200);
+const camera = new THREE.PerspectiveCamera(70, 1, 0.1, 300);
 
-scene.add(new THREE.AmbientLight(0xffffff, 0.8));
-const sun = new THREE.DirectionalLight(0xffffff, 1.2);
+scene.add(new THREE.HemisphereLight(0xc9d8ff, 0x2f7f6f, 1.1));
+const sun = new THREE.DirectionalLight(0xfff0d6, 1.3);
 sun.position.set(10, 20, 8);
 scene.add(sun);
 
-const buildArena = () => {
-  const floor = new THREE.Mesh(
-    new THREE.CircleGeometry(ARENA_RADIUS, 96),
-    new THREE.MeshBasicMaterial({ color: palette.background })
-  );
-  floor.rotation.x = -Math.PI / 2;
-
-  const ringRadii = Array.from({ length: 5 }, (_, i) => ((i + 1) * ARENA_RADIUS) / 6);
-  const ringPoints = ringRadii.flatMap((r) =>
-    Array.from({ length: 96 }, (_, i) => {
-      const a0 = (i / 96) * Math.PI * 2;
-      const a1 = ((i + 1) / 96) * Math.PI * 2;
-      return [
-        new THREE.Vector3(Math.cos(a0) * r, 0.01, Math.sin(a0) * r),
-        new THREE.Vector3(Math.cos(a1) * r, 0.01, Math.sin(a1) * r),
-      ];
-    }).flat()
-  );
-  const spokePoints = Array.from({ length: 24 }, (_, i) => {
-    const a = (i / 24) * Math.PI * 2;
-    return [
-      new THREE.Vector3(0, 0.01, 0),
-      new THREE.Vector3(Math.cos(a) * ARENA_RADIUS, 0.01, Math.sin(a) * ARENA_RADIUS),
-    ];
-  }).flat();
-
-  const rings = new THREE.LineSegments(
-    new THREE.BufferGeometry().setFromPoints(ringPoints),
-    new THREE.LineBasicMaterial({ color: palette.grid1 })
-  );
-  const spokes = new THREE.LineSegments(
-    new THREE.BufferGeometry().setFromPoints(spokePoints),
-    new THREE.LineBasicMaterial({ color: palette.grid2 })
-  );
-  const edge = new THREE.Mesh(
-    new THREE.TorusGeometry(ARENA_RADIUS, 0.2, 8, 128),
-    new THREE.MeshBasicMaterial({ color: palette.accent })
-  );
-  edge.rotation.x = Math.PI / 2;
-  edge.position.y = 0.2;
-
-  const arena = new THREE.Group();
-  arena.add(floor, rings, spokes, edge);
-  return arena;
-};
-scene.add(buildArena());
+const scenery = buildScenery(THREE);
+scene.add(scenery);
 
 const keys = new Set();
 const view = { yaw: 0, pitch: 0.3 };
@@ -88,6 +48,10 @@ let playerMesh = null;
 let obstacleGroup = null;
 const enemyMeshes = new Map();
 const bulletMeshes = new Map();
+const activePops = [];
+const lookTarget = new THREE.Vector3();
+const shownHud = { score: null, wave: null, time: null, enemies: null, finalScore: null };
+let syncStamp = 0;
 
 const isDown = (...codes) => codes.some((code) => keys.has(code));
 
@@ -103,9 +67,15 @@ const clearMeshes = (meshes) => {
   meshes.clear();
 };
 
+const clearPops = () => {
+  activePops.forEach((pop) => scene.remove(pop.mesh));
+  activePops.length = 0;
+};
+
 const buildWorld = () => {
   clearMeshes(enemyMeshes);
   clearMeshes(bulletMeshes);
+  clearPops();
   [playerMesh, obstacleGroup].forEach((item) => item && scene.remove(item));
   playerMesh = theme.createPlayer(THREE);
   obstacleGroup = new THREE.Group();
@@ -117,33 +87,57 @@ const buildWorld = () => {
   scene.add(playerMesh, obstacleGroup);
 };
 
-const syncEntities = (meshes, entities, create, y, onUpdate) => {
-  const aliveIds = new Set(entities.map((e) => e.id));
-  meshes.forEach((mesh, id) => {
-    if (!aliveIds.has(id)) {
-      scene.remove(mesh);
-      meshes.delete(id);
+const spawnPop = (position) => {
+  if (typeof theme.createPop !== 'function' || activePops.length >= MAX_POPS) return;
+  const mesh = theme.createPop(THREE);
+  mesh.position.set(position.x, POP_HEIGHT, position.z);
+  scene.add(mesh);
+  activePops.push({ mesh, age: 0 });
+};
+
+const updatePops = (dt) => {
+  for (let i = activePops.length - 1; i >= 0; i--) {
+    const pop = activePops[i];
+    pop.age += dt;
+    if (!pop.mesh.userData.update(pop.age)) {
+      scene.remove(pop.mesh);
+      activePops.splice(i, 1);
     }
-  });
-  entities.forEach((entity) => {
-    const existing = meshes.get(entity.id);
-    const mesh = existing ?? create(THREE);
-    if (!existing) {
+  }
+};
+
+const syncEntities = (meshes, entities, create, y, onUpdate, onRemove) => {
+  const stamp = ++syncStamp;
+  for (const entity of entities) {
+    let mesh = meshes.get(entity.id);
+    if (!mesh) {
+      mesh = create(THREE);
       meshes.set(entity.id, mesh);
       scene.add(mesh);
     }
+    mesh.userData.stamp = stamp;
     mesh.position.set(entity.x, y, entity.z);
     onUpdate(mesh);
+  }
+  meshes.forEach((mesh, id) => {
+    if (mesh.userData.stamp === stamp) return;
+    scene.remove(mesh);
+    meshes.delete(id);
+    onRemove(mesh);
   });
 };
+
+const noop = () => {};
 
 const syncScene = () => {
   const { player } = state;
   playerMesh.position.set(player.x, 0, player.z);
   playerMesh.rotation.y = player.yaw;
-  const target = new THREE.Vector3(player.x, 0, player.z);
-  syncEntities(enemyMeshes, state.enemies, theme.createEnemy, 0, (mesh) => mesh.lookAt(target));
-  syncEntities(bulletMeshes, state.bullets, theme.createBullet, BULLET_HEIGHT, () => {});
+  lookTarget.set(player.x, 0, player.z);
+  syncEntities(enemyMeshes, state.enemies, theme.createEnemy, 0, (mesh) => mesh.lookAt(lookTarget), (mesh) =>
+    spawnPop(mesh.position)
+  );
+  syncEntities(bulletMeshes, state.bullets, theme.createBullet, BULLET_HEIGHT, noop, noop);
 };
 
 const updateCamera = () => {
@@ -158,18 +152,44 @@ const updateCamera = () => {
   camera.lookAt(player.x, 1, player.z);
 };
 
+const popScore = () => {
+  hud.score.classList.remove('bump');
+  void hud.score.offsetWidth;
+  hud.score.classList.add('bump');
+};
+
+const setHud = (key, value) => {
+  if (shownHud[key] === value) return;
+  const grew = key === 'score' && shownHud.score !== null && value > shownHud.score;
+  shownHud[key] = value;
+  hud[key].textContent = value;
+  if (grew) popScore();
+};
+
+const animateMeshes = (meshes, seconds) => meshes.forEach((mesh) => mesh.userData.animate?.(seconds));
+
+const animateWorld = (seconds) => {
+  const input = readInput();
+  playerMesh.userData.moving = locked && state.status === 'playing' && (input.moveX !== 0 || input.moveZ !== 0);
+  playerMesh.userData.animate?.(seconds);
+  animateMeshes(enemyMeshes, seconds);
+  animateMeshes(bulletMeshes, seconds);
+  obstacleGroup.children.forEach((mesh) => mesh.userData.animate?.(seconds));
+  scenery.userData.animate(seconds);
+};
+
 const updateHud = () => {
-  hud.score.textContent = state.score;
-  hud.wave.textContent = state.wave;
-  hud.time.textContent = Math.floor(state.elapsed);
-  hud.enemies.textContent = state.enemies.length;
+  setHud('score', state.score);
+  setHud('wave', state.wave);
+  setHud('time', Math.floor(state.elapsed));
+  setHud('enemies', state.enemies.length);
 };
 
 const showOverlays = () => {
   const dead = state.status === 'dead';
   playOverlay.classList.toggle('hidden', locked || dead);
   gameOverOverlay.classList.toggle('hidden', !dead);
-  hud.finalScore.textContent = state.score;
+  setHud('finalScore', state.score);
 };
 
 const restart = () => {
@@ -211,19 +231,27 @@ document.addEventListener('mousemove', (event) => {
 
 let lastTime = performance.now();
 const frame = (now) => {
-  const dt = Math.min((now - lastTime) / 1000, MAX_DT);
+  requestAnimationFrame(frame);
+  const realDt = (now - lastTime) / 1000;
   lastTime = now;
+  if (document.hidden) return;
   if (locked && state.status === 'playing') {
     const previousStatus = state.status;
-    state = step(state, dt, readInput());
+    state = step(state, Math.min(realDt, MAX_DT), readInput());
     if (state.status !== previousStatus) showOverlays();
   }
   syncScene();
+  animateWorld(now / 1000);
+  updatePops(Math.min(realDt, MAX_POP_DT));
   updateCamera();
   updateHud();
   renderer.render(scene, camera);
-  requestAnimationFrame(frame);
 };
+
+document.addEventListener('visibilitychange', () => {
+  lastTime = performance.now();
+  if (document.hidden) keys.clear();
+});
 
 window.__game = { getState: () => state };
 

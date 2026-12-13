@@ -405,7 +405,7 @@
     const slugify = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
 
     const buildGamePrompt = ({ enemies, obstacles, character }) =>
-      `A @generated_games/ mappaba keszits es '${slugify(enemies) || 'uj'}_jatek' mappat, es keszits es jatekot a @kontextus.md alapjan ahol az ellensegek: ${enemies}, az akadalyok ${obstacles} es a fohos ${character}`;
+      `Follow @lets_build_a_game/generated_games/context/kontextus.md. Build the game in lets_build_a_game/generated_games/context/${slugify(enemies) || 'uj'}_jatek/ instead of the default output directory; use a fresh numbered directory if it already exists. These votes override the example theme: enemies: ${enemies}; obstacles: ${obstacles}; player: ${character}. Adapt the visuals and animations to these choices. Keep the live conversation in Hungarian.`;
 
     const writeToClipboard = async text => {
       try {

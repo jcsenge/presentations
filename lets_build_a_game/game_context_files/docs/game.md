@@ -42,8 +42,8 @@ Super lightweight 3D arena shooter on [three.js](https://threejs.org/). One HTML
 ## Architecture
 
 ```
-lets_build_a_game/
-  game.md              this spec
+lets_build_a_game/game_context_files/
+  docs/game.md         this spec
   example_game/
     index.html         canvas, HUD, import map, loads main.js
     main.js            three.js scene, input, render loop (no rules here)
@@ -64,9 +64,9 @@ lets_build_a_game/
 
 ### theme.js (interchangeable)
 
-Exports `theme = { name, palette, createPlayer(THREE), createEnemy(THREE), createObstacle(THREE), createBullet(THREE) }`. Each `create*` returns a `THREE.Object3D` centered on the ground at the origin. Swapping characters means editing only this file.
+Exports `theme = { name, palette, createPlayer(THREE), createEnemy(THREE), createObstacle(THREE), createBullet(THREE) }`. Each `create*` returns a `THREE.Object3D` centered on the ground at the origin. Character models belong here; the live build may also improve the scene, animation runner, and HUD in `main.js` and `index.html` while preserving gameplay.
 
-## Test theme
+## Reference theme (replace according to the session's visual brief)
 
 | Role | Skin |
 |---|---|
@@ -79,7 +79,7 @@ Exports `theme = { name, palette, createPlayer(THREE), createEnemy(THREE), creat
 ## Lightweight rules
 
 - Primitive geometry only, no textures, no external assets.
-- Shared geometries and materials, one mesh per entity, no shadows.
+- Shared geometries and materials, a small number of meshes per character, instancing for repeated scenery where practical, no shadows.
 - Pixel ratio capped at 2, antialias on.
 - Game rules testable without a browser.
 

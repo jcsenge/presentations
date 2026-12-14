@@ -306,7 +306,7 @@ Forrás: `2026-iskola-maskent-rety/slides/36-friends-my-story.js` · Diaazonosí
 
 - Hogy ne csak arról beszéljek, mi történhetne, elmondok két saját történetet.
 - Amikor 11–13 éves voltam, idősebb férfiak írogattak nekem és a barátnőimnek.
-- Az egyik valahonnan megszerezte a telefonszámomat, és éjszaka is hívogatott. Végül letiltottam. Akkor nem szóltam a szüleimnek; ma azt mondom nektek, hogy ezzel nem kell egyedül maradnotok.
+- megszerezte a telefonszámomat -> letiltottam
 - Attól, hogy valaki azt mondja, milyen érettek vagytok, vagy jól esik a figyelme, még nem lépheti át a határaitokat. Akkor sem a ti hibátok a zaklatás, ha visszaírtatok.
 - Na, és akkor én egy törékeny virágszál voltam? Hát annyira mint a medve az erdőbe!
 - Sok online játékban játszottam. Online játékokban visszaéltem mások bizalmával, elvettem a hozzáférésüket ahhoz, amiért fizettek.

@@ -1,0 +1,3 @@
+cd lets_build_a_game/generated_games/backups/context/uborkak_jatek && python3 -m http.server 8040 --bind 127.0.0.1
+
+Open: http://127.0.0.1:8040/index.html

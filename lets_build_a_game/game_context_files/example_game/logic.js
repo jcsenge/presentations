@@ -20,6 +20,7 @@ function rngValue(seed) {
 
 const SPAWN_INTERVAL = 3;
 const WAVE_INTERVAL = 10;
+export const WORLD_RADIUS = 150;
 
 export function waveSize(wave) {
   return 2 ** (wave - 1);
@@ -32,36 +33,48 @@ function waveAt(elapsed) {
 function generateObstacles(seed) {
   const obstacles = [];
   let s = seed;
-  while (obstacles.length < 8) {
+  while (obstacles.length < 48) {
     const angle = rngValue(s) * Math.PI * 2;
     s = advanceRng(s);
-    const r = 4 + rngValue(s) * (25 - 4);
+    const r = 4 + rngValue(s) * (WORLD_RADIUS - 5 - 4);
     s = advanceRng(s);
     const x = Math.cos(angle) * r;
     const z = Math.sin(angle) * r;
     const dist = Math.sqrt(x * x + z * z);
-    if (dist >= 4 && dist <= 25) {
+    if (dist >= 4 && dist <= WORLD_RADIUS - 5) {
       obstacles.push({ x, z });
     }
   }
   return { obstacles, seed: s };
 }
 
-function spawnEnemiesForWave(wave, count, seed, nextId) {
+function spawnEnemiesForWave(wave, count, seed, nextId, centerX, centerZ) {
   const enemies = [];
   let s = seed;
   let id = nextId;
   for (let i = 0; i < count; i++) {
     const angle = rngValue(s) * Math.PI * 2;
     s = advanceRng(s);
-    enemies.push({ id: id++, x: Math.cos(angle) * 30, z: Math.sin(angle) * 30 });
+    const spawn = clampArena(
+      centerX + Math.cos(angle) * 30,
+      centerZ + Math.sin(angle) * 30,
+      WORLD_RADIUS,
+    );
+    enemies.push({ id: id++, x: spawn.x, z: spawn.z });
   }
   return { enemies, seed: s, nextId: id };
 }
 
-export function createGame(seed = 1) {
+export function createGame(seed = 1, colliders = []) {
   const { obstacles, seed: seedAfterObs } = generateObstacles(seed);
-  const { enemies, seed: seedAfterSpawn, nextId } = spawnEnemiesForWave(1, waveSize(1), seedAfterObs, 1);
+  const { enemies, seed: seedAfterSpawn, nextId } = spawnEnemiesForWave(
+    1,
+    waveSize(1),
+    seedAfterObs,
+    1,
+    0,
+    0,
+  );
   return {
     status: 'playing',
     elapsed: 0,
@@ -73,6 +86,7 @@ export function createGame(seed = 1) {
     enemies,
     bullets: [],
     obstacles,
+    colliders,
   };
 }
 
@@ -87,7 +101,7 @@ function pushOutOfCircles(px, pz, entityRadius, circles, circleRadius) {
     const dx = x - c.x;
     const dz = z - c.z;
     const dist = length2(dx, dz);
-    const minDist = entityRadius + circleRadius;
+    const minDist = entityRadius + (c.radius ?? circleRadius);
     if (dist < minDist && dist > 0) {
       const nx = dx / dist;
       const nz = dz / dist;
@@ -111,7 +125,7 @@ function clampArena(x, z, radius) {
 export function step(state, dt, input) {
   if (state.status === 'dead') return state;
 
-  const { obstacles, score, wave, elapsed, rngSeed, nextId } = state;
+  const { obstacles, colliders, score, wave, elapsed, rngSeed, nextId } = state;
 
   const newElapsed = elapsed + dt;
 
@@ -124,7 +138,14 @@ export function step(state, dt, input) {
   const lastTick = Math.floor(newElapsed / SPAWN_INTERVAL);
   for (let tick = firstTick; tick <= lastTick; tick++) {
     const tickWave = waveAt(tick * SPAWN_INTERVAL);
-    const result = spawnEnemiesForWave(tickWave, waveSize(tickWave), newRngSeed, newNextId);
+    const result = spawnEnemiesForWave(
+      tickWave,
+      waveSize(tickWave),
+      newRngSeed,
+      newNextId,
+      state.player.x,
+      state.player.z,
+    );
     spawnedEnemies = spawnedEnemies.concat(result.enemies);
     newRngSeed = result.seed;
     newNextId = result.nextId;
@@ -149,7 +170,11 @@ export function step(state, dt, input) {
   px = pushed.x;
   pz = pushed.z;
 
-  const clamped = clampArena(px, pz, 30);
+  const colliderPushed = pushOutOfCircles(px, pz, 0.5, colliders, 0);
+  px = colliderPushed.x;
+  pz = colliderPushed.z;
+
+  const clamped = clampArena(px, pz, WORLD_RADIUS);
   px = clamped.x;
   pz = clamped.z;
 
@@ -162,6 +187,10 @@ export function step(state, dt, input) {
     for (const obs of obstacles) {
       const dist = length2(b.x - obs.x, b.z - obs.z);
       if (dist < 1.2) return false;
+    }
+    for (const collider of colliders) {
+      const dist = length2(b.x - collider.x, b.z - collider.z);
+      if (dist < collider.radius) return false;
     }
     return true;
   });
@@ -205,6 +234,9 @@ export function step(state, dt, input) {
     const epushed = pushOutOfCircles(ex, ez, 0.6, obstacles, 1.2);
     ex = epushed.x;
     ez = epushed.z;
+    const colliderPushed = pushOutOfCircles(ex, ez, 0.6, colliders, 0);
+    ex = colliderPushed.x;
+    ez = colliderPushed.z;
     return { ...e, x: ex, z: ez };
   });
 
@@ -232,6 +264,7 @@ export function step(state, dt, input) {
         enemies: movedEnemies,
         bullets: newBullets,
         obstacles,
+        colliders,
       };
     }
   }
@@ -247,5 +280,6 @@ export function step(state, dt, input) {
     enemies: movedEnemies,
     bullets: newBullets,
     obstacles,
+    colliders,
   };
 }

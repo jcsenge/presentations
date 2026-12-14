@@ -1,8 +1,8 @@
 import * as THREE from 'three';
-import { createGame, step } from './logic.js';
+import { createGame, step, WORLD_RADIUS } from './logic.js';
+import { buildWorld } from './world.js';
 import { theme } from './theme.js';
 
-const ARENA_RADIUS = 30;
 const BULLET_HEIGHT = 0.8;
 const MAX_DT = 0.05;
 const LOOK_SENSITIVITY = 0.0025;
@@ -10,9 +10,6 @@ const MAX_PITCH = 0.9;
 const MIN_PITCH = -0.2;
 const CAMERA_BACK = 6;
 const CAMERA_UP = 3.5;
-const RING_COUNT = 5;
-const RING_SEGMENTS = 64;
-const SPOKE_COUNT = 24;
 const POP_HEIGHT = 0.8;
 const MAX_POPS = 12;
 const MAX_POP_DT = 0.1;
@@ -24,6 +21,8 @@ const gameOverOverlay = document.getElementById('gameover');
 const hud = Object.fromEntries(
   ['score', 'wave', 'time', 'enemies', 'finalScore'].map((id) => [id, document.getElementById(id)])
 );
+const minimap = document.getElementById('minimap');
+const minimapContext = minimap.getContext('2d');
 
 const dpr = window.devicePixelRatio || 1;
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: dpr < 2, powerPreference: 'high-performance' });
@@ -31,78 +30,37 @@ renderer.setPixelRatio(Math.min(dpr, 1.5));
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(palette.background);
-scene.fog = new THREE.Fog(palette.fog, 25, 90);
+scene.fog = new THREE.Fog(palette.fog, 30, 160);
 
-const camera = new THREE.PerspectiveCamera(70, 1, 0.1, 200);
+const camera = new THREE.PerspectiveCamera(70, 1, 0.1, 600);
 
 scene.add(new THREE.AmbientLight(0xffffff, 0.8));
 const sun = new THREE.DirectionalLight(0xffffff, 1.2);
 sun.position.set(10, 20, 8);
 scene.add(sun);
 
-const buildGridGeometry = () => {
-  const ringCount = RING_COUNT;
-  const positions = new Float32Array((ringCount * RING_SEGMENTS + SPOKE_COUNT) * 6);
-  const colors = new Float32Array(positions.length);
-  const ringColor = new THREE.Color(palette.grid1);
-  const spokeColor = new THREE.Color(palette.grid2);
-  let offset = 0;
-  const pushSegment = (x0, z0, x1, z1, color) => {
-    positions.set([x0, 0.01, z0, x1, 0.01, z1], offset);
-    colors.set([color.r, color.g, color.b, color.r, color.g, color.b], offset);
-    offset += 6;
-  };
-  for (let ring = 1; ring <= ringCount; ring++) {
-    const radius = (ring * ARENA_RADIUS) / (ringCount + 1);
-    for (let i = 0; i < RING_SEGMENTS; i++) {
-      const a0 = (i / RING_SEGMENTS) * Math.PI * 2;
-      const a1 = ((i + 1) / RING_SEGMENTS) * Math.PI * 2;
-      pushSegment(Math.cos(a0) * radius, Math.sin(a0) * radius, Math.cos(a1) * radius, Math.sin(a1) * radius, ringColor);
-    }
-  }
-  for (let i = 0; i < SPOKE_COUNT; i++) {
-    const angle = (i / SPOKE_COUNT) * Math.PI * 2;
-    pushSegment(0, 0, Math.cos(angle) * ARENA_RADIUS, Math.sin(angle) * ARENA_RADIUS, spokeColor);
-  }
-  const geometry = new THREE.BufferGeometry();
-  geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-  geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-  return geometry;
-};
-
-const buildArena = () => {
-  const floor = new THREE.Mesh(
-    new THREE.CircleGeometry(ARENA_RADIUS, 48),
-    new THREE.MeshBasicMaterial({ color: palette.background })
-  );
-  floor.rotation.x = -Math.PI / 2;
-
-  const grid = new THREE.LineSegments(buildGridGeometry(), new THREE.LineBasicMaterial({ vertexColors: true }));
-  const edge = new THREE.Mesh(
-    new THREE.TorusGeometry(ARENA_RADIUS, 0.2, 6, 64),
-    new THREE.MeshBasicMaterial({ color: palette.accent })
-  );
-  edge.rotation.x = Math.PI / 2;
-  edge.position.y = 0.2;
-
-  const arena = new THREE.Group();
-  arena.add(floor, grid, edge);
-  return arena;
-};
-scene.add(buildArena());
+const world = buildWorld(THREE, WORLD_RADIUS);
+const worldColliders = world.colliders ?? [];
+scene.add(world.group);
 
 const keys = new Set();
 const view = { yaw: 0, pitch: 0.3 };
-let state = createGame(Date.now() >>> 0);
+let state = createGame(Date.now() >>> 0, worldColliders);
 let locked = false;
 let playerMesh = null;
 let obstacleGroup = null;
+let cameraInitialized = false;
 const enemyMeshes = new Map();
 const bulletMeshes = new Map();
 const activePops = [];
 const lookTarget = new THREE.Vector3();
 const shownHud = { score: null, wave: null, time: null, enemies: null, finalScore: null };
 let syncStamp = 0;
+let animationSeconds = 0;
+let scorePopTimeout = 0;
+const moveContext = { moving: false };
+const emptyContext = Object.freeze({});
+const mapPosition = { x: 0, y: 0 };
 
 const isDown = (...codes) => codes.some((code) => keys.has(code));
 
@@ -123,7 +81,7 @@ const clearPops = () => {
   activePops.length = 0;
 };
 
-const buildWorld = () => {
+const buildEntities = () => {
   clearMeshes(enemyMeshes);
   clearMeshes(bulletMeshes);
   clearPops();
@@ -180,6 +138,12 @@ const syncEntities = (meshes, entities, create, y, onUpdate, onRemove) => {
 
 const noop = () => {};
 
+const animateEntity = (mesh) => mesh.userData.animate?.(animationSeconds, emptyContext);
+const setMapPosition = (x, z, centerX, centerY, scale) => {
+  mapPosition.x = centerX + x * scale;
+  mapPosition.y = centerY + z * scale;
+};
+
 const syncScene = () => {
   const { player } = state;
   playerMesh.position.set(player.x, 0, player.z);
@@ -191,22 +155,95 @@ const syncScene = () => {
   syncEntities(bulletMeshes, state.bullets, theme.createBullet, BULLET_HEIGHT, noop, noop);
 };
 
-const updateCamera = () => {
+const updateCamera = (dt) => {
   const { player } = state;
+  const targetFov = moveContext.moving ? 74 : 70;
+  const nextFov = THREE.MathUtils.lerp(camera.fov, targetFov, 1 - Math.exp(-8 * dt));
+  if (Math.abs(nextFov - camera.fov) > 0.01) {
+    camera.fov = nextFov;
+    camera.updateProjectionMatrix();
+  }
   const pitchLift = view.pitch * 4;
   const back = CAMERA_BACK * (1 - 0.3 * Math.max(view.pitch, 0));
-  camera.position.set(
+  const targetPosition = new THREE.Vector3(
     player.x + Math.sin(view.yaw) * back,
     CAMERA_UP + pitchLift,
     player.z + Math.cos(view.yaw) * back
   );
+  if (!cameraInitialized) {
+    camera.position.copy(targetPosition);
+    cameraInitialized = true;
+  } else {
+    camera.position.lerp(targetPosition, 1 - Math.exp(-8 * dt));
+  }
   camera.lookAt(player.x, 1, player.z);
+};
+
+const drawMinimap = () => {
+  const { width, height } = minimap;
+  const centerX = width / 2;
+  const centerY = height / 2;
+  const scale = 75 / WORLD_RADIUS;
+  minimapContext.clearRect(0, 0, width, height);
+  minimapContext.beginPath();
+  minimapContext.arc(centerX, centerY, WORLD_RADIUS * scale, 0, Math.PI * 2);
+  minimapContext.strokeStyle = '#00f0ff';
+  minimapContext.lineWidth = 1.5;
+  minimapContext.stroke();
+  minimapContext.fillStyle = '#00f0ff';
+  minimapContext.globalAlpha = 0.45;
+  for (let i = 0; i < worldColliders.length; i++) {
+    const collider = worldColliders[i];
+    setMapPosition(collider.x, collider.z, centerX, centerY, scale);
+    minimapContext.beginPath();
+    minimapContext.arc(mapPosition.x, mapPosition.y, 1.2, 0, Math.PI * 2);
+    minimapContext.fill();
+  }
+  minimapContext.globalAlpha = 1;
+  minimapContext.fillStyle = '#ff00c8';
+  for (let i = 0; i < state.obstacles.length; i++) {
+    const obstacle = state.obstacles[i];
+    setMapPosition(obstacle.x, obstacle.z, centerX, centerY, scale);
+    minimapContext.beginPath();
+    minimapContext.arc(mapPosition.x, mapPosition.y, 2.5, 0, Math.PI * 2);
+    minimapContext.fill();
+  }
+  minimapContext.fillStyle = '#ff3b1f';
+  for (let i = 0; i < state.enemies.length; i++) {
+    const enemy = state.enemies[i];
+    setMapPosition(enemy.x, enemy.z, centerX, centerY, scale);
+    minimapContext.beginPath();
+    minimapContext.arc(mapPosition.x, mapPosition.y, 3, 0, Math.PI * 2);
+    minimapContext.fill();
+  }
+  setMapPosition(state.player.x, state.player.z, centerX, centerY, scale);
+  const playerX = mapPosition.x;
+  const playerY = mapPosition.y;
+  const forwardX = -Math.sin(view.yaw);
+  const forwardY = -Math.cos(view.yaw);
+  const sideX = -forwardY;
+  const sideY = forwardX;
+  minimapContext.beginPath();
+  minimapContext.moveTo(playerX + forwardX * 7, playerY + forwardY * 7);
+  minimapContext.lineTo(playerX - forwardX * 4 + sideX * 4, playerY - forwardY * 4 + sideY * 4);
+  minimapContext.lineTo(playerX - forwardX * 4 - sideX * 4, playerY - forwardY * 4 - sideY * 4);
+  minimapContext.closePath();
+  minimapContext.fillStyle = '#00f0ff';
+  minimapContext.fill();
 };
 
 const setHud = (key, value) => {
   if (shownHud[key] === value) return;
+  const scoreIncreased = key === 'score' && shownHud.score !== null && value > shownHud.score;
   shownHud[key] = value;
   hud[key].textContent = value;
+  if (scoreIncreased) {
+    hud.score.classList.remove('score-pop');
+    void hud.score.offsetWidth;
+    hud.score.classList.add('score-pop');
+    clearTimeout(scorePopTimeout);
+    scorePopTimeout = setTimeout(() => hud.score.classList.remove('score-pop'), 180);
+  }
 };
 
 const updateHud = () => {
@@ -224,8 +261,9 @@ const showOverlays = () => {
 };
 
 const restart = () => {
-  state = createGame(Date.now() >>> 0);
-  buildWorld();
+  state = createGame(Date.now() >>> 0, worldColliders);
+  buildEntities();
+  cameraInitialized = false;
   showOverlays();
 };
 
@@ -265,6 +303,7 @@ const frame = (now) => {
   requestAnimationFrame(frame);
   const realDt = (now - lastTime) / 1000;
   lastTime = now;
+  world.animate(now / 1000);
   if (document.hidden) return;
   if (locked && state.status === 'playing') {
     const previousStatus = state.status;
@@ -272,8 +311,20 @@ const frame = (now) => {
     if (state.status !== previousStatus) showOverlays();
   }
   syncScene();
+  const seconds = now / 1000;
+  moveContext.moving = locked && state.status === 'playing' && (
+    keys.has('KeyW') || keys.has('KeyA') || keys.has('KeyS') || keys.has('KeyD') ||
+    keys.has('ArrowUp') || keys.has('ArrowLeft') || keys.has('ArrowDown') || keys.has('ArrowRight')
+  );
+  animationSeconds = seconds;
+  playerMesh.userData.animate?.(seconds, moveContext);
+  enemyMeshes.forEach(animateEntity);
+  for (let i = 0; i < obstacleGroup.children.length; i++) {
+    obstacleGroup.children[i].userData.animate?.(seconds, emptyContext);
+  }
   updatePops(Math.min(realDt, MAX_POP_DT));
-  updateCamera();
+  updateCamera(realDt);
+  drawMinimap();
   updateHud();
   renderer.render(scene, camera);
 };
@@ -286,6 +337,6 @@ document.addEventListener('visibilitychange', () => {
 window.__game = { getState: () => state };
 
 resize();
-buildWorld();
+buildEntities();
 showOverlays();
 requestAnimationFrame(frame);

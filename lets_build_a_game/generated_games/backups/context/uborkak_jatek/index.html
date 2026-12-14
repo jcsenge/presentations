@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cica az uborkák ellen</title>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+<style>
+  html, body { margin: 0; height: 100%; background: #141a4a; overflow: hidden; font-family: "Trebuchet MS", "Comic Sans MS", system-ui, sans-serif; color: #fff6e0; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  #hud { position: fixed; top: 14px; left: 14px; display: flex; gap: 10px; pointer-events: none; }
+  #hud div { background: rgba(20, 26, 74, 0.62); border: 2px solid #ffd34d; border-radius: 16px; padding: 6px 14px; font-size: 18px; font-weight: bold; }
+  #hud b { color: #ffd34d; display: inline-block; }
+  #hud b.pop { animation: pop 0.35s ease-out; }
+  @keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.6); color: #8ee04f; } 100% { transform: scale(1); } }
+  .overlay { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 8vh; text-align: center; background: linear-gradient(transparent 45%, rgba(20, 26, 74, 0.8)); }
+  .overlay.hidden { display: none; }
+  .overlay h1 { margin: 0 0 10px; font-size: 52px; color: #ffd34d; text-shadow: 0 4px 0 #c9561c, 0 0 20px rgba(255, 211, 77, 0.6); }
+  .overlay p { margin: 3px 0; font-size: 18px; }
+  #gameover h1 { color: #8ee04f; text-shadow: 0 4px 0 #2e7a12; }
+  #play { cursor: pointer; }
+</style>
+</head>
+<body>
+<canvas id="canvas"></canvas>
+<div id="hud">
+  <div>🌟 Pont <b id="score">0</b></div>
+  <div>🌊 Hullám <b id="wave">1</b></div>
+  <div>⏱️ <b id="time">0</b>s</div>
+  <div>🥒 <b id="enemies">0</b></div>
+</div>
+<div id="play" class="overlay">
+  <h1>🐱 Cica az uborkák ellen 🥒</h1>
+  <p><b>Kattints a játékhoz!</b></p>
+  <p>WASD / nyilak: mozgás · Egér: nézelődés · SPACE: csillag lövés ⭐</p>
+</div>
+<div id="gameover" class="overlay hidden">
+  <h1>Elkaptak az uborkák! 🥒</h1>
+  <p>Pontjaid: <span id="finalScore">0</span></p>
+  <p>Nyomd meg az R-t az újrakezdéshez!</p>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>

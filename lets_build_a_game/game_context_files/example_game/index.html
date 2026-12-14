@@ -4,13 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cat vs Tomatoes</title>
-<script type="importmap">{ "imports": { "three": "./vendor/three.min.js" } }</script>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
 <style>
   html, body { margin: 0; height: 100%; background: #0b0620; overflow: hidden; font-family: ui-monospace, Menlo, Consolas, monospace; color: #00f0ff; }
   canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
-  #hud { position: fixed; top: 12px; left: 16px; font-size: 16px; line-height: 1.5; letter-spacing: 0.08em; text-shadow: 0 0 8px #00f0ff; pointer-events: none; }
+  #minimap { position: fixed; inset: auto 16px 16px auto; z-index: 1; width: 160px; height: 160px; border: 2px solid #00f0ff; border-radius: 50%; box-shadow: 0 0 12px #00f0ff; background: rgba(11, 6, 32, 0.72); pointer-events: none; }
+  #vignette { position: fixed; inset: 0; z-index: 0; background: radial-gradient(ellipse at center, transparent, rgba(5, 0, 20, 0.55)); pointer-events: none; }
+  #hud { position: fixed; z-index: 2; top: 12px; left: 16px; font-size: 16px; line-height: 1.5; letter-spacing: 0.08em; text-shadow: 0 0 8px #00f0ff; pointer-events: none; }
+  #score { display: inline-block; transition: transform 180ms ease-out; }
+  #score.score-pop { transform: scale(1.35); }
   #hud b { color: #ff3b1f; text-shadow: 0 0 8px #ff3b1f; font-weight: normal; }
-  .overlay { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: rgba(11, 6, 32, 0.72); }
+  .overlay { position: fixed; z-index: 3; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: rgba(11, 6, 32, 0.72); }
   .overlay.hidden { display: none; }
   .overlay h1 { margin: 0 0 12px; font-size: 48px; letter-spacing: 0.15em; text-shadow: 0 0 18px #00f0ff; }
   .overlay p { margin: 4px 0; font-size: 16px; opacity: 0.85; }
@@ -20,6 +24,8 @@
 </head>
 <body>
 <canvas id="canvas"></canvas>
+<canvas id="minimap" width="160" height="160"></canvas>
+<div id="vignette"></div>
 <div id="hud">
   <div>SCORE <b id="score">0</b></div>
   <div>WAVE <b id="wave">1</b></div>
@@ -31,6 +37,7 @@
   <p>WASD / Arrows: move</p>
   <p>Mouse: look</p>
   <p>SPACE: shoot</p>
+  <p>Explore the world — find the landmarks</p>
 </div>
 <div id="gameover" class="overlay hidden">
   <h1>GAME OVER</h1>

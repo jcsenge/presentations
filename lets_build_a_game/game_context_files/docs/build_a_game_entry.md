@@ -1,57 +1,49 @@
 # Build a Game: Entry Point
 
-Read this first. Then do what the kids say, as fast as possible.
+Read this first, then do what the kids voted, as fast as possible.
 
-## Language rules (hard)
+## Hard rules
 
-- During the live demo, all user-facing conversation must be Hungarian, short and kid-friendly.
-- Prompts and documentation can be English; the Hungarian requirement applies to the live demo conversation.
-- All code, identifiers, file names, and commit text are English. Always.
-- No code comments.
+- Live conversation: Hungarian, short, kid-friendly. Code, identifiers, file names: English, no comments.
+- Maximum 8 minutes. Playable first, then FLASHY ANIMATIONS, DEPTH, and a living world. Never trade playability for decoration.
+- Public repo: no secrets, keys, emails, or personal paths. Never push, never delete files. Do not touch `2026-iskola-maskent-rety/`.
 
-## Read in this order
+## Read (paths relative to this file)
 
-Paths below are relative to this document; resolve them independently of the session's working directory.
-
-1. `game_context.md`: fast path, skin contract, gotchas.
-2. `game.md`: the full concise spec (rules, numbers, difficulty).
-3. `../example_game/`: the reference implementation.
-   - `theme.js`: models, palette, and lightweight animation callbacks change per vote.
-   - `logic.js` and `logic.test.js`: pure rules and 38 tests, do not edit for a re-skin.
-   - `main.js` and `index.html`: scene, input, HUD, overlays.
-   - `vendor/three.min.js`: three.js r160, offline.
+1. `game_context.md`: contracts, polish checklist, gotchas.
+2. `game.md`: rules and numbers.
+3. `../example_game/`: reference implementation.
 
 ## The vote
 
-The "Ti döntötök!" slide collects three answers from the kids:
-
-| Slot | Function in `theme.js` | Footprint radius |
+| Slot | `theme.js` function | Footprint radius |
 |---|---|---|
 | Ellenségek (enemies) | `createEnemy` | 0.6 |
 | Akadályok (obstacles) | `createObstacle` | 1.2 |
-| Főszereplő (main character) | `createPlayer` | 0.5 |
+| Főszereplő (player) | `createPlayer` | 0.5 |
 
 ## Do this
 
-1. Copy `../example_game/` into the fresh output directory specified by the session prompt (never edit the reference or overwrite an existing game).
-2. Work in one autonomous pass, making reasonable decisions without follow-up questions. Reuse gameplay; build the voted characters and the prompt's visual world.
-3. Improve `theme.js`, `main.js`, and `index.html` as needed for scenery, animation, feedback, and HUD styling. Keep `logic.js`, controls, and collision footprints unchanged. Coordinate palette, scene composition, and the page title.
-4. In the copy (sample: `generated_games/uborkas_jatek`): `node --test theme.test.js logic.test.js` (not `node --test .`), then `python3 -m http.server 8010 --bind 127.0.0.1` and open `http://127.0.0.1:8010/index.html` (reuse the server if it already runs).
-5. Check the three models in a close-up render and the game page for console errors (favicon 404 is fine).
-6. Tell the kids in Hungarian what is ready and how to play: WASD or arrows move, mouse looks, Space shoots, R restarts.
+1. Copy `../example_game/` into the fresh output directory from the session prompt. Never edit the reference or overwrite an existing game.
+2. Write a short shared contract (palette, names, signatures), then launch the parallel subagents below in the background at once.
+3. Integrate. Keep `logic.js`, controls, and collision footprints unchanged.
+4. By minute 6: in the copy run `node --test theme.test.js logic.test.js`, serve with `python3 -m http.server <free port> --bind 127.0.0.1`, open `/index.html`, watch several seconds of motion at gameplay distance, check the console.
+5. Tell the kids in Hungarian what is ready: WASD/arrows move, mouse looks, Space shoots, R restarts. Give the URL.
 
-## Live-build polish and time limit
+## Parallel subagents
 
-- Follow the session prompt's art direction and the required polish checklist in `game_context.md`: a composed world, readable animated characters, environmental motion, and satisfying feedback are core requirements.
-- Maximum 10 minutes total; begin tests and browser verification by minute 8. Observe the motion at gameplay-camera distance, not just in a close-up screenshot.
-- Presentation changes are allowed throughout the copied renderer, theme, and HTML. This is not a skin-only task. Simplify optional decorations before sacrificing motion or verification; keep gameplay and `logic.js` intact.
+| Subagent | Owns | Delivers |
+|---|---|---|
+| Characters | `theme.js` | Voted player, enemy, obstacle, star bullet, confetti pop, idle/move animation |
+| World | `world.js` | Re-themed ground, landmarks, instanced props, sky, ambient particles, colliders |
+| Feel/UI | `main.js`, `index.html` | HUD style, score pop, lighting/fog, camera feel, minimap colors |
+| Extra (optional) | one new file | Decorative creatures/effects behind one `animate(seconds)` function |
 
-## Difficulty (already in `logic.js`, keep it)
+Every subagent prompt includes:
+- Edit only owned files; follow the shared contract exactly; no new cross-file APIs.
+- No deletion, git changes, pushing, installs, or downloads; bundled three.js only; English code, no comments.
+- Time box about 3 minutes; simple and working beats ambitious.
+- Verify only your part (`node --check` or named tests); never start servers or browsers.
+- Reply in at most 6 lines: files, result, verification, contract deviations.
 
-First enemy at t=0, then a spawn tick every 3 s. Every 10 s the wave goes up and each tick spawns double (1, 2, 4, 8, ...). Cap 64 alive, speed +5% per wave.
-
-## Safety
-
-- Public repo: never write secrets, keys, emails, or personal paths into any file.
-- Never push, never delete files without explicit approval.
-- Do not touch `2026-iskola-maskent-rety/` during the live session.
+The main agent never edits a running subagent's files, then runs full tests and the browser check itself.
